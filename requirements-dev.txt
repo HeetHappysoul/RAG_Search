@@ -1,0 +1,8 @@
+# Enough to run the tests and lint. No embedding model, database or key needed.
+fastapi==0.168.4
+httpx==0.29.0
+numpy==2.5.5
+pypdf==7.4.2
+pytest==9.2.0
+python-dotenv==1.2.4
+ruff==0.17.8
