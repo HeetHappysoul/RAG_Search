@@ -1,0 +1,269 @@
+{
+  "document": "legacy_streamlit_app/Afcons_Concall_Q1FY2026.pdf",
+  "answerable": [
+    {
+      "id": "q01",
+      "question": "What was Afcons' total income in Q1 FY26?",
+      "reworded": "How much money did the company bring in overall in the first quarter?",
+      "expected_answer": "INR 3,419 crores.",
+      "evidence": [
+        "INR3,419 crores"
+      ],
+      "numbers": [
+        "3,419"
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "What was Afcons' EBITDA margin in Q1 FY26?",
+      "reworded": "How profitable was the quarter at the operating level, as a percentage?",
+      "expected_answer": "13%.",
+      "evidence": [
+        "improved by 140 basis points, reaching 13%"
+      ],
+      "numbers": [
+        "13"
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "What EBITDA margin guidance did Afcons maintain for the year?",
+      "reworded": "What operating profitability does management predict for the full year?",
+      "expected_answer": "Around 11%.",
+      "evidence": [
+        "Our guidance for EBITDA will remain around 11%"
+      ],
+      "numbers": [
+        "11"
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "What was Afcons' unexecuted order book as of June 30?",
+      "reworded": "How much contracted work was still left to be done at the end of June?",
+      "expected_answer": "INR 35,311 crores.",
+      "evidence": [
+        "our unexecuted order book stands at INR35,311 crores"
+      ],
+      "numbers": [
+        "35,311"
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "What annual turnover growth is Afcons expecting for FY26?",
+      "reworded": "By how much does the firm think its sales will rise this year?",
+      "expected_answer": "20% to 25%.",
+      "evidence": [
+        "annual turnover growth of 20% to 25%"
+      ],
+      "numbers": [
+        "20",
+        "25"
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "What is Afcons' addressable project pipeline for the next two years?",
+      "reworded": "How large is the set of future jobs the firm could bid for?",
+      "expected_answer": "Approximately INR 3.35 lakh crores.",
+      "evidence": [
+        "approximately INR3.35 lakh crores"
+      ],
+      "numbers": [
+        "3.35"
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "What amount is pending in UP for the Jal Jeevan Mission?",
+      "reworded": "How much is the firm still owed on the Uttar Pradesh drinking water scheme?",
+      "expected_answer": "Approximately INR 422 crores at the gross level.",
+      "evidence": [
+        "INR422 crores at the gross level"
+      ],
+      "numbers": [
+        "422"
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "How much advance does Afcons hold against the UP Jal Jeevan Mission?",
+      "reworded": "How much upfront money has the client already given for the Uttar Pradesh water work?",
+      "expected_answer": "INR 87 crores.",
+      "evidence": [
+        "INR87 crores we are holding advance"
+      ],
+      "numbers": [
+        "87"
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "How long does Afcons normally expect to receive the order after being declared L1 for the Croatia project?",
+      "reworded": "Once named lowest bidder in Croatia, how soon should the contract be awarded?",
+      "expected_answer": "Within 120 days.",
+      "evidence": [
+        "within 120 days"
+      ],
+      "numbers": [
+        "120"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "What is Afcons' planned full-year capex?",
+      "reworded": "How much does the firm intend to spend on equipment and assets this year?",
+      "expected_answer": "Around INR 1,100 crores.",
+      "evidence": [
+        "we have planned around INR1,100 crores"
+      ],
+      "numbers": [
+        "1,100"
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "How much capex did Afcons incur in Q1?",
+      "reworded": "What was spent on equipment and assets in the first three months?",
+      "expected_answer": "Close to INR 50 crores.",
+      "evidence": [
+        "close to INR50 crores of capex"
+      ],
+      "numbers": [
+        "50"
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "What is Afcons' current net debt and net debt-to-equity ratio?",
+      "reworded": "How much does the firm owe after cash, and how does that compare with shareholders' funds?",
+      "expected_answer": "Net debt is below INR 2,500 crores and net debt-to-equity is around 0.46.",
+      "evidence": [
+        "net debt is sub INR2,500 crores",
+        "0.46"
+      ],
+      "numbers": [
+        "2,500",
+        "0.46"
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "What is Afcons' order flow guidance for FY26?",
+      "reworded": "What value of new contracts does management hope to win this year?",
+      "expected_answer": "INR 20,000 crores.",
+      "evidence": [
+        "order flow guidance for the full year is INR20,000 crores"
+      ],
+      "numbers": [
+        "20,000"
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "What are the current proportions of interest-free and interest-bearing advances?",
+      "reworded": "What share of client prepayments costs the firm nothing, and what share does it pay for?",
+      "expected_answer": "63% is interest-free and 37% is interest-bearing.",
+      "evidence": [
+        "37% is interest bearing and 63% is interest free"
+      ],
+      "numbers": [
+        "63",
+        "37"
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "What is Afcons' average borrowing cost?",
+      "reworded": "What rate do lenders charge the firm on its loans?",
+      "expected_answer": "Around 9%.",
+      "evidence": [
+        "the average borrowing is around 9%"
+      ],
+      "numbers": [
+        "9"
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "What is the approximate average interest cost on interest-bearing advances?",
+      "reworded": "What rate does the firm pay on client prepayments that are not free?",
+      "expected_answer": "Around 7% to 10%.",
+      "evidence": [
+        "it varies from 7% to 10%"
+      ],
+      "numbers": [
+        "7",
+        "10"
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "How is Afcons' project pipeline divided across its major segments?",
+      "reworded": "Which types of work make up the future jobs, and how big is each?",
+      "expected_answer": "Around INR 1.4 lakh crores urban infrastructure, INR 80,000 crores hydro, underground and water, INR 70,000 crores surface transport, and INR 46,000 crores marine.",
+      "evidence": [
+        "around INR1.4 lakh crores",
+        "around INR80,000 crores",
+        "around INR70,000 crores",
+        "around INR46,000 crores"
+      ],
+      "numbers": [
+        "1.4",
+        "80,000",
+        "70,000",
+        "46,000"
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "What is the domestic versus overseas split of Afcons' pending pipeline?",
+      "reworded": "How much of the future work is in India compared with abroad?",
+      "expected_answer": "Approximately two-thirds domestic and one-third overseas.",
+      "evidence": [
+        "one-third and two-third is the breakup"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "q19",
+      "question": "Why is the high-speed rail project facing uncertainty?",
+      "reworded": "What is holding up the bullet train job?",
+      "expected_answer": "TBM delivery has been delayed. Other work such as NATM tunnelling is progressing.",
+      "evidence": [
+        "On TBM, as of now, there is uncertainty prevailing"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "q20",
+      "question": "What is Afcons' approach to entering newer business segments?",
+      "reworded": "Would the firm move into a completely different industry?",
+      "expected_answer": "It prefers related or adjacent infrastructure segments, not unrelated businesses.",
+      "evidence": [
+        "growth always in the related sectors",
+        "not in unrelated areas"
+      ],
+      "numbers": []
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "u01",
+      "question": "Who is the current chief executive of Larsen & Toubro?"
+    },
+    {
+      "id": "u02",
+      "question": "What dividend per share did Afcons announce for Q1 FY26?"
+    },
+    {
+      "id": "u03",
+      "question": "How many women work at Afcons?"
+    },
+    {
+      "id": "u04",
+      "question": "What was the closing price of Afcons shares on the day of the call?"
+    }
+  ]
+}

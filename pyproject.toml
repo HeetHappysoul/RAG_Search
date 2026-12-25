@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+pythonpath = ["Rag_Backend", "evaluation"]
+testpaths = ["tests"]
+
+[tool.ruff]
+src = ["Rag_Backend", "evaluation"]
+# Kept as a record of earlier versions, not maintained.
+extend-exclude = ["legacy_streamlit_app"]
+
+[tool.ruff.lint.isort]
+# common.py puts Rag_Backend on the import path, so it must be imported first.
+known-third-party = ["common"]
