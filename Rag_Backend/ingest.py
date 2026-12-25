@@ -1,36 +1,35 @@
-from backend import model, chroma_client
+from pathlib import Path
+
 from pypdf import PdfReader
-import numpy as np
+
+import config
+from backend import get_collection, get_model
+from chunking import window_chunks
+
+
+def read_pdf(file_path: str) -> str:
+    return "\n".join(page.extract_text() or "" for page in PdfReader(file_path).pages)
+
+
+def store_chunks(collection, model, chunks: list[str], source: str) -> None:
+    """Replace whatever was stored for this source, so re-uploading is safe."""
+    collection.delete(where={"source": source})
+    collection.add(
+        ids=[f"{source}-{i}" for i in range(len(chunks))],
+        documents=chunks,
+        embeddings=model.encode(chunks).tolist(),
+        metadatas=[{"source": source} for _ in chunks],
+    )
+
 
 def process_pdf(file_path: str):
     try:
-        collection = chroma_client.get_or_create_collection(name = "My_First_Rag")
-
-        ## extract the text
-        text = ""
-        reader = PdfReader(file_path)
-        for page in reader.pages:
-            text+= page.extract_text()
-        master_text = text.split(".")
-        master_text.pop()
-        current_chunk = ""
-        final_chunk = []
-        current_chunk +=master_text[0]
-        for i in range(1,len(master_text)):
-            x = model.encode(master_text[i-1])
-            y = model.encode(master_text[i])
-            similarity = np.dot(x,y)
-            if similarity >= 0.85:
-                current_chunk +=". " + master_text[i]
-            else:
-                final_chunk.append(current_chunk)
-                current_chunk = master_text[i]
-        final_chunk.append(current_chunk)
-        embeddings = model.encode(final_chunk)
-
-
-        id = [f"id{i}" for i in range(len(final_chunk))]
-        collection.add(embeddings = embeddings.tolist(), documents = final_chunk, ids = id)
-        return {"status": "Sucess", "total_chunks": len(final_chunk)}
-    except Exception as e:
-        return {"status": "error", "message" : str(e)}
+        chunks = window_chunks(
+            read_pdf(file_path), config.CHUNK_WORDS, config.CHUNK_OVERLAP
+        )
+        if not chunks:
+            return {"status": "error", "message": "No readable text in this PDF."}
+        store_chunks(get_collection(), get_model(), chunks, Path(file_path).name)
+        return {"status": "success", "total_chunks": len(chunks)}
+    except Exception as e:  # noqa: BLE001 - the API reports any failure as JSON
+        return {"status": "error", "message": str(e)}
