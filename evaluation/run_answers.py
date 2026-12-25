@@ -1,4 +1,4 @@
-"""Check Gemini's answers. Needs GEMINI_API_KEY in .env and uses about 28 requests.
+"""Check Gemini's answers. Needs GEMINI_API_KEY in .env and makes 24 requests.
 
 Usage: python evaluation/run_answers.py
 
