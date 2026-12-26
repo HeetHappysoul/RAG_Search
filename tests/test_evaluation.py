@@ -1,14 +1,16 @@
 import pytest
-from common import DOCUMENT, QUESTIONS, is_hit, normalize, numbers_match
+from common import ROOT, is_hit, normalize, numbers_match, question_sets
 
 from ingest import read_pdf
 
 
-def test_every_evidence_phrase_is_in_the_document():
-    text = normalize(read_pdf(str(DOCUMENT)))
+@pytest.mark.parametrize("name", question_sets())
+def test_every_evidence_phrase_is_in_the_document(name):
+    data = question_sets()[name]
+    text = normalize(read_pdf(str(ROOT / data["document"])))
     missing = [
         (item["id"], phrase)
-        for item in QUESTIONS["answerable"]
+        for item in data["answerable"]
         for phrase in item["evidence"]
         if normalize(phrase) not in text
     ]

@@ -2,12 +2,13 @@ import sys
 import types
 
 import pytest
+from conftest import FakeReranker
 
 import config
 import generate
 from chunking import semantic_chunks, window_chunks
 from ingest import store_chunks
-from retrieve import search
+from retrieve import BGE_PREFIX, embed_query, search
 from search import combine, keyword_rank
 
 DOCS = ["net debt is low", "order book is large", "rail project is delayed"]
@@ -49,6 +50,37 @@ def test_search_modes(fake_backend, model, mode):
     collection = fake_backend.get_or_create_collection("docs")
     store_chunks(collection, model, DOCS, "a.pdf")
     assert search(collection, model, "rail project", 1, mode) == [DOCS[2]]
+
+
+def test_rerank_reorders_what_vector_search_found(fake_backend, model):
+    collection = fake_backend.get_or_create_collection("docs")
+    store_chunks(collection, model, DOCS, "a.pdf")
+    reranker = FakeReranker()
+    found = search(collection, model, "order book is large", 2, "rerank", reranker)
+    assert found[0] == DOCS[1]
+    assert len(found) == 2
+    assert sorted(reranker.seen) == sorted(DOCS)
+
+
+def test_rerank_only_reads_the_pool(fake_backend, model, monkeypatch):
+    monkeypatch.setattr(config, "RERANK_POOL", 2)
+    collection = fake_backend.get_or_create_collection("docs")
+    store_chunks(collection, model, DOCS, "a.pdf")
+    reranker = FakeReranker()
+    search(collection, model, "rail project", 1, "rerank", reranker)
+    assert len(reranker.seen) == 2
+
+
+def test_only_bge_questions_get_the_prefix(model):
+    plain = model.encode("net debt").tolist()
+    assert embed_query(model, "net debt", "sentence-transformers/x") == plain
+    prefixed = model.encode(BGE_PREFIX + "net debt").tolist()
+    assert embed_query(model, "net debt", "BAAI/bge-small-en-v1.5") == prefixed
+
+
+def test_each_embedding_model_has_its_own_collection():
+    """Two models can have equal vector sizes, so mixing them would fail silently."""
+    assert config.EMBEDDING_MODEL.replace("/", "-") in config.COLLECTION_NAME
 
 
 def test_unknown_search_mode_is_rejected(fake_backend, model):

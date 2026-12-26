@@ -21,6 +21,17 @@ class FakeModel:
         return vector / (np.linalg.norm(vector) or 1)
 
 
+class FakeReranker:
+    """Prefers the chunk with the most words from the question."""
+
+    def __init__(self):
+        self.seen = []
+
+    def predict(self, pairs):
+        self.seen = [chunk for _, chunk in pairs]
+        return [len(set(q.split()) & set(c.split())) for q, c in pairs]
+
+
 class FakeCollection:
     def __init__(self):
         self.rows = {}
@@ -74,4 +85,5 @@ def fake_backend(monkeypatch, model):
     monkeypatch.setattr(backend, "get_client", lambda: client)
     monkeypatch.setattr("ingest.get_model", lambda: model)
     monkeypatch.setattr("retrieve.get_model", lambda: model)
+    monkeypatch.setattr("retrieve.get_reranker", FakeReranker)
     return client

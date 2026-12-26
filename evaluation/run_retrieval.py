@@ -6,55 +6,68 @@ import json
 from datetime import date
 
 import chromadb
-from common import DOCUMENT, QUESTIONS, RESULTS, is_hit
+from common import RESULTS, ROOT, is_hit, question_sets
+from sentence_transformers import SentenceTransformer
 
 import config
-from backend import get_model
+from backend import get_reranker
 from chunking import semantic_chunks, window_chunks
 from ingest import read_pdf, store_chunks
 from retrieve import search
 
 CUTOFFS = (1, 3, 5)
+MINILM = "sentence-transformers/all-MiniLM-L6-v2"
+BGE = "BAAI/bge-small-en-v1.5"
+SETUPS = [
+    # name, chunks, embedding model, search mode
+    ("First version", "semantic", MINILM, "vector"),
+    ("Keyword baseline", "window", BGE, "keyword"),
+    ("Previous default: MiniLM hybrid", "window", MINILM, "hybrid"),
+    ("BGE vector", "window", BGE, "vector"),
+    ("BGE vector + re-ranker", "window", BGE, "rerank"),
+]
 
 
 def main() -> None:
-    text = read_pdf(str(DOCUMENT))
-    model = get_model()
+    models = {name: SentenceTransformer(name) for name in (MINILM, BGE)}
     client = chromadb.EphemeralClient()
-    chunkers = {
-        "semantic": semantic_chunks(text, model),
-        "window": window_chunks(text, config.CHUNK_WORDS, config.CHUNK_OVERLAP),
-    }
     rows = []
-    for chunker, chunks in chunkers.items():
-        collection = client.get_or_create_collection(f"eval_{chunker}")
-        store_chunks(collection, model, chunks, DOCUMENT.name)
-        for mode in ("keyword", "vector", "hybrid"):
+    for set_name, data in question_sets().items():
+        text = read_pdf(str(ROOT / data["document"]))
+        items = data["answerable"]
+        chunks = {
+            "semantic": semantic_chunks(text, models[MINILM]),
+            "window": window_chunks(text, config.CHUNK_WORDS, config.CHUNK_OVERLAP),
+        }
+        for number, (setup, chunker, model_name, mode) in enumerate(SETUPS):
+            model = models[model_name]
+            collection = client.get_or_create_collection(f"eval_{set_name}_{number}")
+            store_chunks(collection, model, chunks[chunker], "document")
+            reranker = get_reranker() if mode == "rerank" else None
             for wording in ("question", "reworded"):
-                hits = dict.fromkeys(CUTOFFS, 0)
+                hits = {k: [] for k in CUTOFFS}
                 words = 0
-                for item in QUESTIONS["answerable"]:
-                    found = search(collection, model, item[wording], 5, mode)
+                for item in items:
+                    found = search(
+                        collection, model, item[wording], 5, mode, reranker, model_name
+                    )
                     words += sum(len(c.split()) for c in found)
                     for k in CUTOFFS:
-                        hits[k] += is_hit(found[:k], item["evidence"])
-                row = {"chunks": chunker, "search": mode, "wording": wording}
-                row |= {f"hit@{k}": hits[k] for k in CUTOFFS}
-                row["words@5"] = round(words / len(QUESTIONS["answerable"]))
+                        if is_hit(found[:k], item["evidence"]):
+                            hits[k].append(item["id"])
+                row = {"set": set_name, "setup": setup, "wording": wording}
+                row |= {f"hit@{k}": len(hits[k]) for k in CUTOFFS}
+                row |= {"of": len(items), "words@5": round(words / len(items))}
+                print("| " + " | ".join(str(v) for v in row.values()) + " |")
+                found_ids = set(hits[5])
+                row["missed@5"] = [i["id"] for i in items if i["id"] not in found_ids]
                 rows.append(row)
 
-    total = len(QUESTIONS["answerable"])
-    print(f"Questions found out of {total}")
-    print("| Chunks | Search | Wording | Hit@1 | Hit@3 | Hit@5 | Words sent at 5 |")
-    print("|---|---|---|---|---|---|---|")
-    for row in rows:
-        print("| " + " | ".join(str(v) for v in row.values()) + " |")
     RESULTS.mkdir(exist_ok=True)
     report = {
         "date": date.today().isoformat(),
-        "questions": total,
-        "embedding_model": config.EMBEDDING_MODEL,
-        "chunk_counts": {name: len(chunks) for name, chunks in chunkers.items()},
+        "rerank_model": config.RERANK_MODEL,
+        "rerank_pool": config.RERANK_POOL,
         "rows": rows,
     }
     (RESULTS / "retrieval.json").write_text(

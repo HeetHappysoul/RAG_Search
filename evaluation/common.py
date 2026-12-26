@@ -11,6 +11,14 @@ DOCUMENT = ROOT / QUESTIONS["document"]
 RESULTS = ROOT / "evaluation" / "results"
 
 
+def question_sets() -> dict[str, dict]:
+    """The practice questions, plus every unseen set in evaluation/unseen/."""
+    unseen = sorted((ROOT / "evaluation" / "unseen").glob("*.json"))
+    return {"practice": QUESTIONS} | {
+        p.stem: json.loads(p.read_text("utf-8")) for p in unseen
+    }
+
+
 def normalize(text: str) -> str:
     """Ignore case, punctuation and line breaks when comparing text."""
     return " ".join(re.findall(r"[a-z0-9%]+", text.lower()))

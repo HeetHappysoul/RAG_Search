@@ -12,6 +12,13 @@ def get_model():
 
 
 @lru_cache(maxsize=1)
+def get_reranker():
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(config.RERANK_MODEL)
+
+
+@lru_cache(maxsize=1)
 def get_client():
     import chromadb
     from chromadb.config import Settings

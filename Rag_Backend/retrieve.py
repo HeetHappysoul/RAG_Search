@@ -1,13 +1,36 @@
 import config
-from backend import get_collection, get_model
+from backend import get_collection, get_model, get_reranker
 from search import combine, keyword_rank
 
 CANDIDATES = 50
+MODES = ("vector", "keyword", "hybrid", "rerank")
+# BGE models expect this in front of a question, but not in front of a passage.
+BGE_PREFIX = "Represent this sentence for searching relevant passages: "
 
 
-def search(collection, model, query: str, top_k: int, mode: str) -> list[str]:
-    """Return the top_k chunks for a query using vector, keyword or hybrid search."""
-    if mode not in ("vector", "keyword", "hybrid"):
+def embed_query(model, query: str, model_name: str) -> list[float]:
+    prefix = BGE_PREFIX if "/bge-" in model_name else ""
+    return model.encode(prefix + query).tolist()
+
+
+def rerank(reranker, query: str, chunks: list[str]) -> list[str]:
+    """Read the question and each chunk together, and put the best match first."""
+    scores = reranker.predict([(query, chunk) for chunk in chunks])
+    order = sorted(range(len(chunks)), key=lambda i: -scores[i])
+    return [chunks[i] for i in order]
+
+
+def search(
+    collection,
+    model,
+    query: str,
+    top_k: int,
+    mode: str,
+    reranker=None,
+    model_name: str = config.EMBEDDING_MODEL,
+) -> list[str]:
+    """Return the top_k chunks for a query using one of MODES."""
+    if mode not in MODES:
         raise ValueError(f"Unknown SEARCH_MODE: {mode}")
 
     stored = collection.get()
@@ -16,9 +39,9 @@ def search(collection, model, query: str, top_k: int, mode: str) -> list[str]:
         return []
 
     rankings = []
-    if mode in ("vector", "hybrid"):
+    if mode != "keyword":
         result = collection.query(
-            query_embeddings=[model.encode(query).tolist()],
+            query_embeddings=[embed_query(model, query, model_name)],
             n_results=min(CANDIDATES, len(texts)),
         )
         rankings.append(result["ids"][0])
@@ -27,7 +50,11 @@ def search(collection, model, query: str, top_k: int, mode: str) -> list[str]:
         ranked = keyword_rank(query, list(texts.values()))[:CANDIDATES]
         rankings.append([ids[i] for i in ranked])
 
-    return [texts[i] for i in combine(*rankings)[:top_k]]
+    found = [texts[i] for i in combine(*rankings)]
+    if mode == "rerank":
+        pool = found[: max(config.RERANK_POOL, top_k)]
+        found = rerank(reranker or get_reranker(), query, pool)
+    return found[:top_k]
 
 
 def get_context(query: str):
