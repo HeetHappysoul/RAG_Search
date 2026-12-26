@@ -122,4 +122,4 @@ Run the checks, which need no key:
 
 `legacy_streamlit_app/` holds the first three versions: a basic pipeline, a Streamlit app and a first evaluation. It is kept as a record and is not maintained.
 
-I wrote those versions and the first FastAPI backend. Claude helped with this version's fixes, tests, evaluation and README.
+I wrote those versions and the first FastAPI backend.
