@@ -1,0 +1,288 @@
+{
+  "document": "legacy_streamlit_app/Afcons_Concall_Q1FY2026.pdf",
+  "answerable": [
+    {
+      "id": "s01",
+      "question": "How long is the water supply tunnel in Raigad district through which Afcons entered the water supply segment?",
+      "reworded": "What is the length of the tunnel in Raigad that got the company started in the drinking-water business?",
+      "expected_answer": "3.35 km",
+      "evidence": [
+        "3.35 km long tunnel in Raigad district in Maharashtra"
+      ],
+      "numbers": [
+        "3.35"
+      ]
+    },
+    {
+      "id": "s02",
+      "question": "What national record for monthly tunneling progress did Afcons achieve with its 3.2 m diameter tunnel boring machine?",
+      "reworded": "How far did the company dig in a single month when it set an all-India best with a boring machine?",
+      "expected_answer": "740 meters in a month",
+      "evidence": [
+        "achieving 740 meters of monthly tunneling progress"
+      ],
+      "numbers": [
+        "740"
+      ]
+    },
+    {
+      "id": "s03",
+      "question": "How much of India's longest transportation tunnel, 12.75 kilometers long, has Afcons built?",
+      "reworded": "What portion of the country's longest transport tunnel was the company responsible for constructing?",
+      "expected_answer": "8.2 km (of 12.75 km)",
+      "evidence": [
+        "of which Afcons has built 8.2 kilometeres"
+      ],
+      "numbers": [
+        "8.2"
+      ]
+    },
+    {
+      "id": "s04",
+      "question": "Which award recognised Afcons as a top-rated construction company in the mid-sized company category?",
+      "reworded": "What prize did the company win for being a good place to work, based on what its staff said?",
+      "expected_answer": "AmbitionBox Employee Choice Award 2025",
+      "evidence": [
+        "category by the AmbitionBox Employee Choice Award 2025"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s05",
+      "question": "Which two ongoing projects received the British Safety Council award this quarter?",
+      "reworded": "Which two jobs under construction won a UK safety prize?",
+      "expected_answer": "Mumbai-Ahmedabad High Speed Rail and Delhi-Meerut RRTS",
+      "evidence": [
+        "Delhi-Meerut RRTS have received prestigious British Safety Council award"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s06",
+      "question": "What will the overseas share of Afcons' pending order book be by the end of this financial year?",
+      "reworded": "What percentage of the work still to be done is expected to come from abroad by year end?",
+      "expected_answer": "30%",
+      "evidence": [
+        "pending order book to 30% by the end of this financial year"
+      ],
+      "numbers": [
+        "30"
+      ]
+    },
+    {
+      "id": "s07",
+      "question": "In which state's projects have the payment related issues been sorted, while UP Jal Jeevan Mission continues to have them?",
+      "reworded": "Where have the late-payment troubles been fixed, even though they carry on in Uttar Pradesh?",
+      "expected_answer": "MP (Madhya Pradesh)",
+      "evidence": [
+        "it stands sorted in MP projects"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s08",
+      "question": "How much arbitration interest and other interest did Afcons accrue in other income in Q1?",
+      "reworded": "Within the first quarter's other income, how much was interest earned from legal dispute awards and similar sources?",
+      "expected_answer": "Around INR23 crores",
+      "evidence": [
+        "around INR23 crores is arbitration interest and other interest"
+      ],
+      "numbers": [
+        "23"
+      ]
+    },
+    {
+      "id": "s09",
+      "question": "Which metro project gave Afcons an upside from an arbitration award that improved profitability?",
+      "reworded": "Which city's metro job boosted profits because the company won a dispute ruling?",
+      "expected_answer": "The Calcutta (Kolkata) metro project",
+      "evidence": [
+        "we had some upside in Calcutta metro project"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s10",
+      "question": "By how much did average borrowing go up in Q1 compared to last year?",
+      "reworded": "How much more was the company borrowing on average in the first quarter than a year earlier?",
+      "expected_answer": "Around INR366 crores",
+      "evidence": [
+        "around INR366 crores of average borrowing has gone up"
+      ],
+      "numbers": [
+        "366"
+      ]
+    },
+    {
+      "id": "s11",
+      "question": "What tax rate has Afcons come back to and expects to maintain going forward?",
+      "reworded": "Roughly what percentage of profit does the company now expect to pay in tax?",
+      "expected_answer": "Around 25%",
+      "evidence": [
+        "tax rate has come back to around 25%"
+      ],
+      "numbers": [
+        "25"
+      ]
+    },
+    {
+      "id": "s12",
+      "question": "What ROCE did Afcons report in Q1?",
+      "reworded": "What return did the company earn on the capital it uses in the first quarter?",
+      "expected_answer": "15.62%",
+      "evidence": [
+        "in Q1 we have done 15.62%"
+      ],
+      "numbers": [
+        "15.62"
+      ]
+    },
+    {
+      "id": "s13",
+      "question": "When does Afcons guide that the substantial pickup in execution will happen?",
+      "reworded": "Which part of the year does management expect work to speed up strongly?",
+      "expected_answer": "In the third and fourth quarters",
+      "evidence": [
+        "substantial pickup will happen in the third and fourth quarter"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s14",
+      "question": "When will the NATM portion of the high-speed rail tunneling get completed?",
+      "reworded": "By what month should the part of the bullet train tunnel dug without the big boring machines be finished?",
+      "expected_answer": "October 2025",
+      "evidence": [
+        "in October 2025, NATM portion will get completed"
+      ],
+      "numbers": [
+        "2025"
+      ]
+    },
+    {
+      "id": "s15",
+      "question": "In how many countries abroad has Afcons already worked?",
+      "reworded": "How many foreign nations has the company done jobs in so far?",
+      "expected_answer": "More than 25",
+      "evidence": [
+        "already worked in more than 25 countries abroad"
+      ],
+      "numbers": [
+        "25"
+      ]
+    },
+    {
+      "id": "s16",
+      "question": "What percentage of the UP water project has Afcons already completed?",
+      "reworded": "How far along is the Uttar Pradesh water supply work, as a percentage?",
+      "expected_answer": "About 74%",
+      "evidence": [
+        "completed about 74% of the project"
+      ],
+      "numbers": [
+        "74"
+      ]
+    },
+    {
+      "id": "s17",
+      "question": "What is the aggregate value of the two Pune Ring Road tunneling projects where Afcons is L1?",
+      "reworded": "How much are the two tunnel jobs around Pune worth together?",
+      "expected_answer": "Around INR4,800 crores",
+      "evidence": [
+        "two tunneling project, which aggregate to around INR4,800 crores"
+      ],
+      "numbers": [
+        "4,800"
+      ]
+    },
+    {
+      "id": "s18",
+      "question": "How long had Afcons' people been working on the Croatia projects before bidding?",
+      "reworded": "How much time did staff spend preparing for the Croatian jobs?",
+      "expected_answer": "More than one and a half years",
+      "evidence": [
+        "more than one and a half years or so"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s19",
+      "question": "What is management's view on labor shortage and how is Afcons addressing it?",
+      "reworded": "Is the company struggling to find enough workers, and how does it cope?",
+      "expected_answer": "It is a continuous industry issue, but it is managed; Afcons has developed mechanisms to retain labor",
+      "evidence": [
+        "we have developed many mechanisms to see how the labor is retained"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s20",
+      "question": "What has Afcons used its recent commercial papers to repay?",
+      "reworded": "What did the company pay off with the short-term notes it issued to cut its interest bill?",
+      "expected_answer": "Some of its existing working capital lines",
+      "evidence": [
+        "have repaid some of the existing working capital lines"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s21",
+      "question": "As per Maharashtra government guidelines, what percentage of land acquisition must be completed before a job can be awarded?",
+      "reworded": "How much of the land does the state of Maharashtra need to have obtained before it can hand out a contract?",
+      "expected_answer": "70%",
+      "evidence": [
+        "once 70% land acquisition is completed, it can be awarded"
+      ],
+      "numbers": [
+        "70"
+      ]
+    },
+    {
+      "id": "s22",
+      "question": "How much higher than the estimate are Afcons' bids in the Croatia road projects?",
+      "reworded": "By what percentage did the company's price for the Croatian highway work exceed what the client had calculated?",
+      "expected_answer": "20% higher",
+      "evidence": [
+        "in the road projects, we are 20% higher than estimate"
+      ],
+      "numbers": [
+        "20"
+      ]
+    },
+    {
+      "id": "s23",
+      "question": "Out of around 64 projects, how many is Afcons going to complete this year?",
+      "reworded": "How many of the company's current jobs should be finished this year?",
+      "expected_answer": "Around 10 to 12",
+      "evidence": [
+        "maybe around 10, 12 projects will be there"
+      ],
+      "numbers": [
+        "10",
+        "12"
+      ]
+    },
+    {
+      "id": "s24",
+      "question": "Why is Afcons not focusing more broadly on infrastructure in the Middle East?",
+      "reworded": "Why isn't the company chasing more work in the Gulf region?",
+      "expected_answer": "There are limited opportunities for profitable growth in infrastructure there",
+      "evidence": [
+        "in the infrastructure side, there are limited opportunities"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "s25",
+      "question": "What is the range of Afcons' normal trade receivable in days?",
+      "reworded": "About how many days do customers usually take to pay an ordinary bill?",
+      "expected_answer": "Around 40 days",
+      "evidence": [
+        "which is in the range of say around 40 days"
+      ],
+      "numbers": [
+        "40"
+      ]
+    }
+  ]
+}

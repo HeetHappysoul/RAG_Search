@@ -1,0 +1,285 @@
+{
+  "document": "evaluation/unseen/fictional_company_call.pdf",
+  "answerable": [
+    {
+      "id": "n01",
+      "question": "How many students are in the first batch of the Hubballi nursing college?",
+      "reworded": "How many trainees joined the company's newest school for nurses when it opened?",
+      "expected_answer": "60 students",
+      "evidence": [
+        "the first batch there is 60 students"
+      ],
+      "numbers": [
+        "60"
+      ]
+    },
+    {
+      "id": "n02",
+      "question": "What did average length of stay come down to in the quarter?",
+      "reworded": "How long does a typical patient now remain admitted?",
+      "expected_answer": "3.6 days (from 3.9)",
+      "evidence": [
+        "Average length of stay came down to 3.6 days"
+      ],
+      "numbers": [
+        "3.6"
+      ]
+    },
+    {
+      "id": "n03",
+      "question": "Why has the Nagpur tower slipped?",
+      "reworded": "What is holding up the new building at Nagpur?",
+      "expected_answer": "The fire department asked for a second evacuation staircase under revised state norms, so the design was reopened",
+      "evidence": [
+        "the fire department asked for a second evacuation staircase"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n04",
+      "question": "What was the one-time charge of Rs. 6 crore in the mature hospital margin for?",
+      "reworded": "What did the older hospitals have to take a non-recurring hit for this quarter?",
+      "expected_answer": "Writing off an old hospital information system",
+      "evidence": [
+        "for writing off an old hospital information system"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n05",
+      "question": "What is the average cost of borrowing now?",
+      "reworded": "What interest rate is the company paying on its loans these days?",
+      "expected_answer": "8.35%",
+      "evidence": [
+        "Our average cost of borrowing is 8.35%"
+      ],
+      "numbers": [
+        "8.35"
+      ]
+    },
+    {
+      "id": "n06",
+      "question": "How many months from opening is Coimbatore targeted to break even?",
+      "reworded": "How soon after launch does management hope the Coimbatore hospital stops losing money?",
+      "expected_answer": "15 months (roughly November next year)",
+      "evidence": [
+        "we are targeting 15 months from opening"
+      ],
+      "numbers": [
+        "15"
+      ]
+    },
+    {
+      "id": "n07",
+      "question": "How much of the government scheme outstanding is more than 180 days old?",
+      "reworded": "How much of the money owed under state-funded health programmes has been unpaid for over six months?",
+      "expected_answer": "Rs. 74 crore",
+      "evidence": [
+        "Rs. 74 crore is more than 180 days old"
+      ],
+      "numbers": [
+        "74"
+      ]
+    },
+    {
+      "id": "n08",
+      "question": "What average tariff increase did the company get in its insurer renewals?",
+      "reworded": "How much of a price rise did the insurance companies agree to on average?",
+      "expected_answer": "4.5%",
+      "evidence": [
+        "the average tariff increase that we got was 4.5%"
+      ],
+      "numbers": [
+        "4.5"
+      ]
+    },
+    {
+      "id": "n09",
+      "question": "Why were transplants soft this quarter?",
+      "reworded": "Why were fewer organ transplants done than a year earlier?",
+      "expected_answer": "The state authorisation committee was not reconstituted after its term ended in July, so living donor cases could not get approvals",
+      "evidence": [
+        "the state authorisation committee was not reconstituted"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n10",
+      "question": "Who will move to Indore as project lead and hospital head?",
+      "reworded": "Who has been picked to run the planned Indore hospital?",
+      "expected_answer": "Dr. Prakash Ambekarnath",
+      "evidence": [
+        "Dr. Prakash Ambekarnath, who currently heads our Vadodara unit"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n11",
+      "question": "At what level is net debt expected to peak, and when?",
+      "reworded": "How high will borrowings get before they start falling, and in which year?",
+      "expected_answer": "Around Rs. 1,450 crore in FY27",
+      "evidence": [
+        "net debt to peak at around Rs. 1,450 crore in FY27"
+      ],
+      "numbers": [
+        "1,450"
+      ]
+    },
+    {
+      "id": "n12",
+      "question": "Why did the Chairman drop the idea of listing the diagnostics business?",
+      "reworded": "Why won't the lab testing arm be floated as a separate company on the stock market?",
+      "expected_answer": "The lab business is worth more to the group when it sits with the hospitals (fast reports, access to pathologists; avoids two sets of shareholders arguing over transfer price)",
+      "evidence": [
+        "worth more to us when it sits with the hospitals"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n13",
+      "question": "How many samples a month is diagnostics sending out to other labs?",
+      "reworded": "How many tests does the company currently outsource to outside laboratories each month?",
+      "expected_answer": "About 9,000 samples a month",
+      "evidence": [
+        "something like 9,000 samples a month to other labs"
+      ],
+      "numbers": [
+        "9,000"
+      ]
+    },
+    {
+      "id": "n14",
+      "question": "What occupancy is the existing Nagpur hospital running at?",
+      "reworded": "How full is the current Nagpur hospital?",
+      "expected_answer": "83%",
+      "evidence": [
+        "It is running at 83% occupancy"
+      ],
+      "numbers": [
+        "83"
+      ]
+    },
+    {
+      "id": "n15",
+      "question": "Which retention measure for nurses does the CEO say worked more?",
+      "reworded": "Of the steps taken to stop nurses quitting, which one does management think helped the most?",
+      "expected_answer": "The day-care creche (rather than the retention bonus)",
+      "evidence": [
+        "which one worked more, I would say the creche"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n16",
+      "question": "What happened to the time to discharge a patient at Mysuru after the new information system?",
+      "reworded": "How much faster do patients get to leave the Mysuru hospital since the new software came in?",
+      "expected_answer": "Down from six and a half hours to about four hours",
+      "evidence": [
+        "from six and a half hours to about four hours"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n17",
+      "question": "Why did the company stop using the sepsis alert in ICU?",
+      "reworded": "Why was the automatic infection warning in intensive care abandoned?",
+      "expected_answer": "Too many false alarms, and nurses had started ignoring it",
+      "evidence": [
+        "too many false alarms and the nurses had started ignoring it"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n18",
+      "question": "What percentage of the promoter holding is pledged at present?",
+      "reworded": "How much of the founding family's stake is currently put up as collateral for loans?",
+      "expected_answer": "4.2%",
+      "evidence": [
+        "At present 4.2% of the promoter holding is pledged"
+      ],
+      "numbers": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "n19",
+      "question": "What annual saving did the central purchasing committee for oncology drugs bring?",
+      "reworded": "How much money is saved each year by having cancer doctors jointly choose which medicine brands to buy?",
+      "expected_answer": "Rs. 11 crore a year",
+      "evidence": [
+        "got us a saving of Rs. 11 crore on an annual basis"
+      ],
+      "numbers": [
+        "11"
+      ]
+    },
+    {
+      "id": "n20",
+      "question": "What mistake does management admit on Rajkot?",
+      "reworded": "What does management blame for the Rajkot hospital struggling to fill its beds?",
+      "expected_answer": "The location: it is on the ring road while the town grew on the other side, and patients do not want to pay for the extra distance",
+      "evidence": [
+        "We made a mistake there on location",
+        "the town has grown on the other side"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n21",
+      "question": "What share of hospital revenue is room rent?",
+      "reworded": "If the government limited what hospitals can charge for rooms, what portion of hospital income would be exposed?",
+      "expected_answer": "12%",
+      "evidence": [
+        "room rent by itself is only 12% of our hospital revenue"
+      ],
+      "numbers": [
+        "12"
+      ]
+    },
+    {
+      "id": "n22",
+      "question": "Why did the company walk away from the Odisha hospital chain in September?",
+      "reworded": "What put the company off buying the hospital group in Odisha?",
+      "expected_answer": "Diligence found that a large part of the doctors' payments were not documented properly",
+      "evidence": [
+        "a large part of the doctors' payments were not documented properly"
+      ],
+      "numbers": []
+    },
+    {
+      "id": "n23",
+      "question": "How much could it cost if all the Mysuru founding doctors exercise their put option?",
+      "reworded": "What would the bill be if every minority owner of the Mysuru hospital chose to sell their shares to the company?",
+      "expected_answer": "About Rs. 340 crore",
+      "evidence": [
+        "it will be in the range of Rs. 340 crore"
+      ],
+      "numbers": [
+        "340"
+      ]
+    },
+    {
+      "id": "n24",
+      "question": "When does Joseph Kurisingal's contract run till?",
+      "reworded": "When is the chief executive's current term due to end?",
+      "expected_answer": "August 2026",
+      "evidence": [
+        "Joseph's contract runs till August 2026"
+      ],
+      "numbers": [
+        "2026"
+      ]
+    },
+    {
+      "id": "n25",
+      "question": "What worries the CEO the most for the next twelve months?",
+      "reworded": "What does the chief executive see as the biggest risk over the coming year?",
+      "expected_answer": "Opening three buildings in one year, i.e. the bandwidth of the same 30-40 senior people",
+      "evidence": [
+        "Opening three buildings in one year",
+        "It is the bandwidth of the same thirty or forty senior people"
+      ],
+      "numbers": []
+    }
+  ]
+}
