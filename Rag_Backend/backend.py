@@ -1,24 +1,42 @@
-"""Loads the embedding model and the database once, the first time they are needed."""
-from functools import lru_cache
+"""Loads the models and the database once, the first time they are needed."""
+from functools import wraps
+from threading import RLock
 
 import config
 
+_lock = RLock()
 
-@lru_cache(maxsize=1)
+
+def once(load):
+    """Load on first use. A second thread waits for the first instead of loading too."""
+    loaded = []
+
+    @wraps(load)
+    def get():
+        with _lock:
+            if not loaded:
+                loaded.append(load())
+            return loaded[0]
+
+    get.cache_clear = loaded.clear
+    return get
+
+
+@once
 def get_model():
     from sentence_transformers import SentenceTransformer
 
     return SentenceTransformer(config.EMBEDDING_MODEL)
 
 
-@lru_cache(maxsize=1)
+@once
 def get_reranker():
     from sentence_transformers import CrossEncoder
 
     return CrossEncoder(config.RERANK_MODEL)
 
 
-@lru_cache(maxsize=1)
+@once
 def get_client():
     import chromadb
     from chromadb.config import Settings

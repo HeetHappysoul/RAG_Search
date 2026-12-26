@@ -9,6 +9,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 
 CHROMA_PATH = os.getenv("CHROMA_PATH", str(BASE_DIR / "chroma_db"))
+UPLOADS_PATH = os.getenv("UPLOADS_PATH", str(BASE_DIR / "uploads"))
 EMBEDDING_MODEL = os.getenv(
     "EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"
 )

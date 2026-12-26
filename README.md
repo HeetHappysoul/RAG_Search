@@ -2,13 +2,13 @@
 
 Ask questions about a PDF and get answers based only on its text. Built for long financial documents such as earnings-call transcripts, where one exact number matters.
 
-It is a small FastAPI service written without LangChain or another RAG framework, so each step can be read, tested and measured.
+It is a small FastAPI app with a plain HTML page, written without LangChain or another RAG framework, so each step can be read, tested and measured.
 
 **Status: working prototype.** Upload and search are tested with the real database. The final answer step needs your own Gemini key, and its accuracy has **not been measured yet** in this version.
 
-## Demo
+![A question about a made-up hospital company, with the passage that answers it highlighted on page 3 of the PDF](docs/screenshot.jpg)
 
-> **Demo not recorded yet.** A short recording will go here once the answer step has been run with a key.
+The page works without a key: it finds the passages and highlights them in the PDF. With a Gemini key, it also writes an answer from those passages.
 
 ## Why I built it
 
@@ -28,11 +28,15 @@ flowchart LR
 
 | File in `Rag_Backend/` | Job |
 |---|---|
-| `main.py` | The two endpoints: `/upload` and `/ask` |
-| `ingest.py`, `chunking.py` | Read the PDF, split it and store it |
+| `main.py` | The API behind the page, and its safety checks |
+| `library.py` | Checks, saves, lists and removes PDFs |
+| `ingest.py`, `chunking.py` | Read the PDF, split it and store it with page numbers |
+| `pages.py` | Draws a page and finds where a passage sits on it |
 | `retrieve.py`, `search.py` | Vector search with re-ranking, plus keyword and hybrid search |
 | `generate.py` | Builds the prompt. `ask_gemini` is the only function that calls Gemini |
 | `config.py` | Model names, search mode and chunk settings |
+
+The page itself is in `web/`: one HTML file, one stylesheet and one script, with nothing to build.
 
 ## Search results
 
@@ -84,11 +88,7 @@ Create a key in [Google AI Studio](https://aistudio.google.com/apikey) and put i
 .venv\Scripts\python -m uvicorn main:app --app-dir Rag_Backend
 ```
 
-Open http://127.0.0.1:8000/docs. Send `/upload` this path, then ask a question with `/ask`:
-
-```json
-{"file_path": "legacy_streamlit_app/Afcons_Concall_Q1FY2026.pdf"}
-```
+Open http://127.0.0.1:8000 and choose a PDF, or open the sample. The key is optional.
 
 Run the checks, which need no key:
 
@@ -107,6 +107,8 @@ Run the checks, which need no key:
 | The small re-ranker | A larger one scored about the same in practice and was far too slow on my laptop | None seen |
 | A separate collection for each embedding model | Vectors from two models can't be compared, and mixing them would give wrong results with no error | Changing the model means uploading again |
 | One shared collection name in `config.py` | Upload and search once used different names, so every question failed. A test now covers this | None |
+| Show the passages first, then the answer | Search takes under a second and Gemini takes longer, and the proof matters more than the wording | Two requests for each question |
+| Highlight by matching letters and digits only | Two PDF readers disagree about spaces and line breaks, but agree on the letters | A passage with unusual symbols may not be highlighted |
 | Model name in `.env` | An earlier hard-coded model was retired by Google | A new model still needs re-testing |
 | Number checks instead of an AI judge | Easy to repeat, and the AI doesn't mark its own work | Answers without numbers need a person to read them |
 
@@ -114,7 +116,8 @@ Run the checks, which need no key:
 
 - The unseen test is still small: 50 questions on two transcripts. One is made up, and AI wrote both the document and the questions, so real documents may be harder.
 - Text PDFs only. Scanned pages and tables are not handled.
-- `/upload` reads a file path on the machine running the service, and there is no login. Run it on your own computer only.
+- There is no login. It only answers on your own computer, so don't put it on a public server.
+- PDFs you add are kept in `Rag_Backend/uploads` until you press Remove. The limits are 20 MB and 300 pages.
 - Search reads every stored chunk for each question, which is fine for a few documents but not thousands.
 - On Gemini's free tier, Google may use your content to improve its products. Don't use private documents.
 

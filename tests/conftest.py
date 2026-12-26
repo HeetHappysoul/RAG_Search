@@ -3,6 +3,7 @@ import numpy as np
 import pytest
 
 import backend
+import config
 from search import tokenize
 
 
@@ -47,13 +48,24 @@ class FakeCollection:
             i: r for i, r in self.rows.items() if r[2]["source"] != where["source"]
         }
 
-    def get(self):
-        return {"ids": list(self.rows), "documents": [r[0] for r in self.rows.values()]}
+    def _matching(self, where):
+        return {
+            i: r
+            for i, r in self.rows.items()
+            if not where or r[2]["source"] == where["source"]
+        }
 
-    def query(self, query_embeddings, n_results):
-        ranked = sorted(
-            self.rows, key=lambda i: -np.dot(self.rows[i][1], query_embeddings[0])
-        )
+    def get(self, where=None):
+        rows = self._matching(where)
+        return {
+            "ids": list(rows),
+            "documents": [r[0] for r in rows.values()],
+            "metadatas": [r[2] for r in rows.values()],
+        }
+
+    def query(self, query_embeddings, n_results, where=None):
+        rows = self._matching(where)
+        ranked = sorted(rows, key=lambda i: -np.dot(rows[i][1], query_embeddings[0]))
         return {"ids": [ranked[:n_results]]}
 
 
@@ -78,7 +90,8 @@ def model():
 
 
 @pytest.fixture
-def fake_backend(monkeypatch, model):
+def fake_backend(monkeypatch, model, tmp_path):
+    monkeypatch.setattr(config, "UPLOADS_PATH", str(tmp_path / "uploads"))
     client = FakeClient()
     for cached in (backend.get_client, backend.get_model):
         cached.cache_clear()

@@ -1,34 +1,143 @@
-from fastapi import FastAPI
-from pydantic import BaseModel
+import os
+from contextlib import asynccontextmanager
+from pathlib import Path
+from threading import Thread
 
-from generate import generate_answer
-from ingest import process_pdf
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+import library
+from backend import get_model, get_reranker
+from generate import NOT_FOUND, generate_answer
+from pages import marks, page_png, split_by_page
 from retrieve import get_context
 
-app = FastAPI(title="RAG_Search")
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = ROOT / "evaluation" / "unseen" / "fictional_company_call.pdf"
+SAMPLE_NAME = "Made-up hospital company, quarterly call.pdf"
 
 
-# --- THE BOUNCERS (Pydantic Models) ---
-class UploadRequest(BaseModel):
-    file_path: str
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Load the models in the background, so the first question isn't slow."""
+    Thread(target=lambda: (get_model(), get_reranker()), daemon=True).start()
+    yield
 
 
-class QuestionRequest(BaseModel):
-    query: str
+app = FastAPI(title="RAG_Search", lifespan=lifespan)
+# There is no login, so other websites must not reach it under another name.
+app.add_middleware(
+    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+)
 
 
-# --- DOOR 1: THE UPLOAD ENDPOINT ---
-@app.post("/upload")
-def upload_document(request: UploadRequest):
-    return process_pdf(file_path=request.file_path)
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    if not request.url.path.startswith("/docs"):
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+        )
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 
 
-# --- DOOR 2: THE ASK ENDPOINT (The Manager) ---
-@app.post("/ask")
-def ask_question(request: QuestionRequest):
-    search_result = get_context(request.query)
-    if search_result["status"] == "error":
-        return search_result  # Send the error back to the user
-    return generate_answer(
-        context=search_result["context"], user_query=request.query
-    )
+class Question(BaseModel):
+    query: str = Field(min_length=1, max_length=500)
+    document: str
+
+
+def saved_pdf(document: str) -> str:
+    path = library.pdf_path(document)
+    if not path:
+        raise HTTPException(404, "That document isn't here any more.")
+    return str(path)
+
+
+def add(name: str, data: bytes) -> dict:
+    try:
+        return library.add(name, data)
+    except library.Rejected as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@app.get("/api/status")
+def status():
+    return {
+        "documents": library.listing(),
+        "answers": bool(os.getenv("GEMINI_API_KEY")),
+    }
+
+
+@app.post("/api/documents")
+async def add_document(request: Request, name: str = "Untitled.pdf"):
+    if request.headers.get("content-type") != "application/pdf":
+        raise HTTPException(415, "Only PDF files work here.")
+    data = bytearray()
+    async for part in request.stream():
+        data += part
+        if len(data) > library.MAX_BYTES:
+            raise HTTPException(413, "That file is over 20 MB. Try a smaller PDF.")
+    return await run_in_threadpool(add, name, bytes(data))
+
+
+@app.post("/api/sample")
+def add_sample():
+    return add(SAMPLE_NAME, SAMPLE.read_bytes())
+
+
+@app.delete("/api/documents/{document}", status_code=204)
+def remove_document(document: str):
+    library.remove(document)
+
+
+@app.get("/api/documents/{document}/pages/{number}.png")
+def page_image(document: str, number: int):
+    image = page_png(saved_pdf(document), number)
+    if not image:
+        raise HTTPException(404, "That page doesn't exist.")
+    return Response(image, media_type="image/png")
+
+
+@app.post("/api/search")
+def search(question: Question):
+    """The passages closest to the question, and where each one is on its page."""
+    path = saved_pdf(question.document)
+    result = get_context(question.query, question.document)
+    if result["status"] != "success":
+        raise HTTPException(500, "The search failed. Try again.")
+    return {
+        "passages": [
+            {
+                "text": p["text"],
+                "places": [
+                    {"page": number, "marks": marks(path, number, part)}
+                    for number, part in split_by_page(p["text"], p["pages"])
+                ],
+            }
+            for p in result["passages"]
+        ]
+    }
+
+
+@app.post("/api/ask")
+def ask(question: Question):
+    """Gemini's answer, written only from the passages that search finds."""
+    saved_pdf(question.document)
+    found = get_context(question.query, question.document)
+    if found["status"] != "success":
+        raise HTTPException(500, "The search failed. Try again.")
+    result = generate_answer(found["context"], question.query)
+    if result["status"] != "success":
+        raise HTTPException(502, "Gemini didn't answer. Its free limit may be used up.")
+    answer = (result["answer"] or "").strip()
+    return {
+        "answer": answer,
+        "found": NOT_FOUND.rstrip(".").lower() not in answer.lower(),
+    }
+
+
+app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")

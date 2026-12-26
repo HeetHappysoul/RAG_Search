@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG_Search</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="name">RAG_Search</span>
+    <div id="library" class="library" hidden>
+      <label for="documents" class="unseen">Document</label>
+      <select id="documents"></select>
+      <button type="button" id="add" class="plain">Add a PDF</button>
+      <button type="button" id="remove" class="plain">Remove</button>
+    </div>
+  </header>
+
+  <p id="notice" class="notice" role="alert" hidden></p>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+
+  <main id="start" class="start" hidden>
+    <h1>Ask a PDF a question</h1>
+    <p>You get the passages that answer it, marked on the page they came from.</p>
+    <div id="drop" class="drop">
+      <button type="button" id="choose">Choose a PDF</button>
+      <span class="drop-hint">or drop it here</span>
+    </div>
+    <p>No PDF to hand? <button type="button" id="sample" class="link">Open the sample</button>, a made-up company's results call.</p>
+    <p class="small">Up to 20 MB and 300 pages. Scanned PDFs don't work yet.</p>
+    <p class="small privacy"></p>
+  </main>
+
+  <main id="desk" class="desk" hidden>
+    <section class="reading" aria-label="Question and passages">
+      <form id="form">
+        <label for="question">Your question</label>
+        <div class="asking">
+          <input id="question" type="text" maxlength="500" autocomplete="off" enterkeyhint="search">
+          <button type="submit" id="ask">Ask</button>
+        </div>
+      </form>
+      <div id="help" class="help"></div>
+      <div id="result" hidden>
+        <div id="answer" class="answer" aria-live="polite"></div>
+        <h2 id="passages-title">Passages</h2>
+        <ol id="passages"></ol>
+      </div>
+      <div id="earlier" hidden>
+        <h2>Earlier questions</h2>
+        <ul id="earlier-list"></ul>
+      </div>
+      <p class="small privacy"></p>
+    </section>
+
+    <section id="viewer" class="viewer" aria-label="Document page">
+      <div class="pager">
+        <button type="button" id="back" class="plain back">Back</button>
+        <span id="where" aria-live="polite"></span>
+        <button type="button" id="previous" class="plain">Previous</button>
+        <button type="button" id="next" class="plain">Next</button>
+      </div>
+      <div id="scroller" class="scroller" tabindex="0" aria-label="Page image">
+        <div id="sheet" class="sheet"><img id="page" alt=""></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="busy" class="busy" role="status" hidden></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
