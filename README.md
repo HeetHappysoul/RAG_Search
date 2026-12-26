@@ -21,49 +21,54 @@ flowchart LR
     P[PDF] --> T[Extract text] --> C[80-word chunks, 20-word overlap]
     C --> E[Embeddings] --> DB[(ChromaDB)]
     Q[Question] --> V[Vector search]
-    Q --> K[Keyword search, BM25]
     DB --> V
-    DB --> K
-    V --> F[Combine rankings]
-    K --> F
-    F --> G[Top 5 chunks + question] --> L[Gemini] --> A[Answer]
+    V --> R[Re-ranker reads the question with each of 20 chunks]
+    R --> G[Best 5 chunks + question] --> L[Gemini] --> A[Answer]
 ```
 
 | File in `Rag_Backend/` | Job |
 |---|---|
 | `main.py` | The two endpoints: `/upload` and `/ask` |
 | `ingest.py`, `chunking.py` | Read the PDF, split it and store it |
-| `retrieve.py`, `search.py` | Vector, keyword and hybrid search |
+| `retrieve.py`, `search.py` | Vector search with re-ranking, plus keyword and hybrid search |
 | `generate.py` | Builds the prompt. `ask_gemini` is the only function that calls Gemini |
 | `config.py` | Model names, search mode and chunk settings |
 
 ## Search results
 
-Run on 25 December 2026 with `python evaluation/run_retrieval.py`, on 20 questions about one 18-page transcript. A question counts as found only if all its evidence is in the top 5 chunks.
+A question counts as found only if all its evidence is in the top 5 chunks. Each one is asked twice: in words close to the document's, and **reworded** the way someone who hasn't read it would ask.
 
-Each question was asked twice: once in words close to the document's, and once **reworded**, to test meaning instead of matching words.
+**Unseen questions.** I chose the search method on 20 practice questions and locked it (tag `search-freeze-1`). Then I ran it once on 50 new questions, written by separate AI agents that never saw the code: 25 about the same transcript, and 25 about a new, made-up company's call.
 
-| Setup | Original wording | Reworded |
-|---|---|---|
-| Earlier version: semantic chunks + vector search | 9/20 | 4/20 |
-| Baseline: 80-word chunks + keyword search | **16/20** | 2/20 |
-| 80-word chunks + vector search | 9/20 | **7/20** |
-| **Current default: 80-word chunks + hybrid search** | 14/20 | 6/20 |
+| Search | Original wording | Reworded | Both |
+|---|---|---|---|
+| First version: semantic chunks + vector | 23/50 | 22/50 | 45/100 |
+| Baseline: keyword search only | **50/50** | 24/50 | 74/100 |
+| Previous default: MiniLM hybrid | 45/50 | 32/50 | 77/100 |
+| BGE vector search, no re-ranker | 41/50 | 38/50 | 79/100 |
+| **Current default: BGE vector + re-ranker** | 45/50 | **43/50** | **88/100** |
 
 What this shows:
 
-- Simple keyword search beats the embedding model when the question uses the document's words, but nearly fails when it is reworded.
-- Hybrid is not the best in either column. It is the default because it has the best total (20 of 40) and no severe weak spot.
-- Reworded questions are still a real weakness.
-- The new chunks send more text to Gemini, about 400 words against 96, so part of the gain comes from more context.
+- Reworded questions were the main weakness. The right chunk was usually found but ranked 10th to 50th. A second model that reads the question and chunk together now moves it up.
+- **Plain keyword search is still better when the question uses the document's own words.** It found all 50, and the current default missed 5.
+- The new document wasn't harder: 44 of 50, against 44 of 50 on the old one.
 
-Full numbers, including top 1 and top 3, are in [evaluation/results/retrieval.json](evaluation/results/retrieval.json).
+**Practice questions.** These 20 were used to choose the method, so they don't prove anything on their own. They are also harder:
+
+| Search | Original wording | Reworded |
+|---|---|---|
+| Baseline: keyword search only | **16/20** | 2/20 |
+| Previous default: MiniLM hybrid | 14/20 | 6/20 |
+| **Current default: BGE vector + re-ranker** | 15/20 | **12/20** |
+
+All setups except the first version send Gemini the same amount of text, about 400 words. Every score, including top 1, top 3 and which questions were missed, is in [evaluation/results/retrieval.json](evaluation/results/retrieval.json).
 
 **Answer accuracy: not run yet.** `evaluation/run_answers.py` checks that the expected numbers appear, and that 4 questions the document can't answer get "I do not know". An earlier version scored 3 out of 5 in a small test, described in [eval.md](legacy_streamlit_app/eval.md). That test hasn't been repeated.
 
 ## Setup
 
-You need Git and Python 3.14. The first run downloads the embedding model (about 90 MB). In PowerShell:
+You need Git and Python 3.14. The first run downloads two small models (about 220 MB). In PowerShell:
 
 ```powershell
 git clone https://github.com/HeetHappysoul/RAG_Search.git
@@ -98,17 +103,19 @@ Run the checks, which need no key:
 | Decision | Why | Trade-off |
 |---|---|---|
 | Overlapping word windows instead of semantic chunks | The similarity method left most sentences alone, so chunks averaged 14 words and lost their context | Sends more text to Gemini |
-| Hybrid search | Keywords find exact terms, and vectors help with rewording | Slightly worse than keywords alone on exact wording |
+| Re-rank 20 vector results and keep 5 | Fixes most reworded questions | Slower, and worse than keywords alone on exact wording |
+| The small re-ranker | A larger one scored about the same in practice and was far too slow on my laptop | None seen |
+| A separate collection for each embedding model | Vectors from two models can't be compared, and mixing them would give wrong results with no error | Changing the model means uploading again |
 | One shared collection name in `config.py` | Upload and search once used different names, so every question failed. A test now covers this | None |
 | Model name in `.env` | An earlier hard-coded model was retired by Google | A new model still needs re-testing |
 | Number checks instead of an AI judge | Easy to repeat, and the AI doesn't mark its own work | Answers without numbers need a person to read them |
 
 ## Known limits
 
-- One document and 20 questions is a small test. I also chose the settings using these questions, so expect lower scores on new documents.
+- The unseen test is still small: 50 questions on two transcripts. One is made up, and AI wrote both the document and the questions, so real documents may be harder.
 - Text PDFs only. Scanned pages and tables are not handled.
 - `/upload` reads a file path on the machine running the service, and there is no login. Run it on your own computer only.
-- Keyword search reads every stored chunk for each question, which is fine for a few documents but not thousands.
+- Search reads every stored chunk for each question, which is fine for a few documents but not thousands.
 - On Gemini's free tier, Google may use your content to improve its products. Don't use private documents.
 
 ## History
