@@ -1,0 +1,26 @@
+{
+ "company": "blue-star",
+ "promises": [
+  {
+   "call": "q4fy26_call",
+   "metric": "capex",
+   "low": 250,
+   "high": 350,
+   "unit": "inr_crore",
+   "bound": "range",
+   "due": "FY27",
+   "basis": "",
+   "speaker": "Nikhil Sohoni, Group CFO",
+   "page": 15,
+   "quote": "the annual capex can be anywhere in the region of around RS.250 Crore to RS.350 Crore.",
+   "verdict": "not_due",
+   "reported": null,
+   "reported_unit": null,
+   "reported_document": null,
+   "reported_page": null,
+   "reported_quote": null,
+   "why": "A yearly number given on 7 May 2026 in answer to a question on capex and the FY27 outlook, so it applies to FY27, which ends after 31 March 2026.",
+   "unsure": false
+  }
+ ]
+}

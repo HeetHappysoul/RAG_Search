@@ -1,0 +1,47 @@
+{
+ "company": "jubilant-foodworks",
+ "promises": [
+  {
+   "call": "q3fy26_call",
+   "metric": "capex",
+   "low": 700,
+   "high": 850,
+   "unit": "inr_crore",
+   "bound": "range",
+   "due": "FY26",
+   "basis": "",
+   "speaker": "Suman Hegde, CFO",
+   "page": 9,
+   "quote": "Our overall capex spend in the last couple of years have been in the range of anywhere between Rs. 700 crores to Rs. 850 crores. Yes, the supply chain capex has peaked, but we do not expect a significant movement downwards on the capex bill",
+   "verdict": "cant_tell",
+   "reported": 1004.9,
+   "reported_unit": "inr_crore",
+   "reported_document": "fy26_results",
+   "reported_page": 12,
+   "reported_quote": "Free Cashflow to Firm = Cashflow from Operations minus net Capex on cash basis instead of accrual basis",
+   "why": "Asked for this year's capex number, the CFO gave the past Rs 700-850 crore range and said no significant drop; whether that counts as a promise is debatable. Capex is not printed. Worked out from cash flow: consolidated FY26 12,521 - 2,472 = 10,049 mn = Rs 1,004.9 crore (above 850 + 10% = 935, a miss); standalone FY26 9,166 - 1,027 = 8,139 mn = Rs 813.9 crore (inside the range, kept). The call does not say which one the range describes. Past years fit standalone better (FY24 817, FY25 727; consolidated 848 and 871), so the consolidated figure may not be a like-for-like test.",
+   "unsure": true
+  },
+  {
+   "call": "q4fy26_call",
+   "metric": "units_added",
+   "low": 230,
+   "high": 250,
+   "unit": "count",
+   "bound": "range",
+   "due": "FY27",
+   "basis": "",
+   "speaker": "Sameer Khetarpal, CEO and MD",
+   "page": 3,
+   "quote": "we would open similar to about 230 to 250 kind of restaurants this year.",
+   "verdict": "not_due",
+   "reported": null,
+   "reported_unit": null,
+   "reported_document": null,
+   "reported_page": null,
+   "reported_quote": null,
+   "why": "Said on 20 May 2026 about store additions this year, so FY27, which ends after 31 March 2026.",
+   "unsure": false
+  }
+ ]
+}

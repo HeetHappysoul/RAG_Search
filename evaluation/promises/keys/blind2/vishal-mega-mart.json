@@ -1,0 +1,47 @@
+{
+ "company": "vishal-mega-mart",
+ "promises": [
+  {
+   "call": "q3fy26_call",
+   "metric": "units_added",
+   "low": 100,
+   "high": null,
+   "unit": "count",
+   "bound": "at_least",
+   "due": "FY26",
+   "basis": "gross new store openings",
+   "speaker": "Gunender Kapur",
+   "page": 3,
+   "quote": "So, for the current financial year, we will end at the upper end or slightly over 100 stores vis-à-vis that guidance.",
+   "verdict": "kept",
+   "reported": 105,
+   "reported_unit": "count",
+   "reported_document": "fy26_results",
+   "reported_page": 5,
+   "reported_quote": "25 Gross1 New stores added in Q4FY26 and 105 in FY26",
+   "why": "The upper end of the 80 to 100 guidance is 100 or slightly more; 105 stores were opened (gross), above 100. Net additions were 99, still within 5% of 100.",
+   "unsure": false
+  },
+  {
+   "call": "q3fy26_call",
+   "metric": "units_added",
+   "low": 80,
+   "high": 100,
+   "unit": "count",
+   "bound": "range",
+   "due": "FY27",
+   "basis": "gross new store openings",
+   "speaker": "Gunender Kapur",
+   "page": 9,
+   "quote": "But we would still retain a guidance of 80 to 100, because we do not think that we should be chasing a target irrationally there",
+   "verdict": "not_due",
+   "reported": null,
+   "reported_unit": null,
+   "reported_document": null,
+   "reported_page": null,
+   "reported_quote": null,
+   "why": "Answer to a question about the number of store additions for the next year, FY27, which ends after 31 March 2026.",
+   "unsure": false
+  }
+ ]
+}
