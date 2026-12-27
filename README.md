@@ -2,6 +2,8 @@
 
 On earnings calls, managers of listed companies give targets such as "20% to 25% growth this year". A few quarters later, hardly anyone goes back to check. This project reads the calls, finds each promise with a number, looks up what the company reported later, and shows both quotes side by side.
 
+**[See the results](https://heethappysoul.github.io/RAG_Search/)**
+
 ![Afcons Infrastructure's order target, repeated on three calls, next to what it reported](docs/promises.jpg)
 
 **Status: working prototype, tested on 10 Indian companies for the year to March 2026.** A program writes the results, so read the two quotes before you rely on one. It is not investment advice.
@@ -153,7 +155,7 @@ The accuracy of its written answers has **not been measured**. `evaluation/run_a
 | PostgreSQL for text, vectors and results | One database, and one query can filter by company and date before it ranks | Heavier to set up than ChromaDB |
 | No agent framework | The loop is one function with a fixed limit, so it can be read and tested | I had to write the retry and rate-limit code |
 | A small, cheap model with strict checks | Free to run, and code catches the wrong quotes | It misses some promises that a bigger model may find |
-| A static results page | Nothing to host, no key to leak, no bill | It only changes when I export again |
+| A static results page | Nothing to host, no key to leak, no bill | It only changes when I export again and copy `site/` to the `gh-pages` branch |
 | Overlapping word windows instead of semantic chunks | The similarity method left most sentences alone, so chunks averaged 14 words and lost their context | Sends more text to Gemini |
 | Re-rank 20 vector results and keep 5 | Fixes most reworded questions | Slower, and worse than keywords alone on exact wording |
 | The small re-ranker | A larger one scored about the same in practice and was far too slow on my laptop | None seen |
