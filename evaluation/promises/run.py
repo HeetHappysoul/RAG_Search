@@ -2,6 +2,7 @@
 
 python evaluation/promises/run.py practice
 python evaluation/promises/run.py blind
+python evaluation/promises/run.py blind2
 """
 
 import argparse
@@ -43,7 +44,7 @@ def claims(outcomes) -> list[Claim]:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("set", choices=("practice", "blind"))
+    parser.add_argument("set", choices=("practice", "blind", "blind2"))
     parser.add_argument("--filings", type=Path, default=ROOT / "filings")
     parser.add_argument("--keys", type=Path, default=HERE / "keys")
     parser.add_argument("--system", choices=SYSTEMS, action="append")
