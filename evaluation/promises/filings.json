@@ -472,5 +472,485 @@
     "sha256": "43482a752d358e54b65fdf663948fa70bb568f6bcd54849587deb4922d85a16b"
    }
   ]
+ },
+ {
+  "company": "Kalyan Jewellers",
+  "slug": "kalyan-jewellers",
+  "sector": "Jewellery stores",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-07",
+    "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Call%20Transcript%202026/q1.pdf",
+    "sha256": "c9b63942797db92f37c16e56b814a8d7f27da450aed28b304a6f0403c0d7ddc7"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-07",
+    "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Call%20Transcript%202026/Earnings%20Call%20Transcript%20for%20the%20quarter%20and%20half%20year%20ended%20September%2030,%202025.pdf",
+    "sha256": "89ba6ff9b7b21ebe6e2fd7628f7892db2e33412765d7455cc6a1d2fbd3204773"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-06",
+    "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Call%20Transcript%202026/Earnings%20Call_Transcript_Q3.pdf",
+    "sha256": "0ee664d24c7c3527cf90fe78fe4b9c4c4360aa100b26cb2dfdd95214bcc981f8"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-08",
+    "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Call%20Transcript%202026/Earnings%20Call%20Transcript%20for%20the%20quarter%20and%20year%20ended%2031st%20March%202026%20.pdf",
+    "sha256": "8fe0ae75256f26dfcf778375da3dc689a7e51b8db020c7a917eb6ca597dd9cf3"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-08",
+    "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202025-2026/Earnings%20Presentation%202026/Investor%20PresentationQ4_signed.pdf",
+    "sha256": "0b73344bf7e99b5a5b26c354393b48175c01adfa5f7ea093d3222f2cf9ad1a39"
+   }
+  ]
+ },
+ {
+  "company": "Lemon Tree Hotels",
+  "slug": "lemon-tree-hotels",
+  "sector": "Hotels",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-11",
+    "url": "https://www.lemontreehotels.com/factsheet/Policies/LTHL-Q1-FY26-Conference-Call-Transcript-11.08.2025.pdf",
+    "sha256": "f658d7ccb857701ae62286325614aef356eed7b51ab94ebdbdbecb46b371778b"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-13",
+    "url": "https://www.lemontreehotels.com/factsheet/Policies/LTHL_Q2_%26_H1_FY26_Conference_Calls_Transcript.pdf",
+    "sha256": "58d57a3a3294544e09d5412f3e12aceeee9a7fd065eb793d10a5d2c992f64a98"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-10",
+    "url": "https://www.lemontreehotels.com/factsheet/Policies/LTHL-Q3-%26-9M-FY26-Conference-Call-Transcript.pdf",
+    "sha256": "1b137f642b71d036e000042634d7ec7c49a5e4410ee48ed1ca9bb2094ce51c0c"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-29",
+    "url": "https://www.lemontreehotels.com/factsheet/Policies/LTHL-Q4-FY26-Conference-Call-Transcript.pdf",
+    "sha256": "4b422d3a122f0e824e9a8c6b5de4399c03a7dffea9637d82afe181812747824e"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-29",
+    "url": "https://www.lemontreehotels.com/factsheet/Policies/Investor-Presentation-Q4-%26-FY26.pdf",
+    "sha256": "784d1d74870fbe8aa9e257f408c8f45cf5c2a215d2e65d1098ac0a94e7adb353"
+   }
+  ]
+ },
+ {
+  "company": "Jubilant FoodWorks",
+  "slug": "jubilant-foodworks",
+  "sector": "Restaurants",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-13",
+    "url": "https://www.jubilantfoodworks.com/Uploads/Files/1230foodfile-Q1FY26Transcript.pdf",
+    "sha256": "d431dcaf3b29e9d7bb6069c22a2ef39db060db83404e4d3e8c809024764771d2"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-13",
+    "url": "https://www.jubilantfoodworks.com/Uploads/Files/1275foodfile-Q2FY26EarningsCallTranscriptFinal.pdf",
+    "sha256": "1196d36c7ad762217b5072f08a9248b014117bcb65347a6ed9bc9bd2b59d5f03"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-10",
+    "url": "https://www.jubilantfoodworks.com/Uploads/Files/1308foodfile-q3fy26-earnings-call-transcriptq3fy26.pdf",
+    "sha256": "02eeb067264e01d27f37e0818fc365aed3fe1327b915274484fe8627bd826b75"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-20",
+    "url": "https://www.jubilantfoodworks.com/Uploads/Files/1356foodfile-Q4FY26_Earningscalltranscript.pdf",
+    "sha256": "5ce5e7c7a29e0eea3cecbb5798f613eeaeb91cb4689d4e5060daeb371c061493"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-20",
+    "url": "https://www.jubilantfoodworks.com/Uploads/Files/1344foodfile-earningspresentation_n.pdf",
+    "sha256": "ef739c9770394d18d7519cbbfa329c4d5159802b6a737c096d57f8da9f1c35ea"
+   }
+  ]
+ },
+ {
+  "company": "Vishal Mega Mart",
+  "slug": "vishal-mega-mart",
+  "sector": "Value retail stores",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-14",
+    "url": "https://aboutvishal.com/resources/media/files/7320d1fd-add4-4ce6-96c0-020a0758e140.pdf",
+    "sha256": "9cb4bb9a629fa2afbde1db1e1c370b9377383b90b81f6b5a1c940ac1bff5c4bd"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-14",
+    "url": "https://aboutvishal.com/resources/media/files/1a1a1bc7-307b-42ee-b01a-892485b9c3d5.pdf",
+    "sha256": "82ad9d08e64e1dc58f7ea1473d8b4d9eec5fa3687679c46f31d280a86e8321f6"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-28",
+    "url": "https://aboutvishal.com/resources/media/files/780be287-cf54-407a-821a-328114f8ddec.pdf",
+    "sha256": "a77435ff614ef40fabd4cb7969ecbe3ea0d211dc1a807b54ed101d6a723a7027"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-15",
+    "url": "https://aboutvishal.com/resources/media/files/7b69ad01-0db8-4ce5-92a4-667592f08627.pdf",
+    "sha256": "3a3008c47c52976e3b5b8bb9bc1fb014607a81dbec36e84b16a014ead214e231"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-14",
+    "url": "https://aboutvishal.com/resources/media/files/781d51db-3d82-4222-be74-9cd771a0e671.pdf",
+    "sha256": "cfd3e6cd93572979b72fe0042aca1fc5a7515dc08de0debe65bec32b39982180"
+   }
+  ]
+ },
+ {
+  "company": "Max Healthcare",
+  "slug": "max-healthcare",
+  "sector": "Hospitals",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-14",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/27ca5acb-a339-4512-a857-08805d78d44a.pdf",
+    "sha256": "c4fcf39d8e1dd605129ad705af9efcb08bacb00397f8ab62a0d34e55c2850d25"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-17",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/7a905df4-c8df-4945-8494-e060944ce284.pdf",
+    "sha256": "f625a91cfd13101465ff9a01a95c8c02ef7aab0ad0a2e1d80f9f07720110789b"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-06",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b765c0b2-67cc-4aea-91e7-7bffcbeff79b.pdf",
+    "sha256": "b32b19729b9ba4cad1736a55367a4867580c1ad1b188f528d572a0e98e92f598"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-22",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/32d9c73a-07ea-42f8-bffa-14ed214222b7.pdf",
+    "sha256": "04d4abcfaebc85742d8f9506fa7d45becfe09a611458a19c0a8f50ae304e27b5"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-21",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/37289118-d896-4f57-82b5-9cb704e121a0.pdf",
+    "sha256": "2be1e7e745aff36caf99596b0a5ea9023b49094ab463f9fd31ecba3e821ffc70"
+   }
+  ]
+ },
+ {
+  "company": "PVR INOX",
+  "slug": "pvr-inox",
+  "sector": "Cinemas",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-06",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d44bd124-dad3-439b-a759-f1aca3405612.pdf",
+    "sha256": "9c654ba72233f843c9bdc11e58b0b867bf82a562bb9cc7e757d2639977feef37"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-17",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/bf7ebb43-5b37-44d9-842e-45636948dc1a.pdf",
+    "sha256": "763dd8d1b6f3b76b1c366e08e61337729076d1dacd95d027b1f32bcdb81d243b"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-05",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/47790d37-6880-4908-860b-9b20dc78e149.pdf",
+    "sha256": "1fddccb7ba48e0748f8b68732146a5e74ee850ac89a63ec835c5700ab4a07cec"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-11",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/f2a87633-fd9b-4c50-baf5-41932ff645f6.pdf",
+    "sha256": "8e9540dacdf3cc9efcbbad22245a32e6fc29db52042115a7a010c2f244f7e0cc"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-11",
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/946659ab-92a0-4f90-8525-ad855f1386f1.pdf",
+    "sha256": "36541599b7581a318c993297e4929c6a8e8eced37d45f835ccffd4b30c6335af"
+   }
+  ]
+ },
+ {
+  "company": "KEC International",
+  "slug": "kec-international",
+  "sector": "Power lines / EPC",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-29",
+    "url": "https://www.kecrpg.com/public/media/earningsCallRecordingFilesMedia/KEC%20Q1%20FY26%20Earnings%20Call%20Transcript.pdf",
+    "sha256": "5422d797c1081acb9c52c9c396dc22bda038b49cd7a93650e2d2912812c9170e"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-11",
+    "url": "https://www.kecrpg.com/public/media/earningsCallRecordingFilesMedia/KEC%20Q2%20FY26%20Earnings%20Call%20Transcript.pdf",
+    "sha256": "73edd09e91223554ca8df1fffadd5bfee56b7070694b048325b31c4d6d9cf1eb"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-30",
+    "url": "https://www.kecrpg.com/public/media/earningsCallRecordingFilesMedia/KEC%20Earnings%20Call%2030th%20Jan%202026.pdf",
+    "sha256": "de1568bceedf9958850d4ebd474b5bdb53ee69d8dad36f063b642699a9eb0a95"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-18",
+    "url": "https://www.kecrpg.com/public/media/earningsCallRecordingFilesMedia/KEC%20Q4%20FY26%20Earnings%20Call%20Transcript.pdf",
+    "sha256": "9203afbc013e9f18b2310e308e32eace89ab2a6d890458a1224df566583192bb"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-16",
+    "url": "https://www.kecrpg.com/media/investorAnalystsFilesMedia/Investor%20Presentation%20Q4%20FY26.pdf",
+    "sha256": "b8ea49a7bb0c7a9ad5dc436b86b881d3bc36877bd262b90849749cae91f448be"
+   }
+  ]
+ },
+ {
+  "company": "Syngene International",
+  "slug": "syngene-international",
+  "sector": "Drug research services",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-24",
+    "url": "https://cdn.syngeneintl.com/2025/07/29194816/Syngene-Earnings-July24-2025.pdf",
+    "sha256": "dc43f6b2c40d14aeb0f2ffef04b916f5c4969a3540204527122e6eb4926377be"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-06",
+    "url": "https://cdn.syngeneintl.com/2025/11/12234652/Syngene-Earnings-Nov06-2025.pdf",
+    "sha256": "0d9327a916739c474689f17f8a6f334eac84cdb5ff08cb5675580b9b3073192a"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-23",
+    "url": "https://cdn.syngeneintl.com/2026/01/29214627/Earnings-call-transcript_Jan23-2026.pdf",
+    "sha256": "73125f8784e38060f037f1efd50b12d2a7eaa65b9bdcd45a292c08a8c2332085"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-04-30",
+    "url": "https://www.syngeneintl.com/wp-content/uploads/2026/05/IR-Call-Transcript-Q4FY26.pdf",
+    "sha256": "55f8d4979a29541085818037ee2b321ef13bd9e3e9451867b61368b4be249383"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-04-30",
+    "url": "https://www.syngeneintl.com/wp-content/uploads/2026/05/Investor-Presentation-Q4-FY26.pdf",
+    "sha256": "82463db9aa9835896b06efa2b891911ea2f814d6595166714792d909ad7acb0c"
+   }
+  ]
+ },
+ {
+  "company": "Blue Star",
+  "slug": "blue-star",
+  "sector": "Air conditioning",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-07",
+    "url": "https://resources.bluestarindia.com/transcript_bluestar_aug07_2025_final_b1d34eb1d4.pdf",
+    "sha256": "0cb4afedaae859eb76497b118e5f16910d4e951d120afeca05e27adb7eab9e2d"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-06",
+    "url": "https://resources.bluestarindia.com/transcript_q2fy26_8986c460b6.pdf",
+    "sha256": "ee015e8110a969e3009047ff1a4d7d701e95fedd746169b64a9a57b08da37605"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-30",
+    "url": "https://resources.bluestarindia.com/earnings_call_transcripts_q3_9mfy26_57cab425bb.pdf",
+    "sha256": "a68de6812103b7ecc205d08937b9f9d8d0392ab09fff8f0677caad857cf835b3"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-07",
+    "url": "https://resources.bluestarindia.com/lettertoexchanges_q4fy26earningscalltranscriptsigned_ce05a011da.pdf",
+    "sha256": "f91342c422624f21a64d1774eb6a24f842b62c7a1b2cd2235c23f4e8708aed9f"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-07",
+    "url": "https://resources.bluestarindia.com/investor_presentation_q4fy26_bc1688b0ad.pdf",
+    "sha256": "d9514f14cf73ae37bddc60d1ae587525e124e785a0449cd3f7c817015c45a428"
+   }
+  ]
+ },
+ {
+  "company": "UltraTech Cement",
+  "slug": "ultratech-cement",
+  "sector": "Cement",
+  "set": "blind2",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-21",
+    "url": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/earnings-call/ultratech-cement-limited-earnings-call-transcript-q1fy26.pdf",
+    "sha256": "61bb726d7f4a533dd454d7eb16459904bb3226768091d42f2ed10547ebad4674"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-18",
+    "url": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/earnings-call/ultratech-cement-limited-earnings-call-transcript-q2fy26.pdf",
+    "sha256": "c8692e3279145f064694b9c321ef21441a0f55868234ddfffb693cba8df54024"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-24",
+    "url": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/earnings-call/ultratech-cement-limited-earnings-call-transcript-q3-fy26.pdf",
+    "sha256": "c6985110f893d0cbccb0852ba998fcd656cbf91af5a375c7972d1f59de8b0b1e"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-04-27",
+    "url": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/earnings-call/ultratech-cement-limited-earnings-call-transcript-q4fy26.pdf",
+    "sha256": "6af0409649c6cddba62ea583be6ac343b7b69922cab1e6a5cc2e40a3a932bd2d"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-04-27",
+    "url": "https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/financials/investor-update/q4fy26-investor-presentation.pdf",
+    "sha256": "dd5b9faa08630573f6796af0c63b1815df867e8d4f8743cdafb1617f3f19b048"
+   }
+  ]
  }
 ]

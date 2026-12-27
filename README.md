@@ -4,46 +4,65 @@ On earnings calls, managers of listed companies give targets such as "20% to 25%
 
 **[See the results](https://heethappysoul.github.io/RAG_Search/)**
 
-![Afcons Infrastructure's order target, repeated on three calls, next to what it reported](docs/promises.jpg)
+![The results page: a list of promises, and Afcons Infrastructure's growth target next to what it reported](docs/promises.jpg)
 
-**Status: working prototype, tested on 10 Indian companies for the year to March 2026.** A program writes the results, so read the two quotes before you rely on one. It is not investment advice.
+**Status: working prototype, tested on 20 Indian companies for the year to March 2026.** A program writes the results, so read the two quotes before you rely on one. It is not investment advice.
 
 ## Test results
 
-I tuned the checker on 3 companies and locked it (tag `promises-freeze-1`). Then I ran it once on 7 companies it had never seen, against an answer key of 46 promises.
+Two blind tests. Each time I locked the code with a tag first, then ran it on companies it had never seen, against an answer key written by separate AI agents that never saw the code.
+
+**Second blind test: 10 companies, 62 promises** (code locked as `promises-freeze-2`)
+
+| System | Promises found | Found, with the right verdict | Extra promises | Wrongly called "missed" |
+|---|---|---|---|---|
+| Keyword rules, no AI | 2 of 62 | 2 of 62 | 47 | 12 |
+| Earlier version: search one PDF, then ask | 18 of 62 | 14 of 62 | 15 | 2 |
+| **This version** | **38 of 62** | **29 of 62** | 12 | **1** |
+
+**First blind test: 7 companies, 46 promises** (code locked as `promises-freeze-1`)
 
 | System | Promises found | Found, with the right verdict | Extra promises | Wrongly called "missed" |
 |---|---|---|---|---|
 | Keyword rules, no AI | 10 of 46 | 7 of 46 | 49 | 21 |
 | Earlier version: search one PDF, then ask | 24 of 46 | 22 of 46 | 13 | 4 |
-| **This version** | **33 of 46** | **28 of 46** | 7 | **0** |
+| **That version** | **33 of 46** | **28 of 46** | 7 | **0** |
 
 What this shows:
 
-- **It never wrongly said that a company missed a promise.** The earlier version did that 4 times. Of the 7 real misses, this version called 3 and left the others undecided or not found.
-- **It still misses more than a quarter of the promises.** The worst case is Apollo Hospitals, where it found none of 9. Most of those are numbers of new hospital beds, which is the metric it handles worst.
-- When it found a promise it was careful: 28 of 33 verdicts were right, and the other 5 said "can't tell".
-- It is slower and uses about twice as many tokens as the earlier version: about 11 AI requests per company.
+- **It gets about half of the promises right, and the second set was harder:** 47% right against 61%. The earlier version fell from 48% to 23%.
+- **It wrongly called one promise "missed".** UltraTech's manager promised 10% volume growth and gave the base, 135.8 million tonnes. On that base growth was 13.6%. The company later restated the base and printed 8.6%, and the checker used the printed number. The key marks this entry as debatable, but it counts as a mistake.
+- **It called one real miss "kept".** KEC's results show two debt totals. The checker took the smaller one, and the promise fits the larger one.
+- **It leaves most real misses undecided or doesn't find them.** It caught 4 of 15, and the earlier version caught 6. Being careful has a price.
+- **Debt is its weakest number:** it found 2 of 8 debt promises. New beds and stores, the weak spot of the first test, went from none of 8 found to 13 of 15.
+- It costs more: about 15 AI requests per company, and 2.7 times the tokens of the earlier version.
 
-After this test I fixed two weaknesses I had found by reading the code: a fall could be read as growth, and only "missed" got a second look. On the same 7 companies the final code still gets 28 of 46 right with no wrong "missed", and it now catches 4 of the 7 real misses. That second score is not blind. On the 3 practice companies it went from 25 to 23 of 29, with one "missed" that the key disagrees with, because the AI doesn't always answer the same way twice.
+Nothing has been changed since the second test. Any later fix will be scored as "not blind".
 
-**Counts of new beds and stores.** The checker used to find none of Apollo's 8. Managers name the hospitals one by one, and the rules read each as "one project". Counts now get their own question, asked only in calls that mention openings. Code then works out what each number counts. If a promise is about 700 beds and the filing says "4 new hospitals", or gives one quarter, one brand, a plan or the running total, the answer is "can't tell" and never "missed".
+The results page only shows results that also match the answer key, because it makes public claims about real companies. That makes the page look better than the program is.
 
-On the same 7 companies the checker now finds 37 of 46 promises and gets **31 right**, still with no wrong "missed". The 3 practice companies score the same as before. **This is not a blind result:** I wrote these fixes while looking at Apollo, the only company here with such counts in the key.
+**How far to trust this:**
 
-An earlier run, before the code checked what a number counts, got 33. The 2 lost promises are Apollo's bed targets for FY27 and FY28. In the later run the AI gave the whole 1,500 beds to one year, and code now drops that number. Asked the same question six more times, half with the older wording, it split the beds correctly every time. So expect this score to move by a promise or two between runs. This version uses about 18% more tokens than the one without counts. Results are in [blind_fair_counts.json](evaluation/promises/results/blind_fair_counts.json), and the earlier run is in [blind_with_counts.json](evaluation/promises/results/blind_with_counts.json).
-
-The results page only shows results that also match the answer key, because it makes public claims about real companies.
-
-**How far to trust this test:**
-
-- AI agents that never saw the code wrote the answer key by reading the PDFs, and a second set checked it. **No person has checked it yet.**
-- 15 of the 46 entries are marked as debatable. Counting only the rest, the checker got 26 of 31 right.
-- The run stopped several times because the free AI model was overloaded or a number came back in an odd format. It continued from saved answers. In between I only changed how it retries and how it reads numbers such as "1,100", not what it asks or how it decides.
-- It is one financial year and 7 companies, so the numbers could move a lot with more.
+- AI agents wrote the answer keys by reading the PDFs, and others checked them. **No person has checked them yet.**
+- 27 of the 62 entries, and 15 of the 46, are marked as debatable. Counting only the rest, the checker got 22 of 35 and 26 of 31 right.
+- Both runs stopped several times because the free AI model was overloaded, or my internet dropped, and continued from saved answers. In the first run I changed how it retries and how it reads numbers such as "1,100" in between. In the second run the code stayed the same.
+- While I looked for the second set of companies, search results showed a few of their yearly headlines. The agents who wrote the key worked only from the PDFs.
+- It is one financial year and 17 companies. The AI also doesn't always answer the same way twice, so a score can move by a promise or two.
 - The verdict maths is the same code in all three systems. The earlier version and this one use the same AI model.
 
-The rules for the key are in [LABELLING.md](evaluation/promises/LABELLING.md), and every result is in [blind.json](evaluation/promises/results/blind.json).
+<details>
+<summary>What changed between the two tests (these scores are not blind)</summary>
+
+- After the first test I fixed two weaknesses that I had found by reading the code: a fall could be read as growth, and only "missed" got a second look. On the same 7 companies it still got 28 of 46, with no wrong "missed".
+- Then counts of new beds and stores got their own question, because the checker had found almost none of Apollo's. Code now works out what each number counts. If a promise is about 700 beds and the filing says "4 new hospitals", the answer is "can't tell" and never "missed". That took the same 7 companies to 31 of 46.
+- An earlier run of those fixes got 33. The AI then gave Apollo's whole 1,500 beds to one year, and code dropped the number. I kept the lower score. Both runs are saved: [31](evaluation/promises/results/blind_fair_counts.json) and [33](evaluation/promises/results/blind_with_counts.json).
+- On the 3 practice companies the score is 23 of 29, with one "missed" that the key disagrees with.
+
+</details>
+
+Every quote and verdict from the tests is saved: [second test](evaluation/promises/results/blind2.json), [first test](evaluation/promises/results/blind.json).
+
+**Test your own tool.** The [test set](evaluation/promises/README.md) has the answer keys for all 20 companies, links to the filings and a scoring script.
 
 ## How it works
 
@@ -95,20 +114,22 @@ Copy-Item .env.example .env
 .venv\Scripts\python -m http.server 8010 --bind 127.0.0.1 --directory site
 ```
 
-**Run the checker.** Put a key from [Google AI Studio](https://aistudio.google.com/apikey) in `.env`. The PDFs belong to the companies, so they aren't in this repo. Download them from the links in [filings.json](evaluation/promises/filings.json) and save them as `filings/<company>/<id>.pdf`. Then:
+**Run the checker.** Put a key from [Google AI Studio](https://aistudio.google.com/apikey) in `.env`. The PDFs belong to the companies, so they aren't in this repo. The first command downloads one set of them from the companies' own links. Then:
 
 ```powershell
+.venv\Scripts\python evaluation/promises/get_filings.py practice --to filings
 docker compose up -d
 .venv\Scripts\python -m tracker load afcons
 .venv\Scripts\python -m tracker check afcons
 .venv\Scripts\python -m tracker export
 ```
 
-**Run the tests.** They need no key. The database tests are skipped unless `DATABASE_URL` is set, and CI runs them against a real PostgreSQL.
+**Run the tests.** They need no key. The last one covers the results page and needs Node.js 20 or newer. The database tests are skipped unless `DATABASE_URL` is set, and CI runs them against a real PostgreSQL.
 
 ```powershell
 .venv\Scripts\python -m pytest
 .venv\Scripts\python -m ruff check .
+node --test tests/site.test.mjs
 ```
 
 **Use it from an AI assistant.** `python -m tracker.mcp_server` starts an MCP server with three read-only tools: `list_companies`, `get_promises` and `search_filings`.
@@ -177,11 +198,19 @@ The accuracy of its written answers has **not been measured**. `evaluation/run_a
 
 - English calls of Indian companies with a March year end, in PDFs that contain text. No scans.
 - Only 11 numbers are followed, such as revenue growth, margins, new orders and capital spending. Bank measures like loan growth are not.
-- Counts of new stores, beds and other sites have only been tested on one real company, Apollo Hospitals. The rules for them are strict, so some fair numbers will end as "can't tell".
+- Some companies report a number in more than one way: debt with and without supplier credit, or growth on a restated base. The checker can pick the wrong one.
+- The rules for counts of new stores and beds are strict, so some fair numbers end as "can't tell".
 - Targets for one segment, or "in the medium term", are left out on purpose.
 - Special definitions, such as constant currency, are shown but not adjusted for.
 - The question page has no login. It only answers on your own computer, so don't put it on a public server.
 - On Gemini's free tier, Google may use your content to improve its products. Don't use private documents.
+
+## Licence
+
+- **Code:** [MIT](LICENSE).
+- **Answer keys** in `evaluation/promises/keys/`: [CC BY 4.0](evaluation/promises/keys/LICENSE). You can use and change them if you credit this project.
+- The short quotes in the keys, and the filings they come from, belong to the companies. Neither licence covers them.
+- The page's icons are from [Lucide](site/lucide-LICENSE.txt), and its font is [Schibsted Grotesk](site/schibsted-grotesk-LICENSE.txt). Each has its own licence.
 
 ## History
 
