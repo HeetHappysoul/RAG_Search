@@ -52,7 +52,7 @@ class OneCompany:
 
 def test_the_page_gets_both_quotes_and_the_worked_out_growth(tmp_path):
     out = tmp_path / "site" / "data.json"
-    assert export(OneCompany(), out, tmp_path / "none.json") == (1, 0)
+    assert export(OneCompany(), out, [tmp_path / "none.json"]) == (1, 0)
     data = json.loads(out.read_text("utf-8"))
     [company] = data["companies"]
     [row] = company["promises"]
@@ -61,7 +61,8 @@ def test_the_page_gets_both_quotes_and_the_worked_out_growth(tmp_path):
     assert row["worked_out"] == "11,948 and 12,548"
     assert row["promise"]["page"] == 3
     assert row["result"]["document"] in company["documents"]
-    assert data["test"] is None
+    assert (row["low"], row["high"], row["value"]) == (20, 25, -4.8)
+    assert data["tests"] == []
 
 
 def test_how_a_promise_is_worded():

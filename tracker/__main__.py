@@ -53,7 +53,8 @@ def main() -> None:
     with Store.open() as store:
         if options.job == "export":
             out = ROOT / "site" / "data.json"
-            results = ROOT / "evaluation/promises/results/blind.json"
+            folder = ROOT / "evaluation/promises/results"
+            results = [folder / "blind2.json", folder / "blind.json"]
             written, left_out = export(store, out, results, reviewed)
             print(f"{written} promises written to {out}")
             print(
