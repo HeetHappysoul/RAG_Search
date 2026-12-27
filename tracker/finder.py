@@ -15,6 +15,16 @@ from pydantic import BaseModel, Field
 from tracker.llm import AI, Number
 from tracker.models import LABELS, UNITS, Bound, Metric, Promise, Role, Turn, Unit
 from tracker.periods import BadPeriod, clean, end_of
+from tracker.sites import (
+    FINER,
+    HOW_MANY,
+    OPENING,
+    PARTLY,
+    SITE,
+    counted,
+    label_for,
+    named,
+)
 
 RULES = f"""You read the transcript of an Indian listed company's earnings call and list the numeric promises that MANAGEMENT made about the future of the WHOLE company.
 
@@ -94,7 +104,7 @@ class Audit(BaseModel):
     remove: list[Removal] = Field(default_factory=list)
 
 
-COUNT_RULES = """You read passages from an Indian listed company's earnings call and list how many NEW SITES management said the company will open or add in a period. Sites are the places or the capacity that the company runs: hospitals or beds, stores, showrooms, branches, hotels or rooms, plants, warehouses.
+COUNT_RULES = """You read passages from an Indian listed company's earnings call and list how many NEW SITES management said the company will open or add in a period. Sites are the places or the capacity that the company runs: hospitals or beds, stores, showrooms, restaurants, cafes, branches, hotels or rooms, cinema screens, plants, warehouses.
 
 Each line is one turn: [turn number] ROLE Speaker: words.
 
@@ -161,25 +171,6 @@ class Count(BaseModel):
 
 class CountList(BaseModel):
     counts: list[Count] = Field(default_factory=list)
-
-
-WORDS = [
-    *("one", "two", "three", "four", "five", "six"),
-    *("seven", "eight", "nine", "ten", "eleven", "twelve"),
-]
-SITE = re.compile(
-    r"\b(?:beds?|hospitals?|clinics?|stores?|outlets?|showrooms?|restaurants?|"
-    r"branch(?:es)?|hotels?|rooms|keys|plants?|factor(?:y|ies)|warehouses?|cent(?:re|er)s?)\b",
-    re.IGNORECASE,
-)
-OPENING = re.compile(
-    r"\b(?:open|add|commission|operationali|launch|roll(?:ing)? out|set(?:ting)? up|"
-    r"new\b|com(?:e|es|ing) (?:in|up)\b|expan)",
-    re.IGNORECASE,
-)
-# A company may give both beds and hospitals for a year. The finer number wins.
-FINER = re.compile(r"\b(?:beds?|rooms?|keys)\b", re.IGNORECASE)
-HOW_MANY = re.compile(rf"\d|\b(?:{'|'.join(WORDS)})\b", re.IGNORECASE)
 
 
 def openings(turns: list[Turn]) -> list[Turn]:
@@ -264,16 +255,6 @@ def supported(value: Decimal | None, text: str) -> bool:
     return any(n * scale == value for n in numbers_in(text) for scale in SCALES)
 
 
-def counted(value: Decimal | None, text: str) -> bool:
-    """Is this count in the text, in digits or as a word? The 26 in "FY26" isn't one."""
-    if value is None:
-        return True
-    plain = re.sub(r"\b(?:FY|Q|H)\s?['’]?\d+", " ", text, flags=re.IGNORECASE)
-    words = {w.casefold() for w in re.findall(r"[A-Za-z]+", plain)}
-    named = {Decimal(n) for n, word in enumerate(WORDS, start=1) if word in words}
-    return value in numbers_in(plain) | named
-
-
 def place(found: Found, turns: dict[int, Turn]) -> Found:
     """Put a quote back on its turn if the AI copied it well but miscounted."""
     quote = letters(found.quote)
@@ -286,6 +267,24 @@ def place(found: Found, turns: dict[int, Turn]) -> Found:
     if holders[0].role in (Role.MANAGEMENT, Role.UNKNOWN):
         return found.model_copy(update={"turn": holders[0].n, "asked_in": None})
     return found.model_copy(update={"asked_in": holders[0].n})
+
+
+def with_kind(found: Found) -> Found:
+    """Make sure a count says what it counts, in the words of its own quote if it can.
+
+    "New stores" becomes "new Tanishq stores" if the quote says so. Otherwise one brand's
+    promise could later be compared with the whole company's number.
+    """
+    if found.metric is not Metric.UNITS_ADDED:
+        return found
+    label = label_for(found.low if found.low is not None else found.high, found.quote)
+    kind = found.basis if SITE.search(found.basis) else ""
+    if not kind or named(label)[1] - named(kind)[1]:
+        kind = label or kind or found.covers
+    net = "net " if re.search(r"\bnet\b", found.quote, re.IGNORECASE) else ""
+    if net and "net" not in kind.casefold().split():
+        kind = net + kind
+    return found.model_copy(update={"basis": kind})
 
 
 def check(found: Found, turns: dict[int, Turn], call_date: date) -> str | None:
@@ -303,8 +302,10 @@ def check(found: Found, turns: dict[int, Turn], call_date: date) -> str | None:
         return "the quote isn't in that turn"
     if not found.whole_company:
         return f"only covers part of the company: {found.covers}"
-    if found.metric is Metric.UNITS_ADDED and not SITE.search(found.covers):
-        return f"not a number of sites: {found.covers}"
+    if found.metric is Metric.UNITS_ADDED and not SITE.search(found.basis):
+        return f"not a number of sites: {found.basis or found.covers}"
+    if found.metric is Metric.UNITS_ADDED and PARTLY.search(found.quote):
+        return "the quote says only part of this number is for one period"
     if found.unit not in UNITS[found.metric]:
         return "the wrong unit for this metric"
     if found.low is None and found.high is None:
@@ -332,7 +333,7 @@ def find_promises(
     header = f"Company: {company}\nCall: {period} results, held on {said_on}\n\n"
     by_number = {t.n: t for t in turns}
     first = ai.ask(RULES, header + as_lines(turns), FoundList).promises
-    first = [place(f, by_number) for f in first]
+    first = [with_kind(place(f, by_number)) for f in first]
     good = [f for f in first if not check(f, by_number, said_on)]
     listed = "\n".join(
         f"{n}. {f.metric} for {f.due}: {f.low} to {f.high} {f.unit}, turn {f.turn}, "
@@ -348,9 +349,15 @@ def find_promises(
     # Openings are told site by site, which the rules above read as "one project". So
     # they get their own question, and only in calls that talk about them.
     counts: list[Found] = []
+    not_sites: list[Dropped] = []
     if about := openings(turns):
         answer = ai.ask(COUNT_RULES, header + as_lines(about), CountList)
-        counts = [place(c.as_found(), by_number) for c in answer.counts]
+        for c in answer.counts:
+            if SITE.search(c.kind):
+                counts.append(place(c.as_found(), by_number))
+            else:  # Its quote may still mention a store, so stop it here.
+                reason = f"not a number of sites: {c.kind}"
+                not_sites.append(Dropped(reason=reason, found=c.as_found()))
         counts.sort(key=lambda f: not FINER.search(f.basis))
 
     kept: dict[str, Promise] = {}
@@ -359,11 +366,13 @@ def find_promises(
         for f in first
         if (problem := check(f, by_number, said_on))
     ]
+    dropped += not_sites
     for n, found in enumerate(good, start=1):
         if n in removed:
             dropped.append(Dropped(reason=f"second pass: {removed[n]}", found=found))
     survivors = [f for n, f in enumerate(good, start=1) if n not in removed]
     for found in counts + survivors + [place(f, by_number) for f in audit.add]:
+        found = with_kind(found)
         problem = check(found, by_number, said_on)
         if problem:
             dropped.append(Dropped(reason=problem, found=found))

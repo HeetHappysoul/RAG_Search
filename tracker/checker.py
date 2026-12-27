@@ -12,7 +12,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field
 
-from tracker.finder import counted, letters, supported
+from tracker.finder import letters, supported
 from tracker.llm import AI, Number
 from tracker.models import (
     GROWTH,
@@ -26,6 +26,7 @@ from tracker.models import (
     Verdict,
 )
 from tracker.periods import end_of
+from tracker.sites import mismatch
 from tracker.store import Passage, Search
 from tracker.verdict import decide
 
@@ -84,7 +85,9 @@ class Question(BaseModel):
         if self.metric is Metric.UNITS_ADDED:
             line += (
                 " Give only what opened or started working in that period. Capacity that"
-                " may open later, and the running total, are different numbers."
+                " may open later, and the running total, are different numbers. Count the"
+                " same kind of site as the promise, for the whole company, and quote the"
+                " words that name it and say it opened."
             )
         if self.searches:
             line += f" Already searched: {'; '.join(self.searches)}."
@@ -122,8 +125,7 @@ NAMES = {
     Metric.ORDER_BOOK: r"order",
     Metric.CAPEX: r"capex|capital expenditure|capital spend|purchase of (property|ppe)",
     Metric.NET_DEBT: r"debt|borrowing",
-    Metric.UNITS_ADDED: r"store|outlet|showroom|bed|hospital|hotel|room|plant|site|"
-    r"branch|add|open|commission|operational",
+    Metric.UNITS_ADDED: r"",  # tracker/sites.py has much stricter rules for these.
 }
 
 
@@ -199,8 +201,9 @@ def verify(answer: Answer, q: Question, place: tuple[Passage, str] | None) -> st
         name = LABELS[q.metric].lower()
         return f"the quote must include the words or row label that say it is {name}"
     if answer.value is not None:
-        printed_in = counted if q.metric is Metric.UNITS_ADDED else supported
-        if not printed_in(abs(answer.value), quote):
+        if q.metric is Metric.UNITS_ADDED:
+            return mismatch(answer.value, quote, q.basis, q.due)
+        if not supported(abs(answer.value), quote):
             return "the value isn't printed in the quote"
         if q.metric in GROWTH and wrong_sign(answer.value, quote):
             return "the quote and the value disagree on whether it rose or fell"
