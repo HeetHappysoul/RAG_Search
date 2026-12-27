@@ -8,12 +8,11 @@ and sends a failed one back with the reason. After MAX_ROUNDS it has to stop.
 import re
 from collections.abc import Callable
 from datetime import date, timedelta
-from decimal import Decimal
 
 from pydantic import BaseModel, Field
 
 from tracker.finder import letters, supported
-from tracker.llm import AI
+from tracker.llm import AI, Number
 from tracker.models import (
     GROWTH,
     LABELS,
@@ -49,12 +48,12 @@ Be strict about the period: a full year (FY26) is not a quarter (Q4 FY26) or nin
 
 class Answer(BaseModel):
     question: int
-    value: Decimal | None = None
+    value: Number = None
     unit: Unit | None = None
     passage: str = ""
     quote: str = ""
-    now: Decimal | None = None
-    before: Decimal | None = None
+    now: Number = None
+    before: Number = None
     before_quote: str = ""
     same_basis: bool = True
     note: str = ""

@@ -11,7 +11,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field
 
-from tracker.llm import AI
+from tracker.llm import AI, Number
 from tracker.models import LABELS, UNITS, Bound, Metric, Promise, Role, Turn, Unit
 from tracker.periods import BadPeriod, clean, end_of
 
@@ -58,8 +58,8 @@ class Found(BaseModel):
     whole_company: bool
     quote: str
     metric: Metric
-    low: Decimal | None = None
-    high: Decimal | None = None
+    low: Number = None
+    high: Number = None
     unit: Unit
     bound: Bound
     due: str

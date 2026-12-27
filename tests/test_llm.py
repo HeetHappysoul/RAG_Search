@@ -1,9 +1,10 @@
+from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
 from pydantic import BaseModel
 
-from tracker.llm import AIError, Gemini, LimitReached
+from tracker.llm import AIError, Gemini, LimitReached, Number
 
 
 class Shape(BaseModel):
@@ -66,3 +67,13 @@ def test_the_daily_limit_and_a_bad_key_are_told_apart(tmp_path):
         make(tmp_path, Busy(429, "RequestsPerDay")).ask("r", "c", Shape)
     with pytest.raises(AIError, match="refused"):
         make(tmp_path, Busy(400, "bad key")).ask("r", "c", Shape)
+
+
+def test_numbers_written_in_odd_ways_do_not_stop_the_run():
+    class Row(BaseModel):
+        low: Number = None
+
+    for text, number in (("1,100", 1100), ("11.7%", "11.7"), ("−5.4", "-5.4"), (3, 3)):
+        assert Row(low=text).low == Decimal(number)
+    for text in ("N/A", "", "10 to 12", None):
+        assert Row(low=text).low is None

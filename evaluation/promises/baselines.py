@@ -14,6 +14,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "Rag_Backend")]
 
 from tracker.checker import NAMES, WORDING
 from tracker.finder import Found, FoundList
+from tracker.llm import Number
 from tracker.models import (
     LABELS,
     UNITS,
@@ -126,7 +127,7 @@ ASK_RESULTS = """From these passages of one Indian company's results document, g
 
 class Reported(BaseModel):
     metric: Metric
-    value: Decimal | None = None
+    value: Number = None
     unit: Unit
     quote: str = ""
 

@@ -51,6 +51,8 @@ def main():
     parser.add_argument("--reload", action="store_true")
     parser.add_argument("--save", action="store_true")
     options = parser.parse_args()
+    if options.save and options.company:
+        parser.error("--save needs every company in the set")
 
     listed = json.loads(LISTING.read_text("utf-8"))
     companies = [c["slug"] for c in listed if c["set"] == options.set]
@@ -59,7 +61,10 @@ def main():
     documents = read_list(LISTING, options.filings)
 
     model, reranker = embedding.embedder(), embedding.reranker()
+    out = HERE / "results" / f"{options.set}.json"
     report = {"set": options.set, "model": llm.MODEL, "systems": {}}
+    if options.save and out.exists():
+        report = json.loads(out.read_text("utf-8"))
     with Store.open() as store:
         stored = {d["id"] for d in store.documents()}
         for name in options.system or SYSTEMS:
@@ -94,10 +99,10 @@ def main():
             print(f"\n{name}: {whole.model_dump(exclude={'details'})}")
             print(f"  usage: {ai.usage}")
             print("  " + "\n  ".join(whole.details))
-    if options.save:
-        out = HERE / "results" / f"{options.set}.json"
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(json.dumps(report, indent=1, ensure_ascii=False), "utf-8")
+            if options.save:  # After each system, so a failure can't lose the others.
+                out.parent.mkdir(exist_ok=True)
+                text = json.dumps(report, indent=1, ensure_ascii=False)
+                out.write_text(text, "utf-8")
 
 
 if __name__ == "__main__":

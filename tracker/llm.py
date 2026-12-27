@@ -6,11 +6,12 @@ import os
 import re
 import threading
 import time
+from decimal import Decimal
 from pathlib import Path
-from typing import Protocol
+from typing import Annotated, Protocol
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, BeforeValidator, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
@@ -18,6 +19,17 @@ MODEL = os.getenv("TRACKER_MODEL", "gemini-3.5-flash-lite")
 THINKING = os.getenv("TRACKER_THINKING", "high")
 RETRY = {429, 500, 502, 503, 504}
 TRIES = 10  # About six minutes. A busy free model can take that long to come back.
+
+
+def plain_number(value):
+    """Models sometimes write "1,100", "11%" or "N/A" where a number belongs."""
+    if not isinstance(value, str):
+        return value
+    text = value.replace(",", "").replace("−", "-").strip().rstrip("%").strip()
+    return text if re.fullmatch(r"[-+]?(\d+\.?\d*|\.\d+)", text) else None
+
+
+Number = Annotated[Decimal | None, BeforeValidator(plain_number)]
 
 
 class AIError(RuntimeError):
