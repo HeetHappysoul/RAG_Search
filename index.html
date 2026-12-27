@@ -5,24 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="What Indian companies promised on their earnings calls, and what they reported later. Every verdict shows both quotes.">
+  <meta name="color-scheme" content="light dark">
   <title>Promise checker</title>
   <link rel="icon" href="icon.svg">
+  <link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the results</a>
+  <a class="skip" href="#main">Skip to the content</a>
   <header>
-    <a class="name" href="#">Promise checker</a>
-    <nav>
-      <a href="#tested">How well it works</a>
-      <a href="https://github.com/HeetHappysoul/RAG_Search">Code</a>
-    </nav>
+    <div class="bar">
+      <a class="name" href="#/"><img src="icon.svg" alt="" width="24" height="24">Promise checker</a>
+      <nav aria-label="Main">
+        <a href="#/">Promises</a>
+        <a href="#/companies">Companies</a>
+        <a href="#/accuracy">Accuracy</a>
+      </nav>
+      <button id="theme" class="icon-button" type="button" aria-label="Switch to dark colours"></button>
+    </div>
   </header>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1">
+    <div class="loading" role="status">
+      <span class="hidden">Loading the results</span>
+      <div class="bone wide"></div><div class="bone"></div><div class="bone tall"></div>
+    </div>
+    <noscript><p class="lead">This page needs JavaScript to show the results.</p></noscript>
+  </main>
   <footer>
     <p>A program reads the filings and writes these results, so some may be wrong. Read the two quotes and open the filing before you rely on one. This is not investment advice.</p>
-    <p>Yellow marks words copied from a filing. The filings belong to the companies and are linked, not copied here.</p>
+    <p><mark>Yellow</mark> marks words copied from a filing. The filings belong to the companies and are linked, not copied here. <a href="https://github.com/HeetHappysoul/RAG_Search">Code on GitHub</a></p>
   </footer>
+  <div id="said" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js" type="module"></script>
 </body>
 </html>
