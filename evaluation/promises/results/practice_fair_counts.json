@@ -1,0 +1,898 @@
+{
+ "set": "practice",
+ "model": "gemini-3.5-flash-lite",
+ "systems": {
+  "tracker": {
+   "score": {
+    "promises": 29,
+    "found": 23,
+    "extra": 2,
+    "right": 23,
+    "missed_in_key": 7,
+    "missed_caught": 5,
+    "called_missed": 6,
+    "wrongly_missed": 1,
+    "sure": 21,
+    "sure_right": 19,
+    "undecided": 0,
+    "details": [
+     "not found: afcons/q2fy26_call ebitda_margin FY26 11-None (kept)",
+     "not found: afcons/q2fy26_call capex FY27 700-750 (not_due)",
+     "not found: afcons/q3fy26_call revenue_growth FY26 5-None (missed)",
+     "not found: afcons/q3fy26_call order_inflow Q4 FY26 16300-16300 (missed)",
+     "extra: afcons/q3fy26_call revenue_growth FY26 10-10 (missed)",
+     "not found: polycab/q1fy26_call capex FY27 1200-1600 (not_due)",
+     "extra: polycab/q2fy26_call ebitda_margin FY30 11-13 (not_due)",
+     "not found: coforge/q4fy26_call ebit_margin FY28 15.5-None (not_due)"
+    ]
+   },
+   "by_company": {
+    "afcons": {
+     "promises": 17,
+     "found": 13,
+     "extra": 1,
+     "right": 13,
+     "missed_in_key": 7,
+     "missed_caught": 5,
+     "called_missed": 6,
+     "wrongly_missed": 1,
+     "sure": 12,
+     "sure_right": 10,
+     "undecided": 0
+    },
+    "polycab": {
+     "promises": 5,
+     "found": 4,
+     "extra": 1,
+     "right": 4,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 4,
+     "sure_right": 4,
+     "undecided": 0
+    },
+    "coforge": {
+     "promises": 7,
+     "found": 6,
+     "extra": 0,
+     "right": 6,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 5,
+     "sure_right": 5,
+     "undecided": 0
+    }
+   },
+   "usage": {
+    "calls": 35,
+    "tokens_in": 226320,
+    "tokens_out": 108734,
+    "seconds": 578.89
+   },
+   "outcomes": {
+    "afcons": [
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q1fy26_call",
+       "said_on": "2025-08-08",
+       "turn": 4,
+       "page": 5,
+       "speaker": "Paramasivan Srinivasan",
+       "quote": "we are confident of achieving our annual turnover growth of 20% to 25% in this financial year.",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "20",
+       "high": "25",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "-4.8% is below the promised 20%.",
+      "actual": {
+       "value": null,
+       "unit": "percent",
+       "document": "afcons/fy26_results",
+       "page": 21,
+       "quote": "Revenue from Operations 2,614 3,223 2,976 11,948 12,548",
+       "now": "11948",
+       "before": "12548",
+       "before_quote": "12,548",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "revenue from operations total income year-on-year growth FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q1fy26_call",
+       "said_on": "2025-08-08",
+       "turn": 5,
+       "page": 6,
+       "speaker": "Ramesh Jha",
+       "quote": "Our guidance for EBITDA will remain around 11%.",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "11",
+       "high": "11",
+       "unit": "percent",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "11.7% meets the promise.",
+      "actual": {
+       "value": "11.7",
+       "unit": "percent",
+       "document": "afcons/fy26_results",
+       "page": 21,
+       "quote": "EBITDA Margin* (%) 6.1% 12.2% 14.0% 11.7% 12.8%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBITDA margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q1fy26_call",
+       "said_on": "2025-08-08",
+       "turn": 52,
+       "page": 12,
+       "speaker": "Ramesh Jha",
+       "quote": "your order flow guidance for the full year is INR20,000 crores or is there any change to that so far?",
+       "confirmed": true,
+       "metric": "order_inflow",
+       "low": "20000",
+       "high": "20000",
+       "unit": "inr_crore",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "₹4,125 crore is below the promised ₹20,000 crore.",
+      "actual": {
+       "value": "4125",
+       "unit": "inr_crore",
+       "document": "afcons/fy26_results",
+       "page": 4,
+       "quote": "₹ 4,125 Cr Order Inflow FY26",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "order inflow new orders order intake FY26 full year",
+       "order inflow FY26 annual report",
+       "order intake FY26 consolidated",
+       "new orders FY26 afcons"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q1fy26_call",
+       "said_on": "2025-08-08",
+       "turn": 66,
+       "page": 14,
+       "speaker": "Ramesh Jha",
+       "quote": "So for the full year capex we have planned around INR1,100 crores.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1100",
+       "high": "1100",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26 afcons",
+       "purchase of property plant and equipment FY26",
+       "capex FY26 consolidated",
+       "capital expenditure FY26 cash flow statement",
+       "purchase of property plant and equipment FY26 afcons",
+       "addition to property plant and equipment FY26",
+       "afcons/fy26_results cash flow statement investing activities",
+       "afcons/fy26_results purchase of property plant and equipment",
+       "afcons/fy26_results capital expenditure purchase"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 4,
+       "page": 5,
+       "speaker": "Srinivasan Paramasivan",
+       "quote": "We estimate revenue growth to moderate to 10% plus. We had earlier expressed 20% plus, now we are reducing our guidance to 10% plus.",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "10",
+       "high": null,
+       "unit": "percent",
+       "bound": "at_least",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "-4.8% is below the promised 10%.",
+      "actual": {
+       "value": null,
+       "unit": "percent",
+       "document": "afcons/fy26_results",
+       "page": 21,
+       "quote": "Revenue from Operations 2,614 3,223 2,976 11,948 12,548",
+       "now": "11948",
+       "before": "12548",
+       "before_quote": "12,548",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "revenue from operations total income year-on-year growth FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 23,
+       "page": 10,
+       "speaker": "Srinivasan Paramasivan",
+       "quote": "Yes. 100% we are achieving a INR 20,000 crore guidance.",
+       "confirmed": false,
+       "metric": "order_inflow",
+       "low": "20000",
+       "high": "20000",
+       "unit": "inr_crore",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "₹4,125 crore is below the promised ₹20,000 crore.",
+      "actual": {
+       "value": "4125",
+       "unit": "inr_crore",
+       "document": "afcons/fy26_results",
+       "page": 4,
+       "quote": "₹ 4,125 Cr Order Inflow FY26",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "order inflow new orders order intake FY26 full year",
+       "order inflow FY26 annual report",
+       "order intake FY26 consolidated",
+       "new orders FY26 afcons"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 41,
+       "page": 12,
+       "speaker": "Srinivasan Paramasivan",
+       "quote": "We would like to maintain our earlier guidance of 15% for the next financial year, because this second half of the year, orders are going to bunch.",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "15",
+       "high": "15",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 57,
+       "page": 13,
+       "speaker": "Ramesh Jha",
+       "quote": "See, on CAPEX, this year we have planned close to INR 1,100 crores and this has largely the TBM for the C2 package",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1100",
+       "high": "1100",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26 afcons",
+       "purchase of property plant and equipment FY26",
+       "capex FY26 consolidated",
+       "capital expenditure FY26 cash flow statement",
+       "purchase of property plant and equipment FY26 afcons",
+       "addition to property plant and equipment FY26",
+       "afcons/fy26_results cash flow statement investing activities",
+       "afcons/fy26_results purchase of property plant and equipment",
+       "afcons/fy26_results capital expenditure purchase"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q3fy26_call",
+       "said_on": "2026-02-11",
+       "turn": 4,
+       "page": 5,
+       "speaker": "Paramasivan Srinivasan",
+       "quote": "Accordingly, we are hopeful of achieving our full-year order inflow guidance of INR20,000 crores.",
+       "confirmed": false,
+       "metric": "order_inflow",
+       "low": "20000",
+       "high": "20000",
+       "unit": "inr_crore",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "₹4,125 crore is below the promised ₹20,000 crore.",
+      "actual": {
+       "value": "4125",
+       "unit": "inr_crore",
+       "document": "afcons/fy26_results",
+       "page": 4,
+       "quote": "₹ 4,125 Cr Order Inflow FY26",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "order inflow new orders order intake FY26 full year",
+       "order inflow FY26 annual report",
+       "order intake FY26 consolidated",
+       "new orders FY26 afcons"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q3fy26_call",
+       "said_on": "2026-02-11",
+       "turn": 15,
+       "page": 10,
+       "speaker": "Ramesh Jha",
+       "quote": "Definitely the margin will be, northwards of 11%, but at the moment, what we'll request that, let's keep it at 11% plus.",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "11",
+       "high": null,
+       "unit": "percent",
+       "bound": "at_least",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "11.7% meets the promise.",
+      "actual": {
+       "value": "11.7",
+       "unit": "percent",
+       "document": "afcons/fy26_results",
+       "page": 21,
+       "quote": "EBITDA Margin* (%) 6.1% 12.2% 14.0% 11.7% 12.8%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBITDA margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q3fy26_call",
+       "said_on": "2026-02-11",
+       "turn": 53,
+       "page": 14,
+       "speaker": "Hitesh Singh",
+       "quote": "Yes, that's the target, that around INR20,000 crores next year also will be targeting for order booking.",
+       "confirmed": false,
+       "metric": "order_inflow",
+       "low": "20000",
+       "high": "20000",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q3fy26_call",
+       "said_on": "2026-02-11",
+       "turn": 59,
+       "page": 15,
+       "speaker": "Ramesh Jha",
+       "quote": "If the approval comes, then we'll end up somewhere around say INR1,100 crores for this financial year. If that doesn't happen, then maybe we'll end up around INR400 crores.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "400",
+       "high": "1100",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26 afcons",
+       "purchase of property plant and equipment FY26",
+       "capex FY26 consolidated",
+       "capital expenditure FY26 cash flow statement",
+       "purchase of property plant and equipment FY26 afcons",
+       "addition to property plant and equipment FY26",
+       "afcons/fy26_results cash flow statement investing activities",
+       "afcons/fy26_results purchase of property plant and equipment",
+       "afcons/fy26_results capital expenditure purchase"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q3fy26_call",
+       "said_on": "2026-02-11",
+       "turn": 4,
+       "page": 5,
+       "speaker": "Paramasivan Srinivasan",
+       "quote": "while we are still working to achieve our 10% growth as guided in the last call, a 5% growth looks definitely achievable.",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "10",
+       "high": "10",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "-4.8% is below the promised 10%.",
+      "actual": {
+       "value": null,
+       "unit": "percent",
+       "document": "afcons/fy26_results",
+       "page": 21,
+       "quote": "Revenue from Operations 2,614 3,223 2,976 11,948 12,548",
+       "now": "11948",
+       "before": "12548",
+       "before_quote": "12,548",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "revenue from operations total income year-on-year growth FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Afcons Infrastructure",
+       "document": "afcons/q3fy26_call",
+       "said_on": "2026-02-11",
+       "turn": 65,
+       "page": 15,
+       "speaker": "Ramesh Jha",
+       "quote": "if this TBM moves to the next year, maybe around INR1,000-INR1,100 crores kind of capex will be there.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1000",
+       "high": "1100",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "polycab": [
+     {
+      "promise": {
+       "company": "Polycab India",
+       "document": "polycab/q1fy26_call",
+       "said_on": "2025-07-18",
+       "turn": 3,
+       "page": 3,
+       "speaker": "Chirayu Upadhyaya",
+       "quote": "Capital expenditure for the quarter was ₹ 4.1 billion, in-line with our Project Spring guidance of investing ₹ 12 billion to ₹ 16 billion annually through FY30.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1200",
+       "high": "1600",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹1,480 crore meets the promise.",
+      "actual": {
+       "value": "1480",
+       "unit": "inr_crore",
+       "document": "polycab/q4fy26_call",
+       "page": 4,
+       "quote": "During FY26, we incurred capex of INR 14.8 billion",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "capex capital expenditure spent FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Polycab India",
+       "document": "polycab/q2fy26_call",
+       "said_on": "2025-10-17",
+       "turn": 6,
+       "page": 4,
+       "speaker": "Chirayu Upadhyaya",
+       "quote": "investing ₹ 12 billion - ₹ 16 billion annually through to FY 2030",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1200",
+       "high": "1600",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹1,480 crore meets the promise.",
+      "actual": {
+       "value": "1480",
+       "unit": "inr_crore",
+       "document": "polycab/q4fy26_call",
+       "page": 4,
+       "quote": "During FY26, we incurred capex of INR 14.8 billion",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "capex capital expenditure spent FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Polycab India",
+       "document": "polycab/q2fy26_call",
+       "said_on": "2025-10-17",
+       "turn": 34,
+       "page": 11,
+       "speaker": "Chirayu Upadhyaya",
+       "quote": "guidance of 11% to 13% of margins is a 5-year guidance",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "11",
+       "high": "13",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY30",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY30 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Polycab India",
+       "document": "polycab/q3fy26_call",
+       "said_on": "2026-01-16",
+       "turn": 3,
+       "page": 4,
+       "speaker": "Shashank Yagnick",
+       "quote": "investing ₹ 12 billion to ₹ 16 billion annually through FY30",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1200",
+       "high": "1600",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹1,480 crore meets the promise.",
+      "actual": {
+       "value": "1480",
+       "unit": "inr_crore",
+       "document": "polycab/q4fy26_call",
+       "page": 4,
+       "quote": "During FY26, we incurred capex of INR 14.8 billion",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "capex capital expenditure spent FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Polycab India",
+       "document": "polycab/q4fy26_call",
+       "said_on": "2026-05-06",
+       "turn": 35,
+       "page": 13,
+       "speaker": "Shashank Yagnick",
+       "quote": "And we are continuing to pump INR 1,200 crores to INR 1,600 crores every year, adding capacity.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1200",
+       "high": "1600",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "coforge": [
+     {
+      "promise": {
+       "company": "Coforge",
+       "document": "coforge/q1fy26_call",
+       "said_on": "2025-07-24",
+       "turn": 2,
+       "page": 2,
+       "speaker": "Sudhir Singh",
+       "quote": "we believe we have established a path to deliver 14% reported EBIT in FY 2026 itself.",
+       "confirmed": false,
+       "metric": "ebit_margin",
+       "low": "14",
+       "high": "14",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "14.4% meets the promise.",
+      "actual": {
+       "value": "14.4",
+       "unit": "percent",
+       "document": "coforge/q4fy26_call",
+       "page": 6,
+       "quote": "EBIT margin came in at 14.4% as compared to 10.7% a year ago",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBIT margin operating margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Coforge",
+       "document": "coforge/q2fy26_call",
+       "said_on": "2025-10-24",
+       "turn": 34,
+       "page": 11,
+       "speaker": "Sudhir Singh",
+       "quote": "14% will be the minimum that we will plan to deliver.",
+       "confirmed": false,
+       "metric": "ebit_margin",
+       "low": "14",
+       "high": null,
+       "unit": "percent",
+       "bound": "at_least",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "14.4% meets the promise.",
+      "actual": {
+       "value": "14.4",
+       "unit": "percent",
+       "document": "coforge/q4fy26_call",
+       "page": 6,
+       "quote": "EBIT margin came in at 14.4% as compared to 10.7% a year ago",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBIT margin operating margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Coforge",
+       "document": "coforge/q3fy26_call",
+       "said_on": "2026-01-23",
+       "turn": 3,
+       "page": 2,
+       "speaker": "Sudhir Singh",
+       "quote": "our plan to register a 15% EBIT in Q4 will lead us",
+       "confirmed": false,
+       "metric": "ebit_margin",
+       "low": "15",
+       "high": "15",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "Q4 FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "16.6% meets the promise.",
+      "actual": {
+       "value": "16.6",
+       "unit": "percent",
+       "document": "coforge/fy26_results",
+       "page": 5,
+       "quote": "EBIT margin 16.6% — highest-",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBIT margin operating margin Q4 FY26 quarter"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Coforge",
+       "document": "coforge/q3fy26_call",
+       "said_on": "2026-01-23",
+       "turn": 3,
+       "page": 2,
+       "speaker": "Sudhir Singh",
+       "quote": "will lead us to the 14% EBIT guidance for FY2026.",
+       "confirmed": false,
+       "metric": "ebit_margin",
+       "low": "14",
+       "high": "14",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "14.4% meets the promise.",
+      "actual": {
+       "value": "14.4",
+       "unit": "percent",
+       "document": "coforge/q4fy26_call",
+       "page": 6,
+       "quote": "EBIT margin came in at 14.4% as compared to 10.7% a year ago",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBIT margin operating margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Coforge",
+       "document": "coforge/q4fy26_call",
+       "said_on": "2026-05-05",
+       "turn": 4,
+       "page": 6,
+       "speaker": "Saurabh Goel",
+       "quote": "EBITDA margins of 20.5% to 21% in FY27 on a consolidated basis, which is including Encora",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "20.5",
+       "high": "21",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Coforge",
+       "document": "coforge/q4fy26_call",
+       "said_on": "2026-05-05",
+       "turn": 4,
+       "page": 6,
+       "speaker": "Saurabh Goel",
+       "quote": "EBIT margins are expected to be in the range of 16.5% to 17% on a standalone basis and 15.5% on a consolidated basis.",
+       "confirmed": false,
+       "metric": "ebit_margin",
+       "low": "15.5",
+       "high": "15.5",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ]
+   }
+  }
+ }
+}
