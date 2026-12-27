@@ -8,6 +8,7 @@ and sends a failed one back with the reason. After MAX_ROUNDS it has to stop.
 import re
 from collections.abc import Callable
 from datetime import date, timedelta
+from decimal import Decimal
 
 from pydantic import BaseModel, Field
 

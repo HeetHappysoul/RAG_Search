@@ -50,6 +50,7 @@ def main():
     parser.add_argument("--company", action="append")
     parser.add_argument("--reload", action="store_true")
     parser.add_argument("--save", action="store_true")
+    parser.add_argument("--name", help="file name for --save, if not the set's name")
     options = parser.parse_args()
     if options.save and options.company:
         parser.error("--save needs every company in the set")
@@ -61,7 +62,7 @@ def main():
     documents = read_list(LISTING, options.filings)
 
     model, reranker = embedding.embedder(), embedding.reranker()
-    out = HERE / "results" / f"{options.set}.json"
+    out = HERE / "results" / f"{options.name or options.set}.json"
     report = {"set": options.set, "model": llm.MODEL, "systems": {}}
     if options.save and out.exists():
         report = json.loads(out.read_text("utf-8"))
