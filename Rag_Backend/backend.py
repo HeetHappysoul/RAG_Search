@@ -26,14 +26,18 @@ def once(load):
 def get_model():
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(config.EMBEDDING_MODEL)
+    return SentenceTransformer(
+        config.EMBEDDING_MODEL, revision=config.REVISIONS.get(config.EMBEDDING_MODEL)
+    )
 
 
 @once
 def get_reranker():
     from sentence_transformers import CrossEncoder
 
-    return CrossEncoder(config.RERANK_MODEL)
+    return CrossEncoder(
+        config.RERANK_MODEL, revision=config.REVISIONS.get(config.RERANK_MODEL)
+    )
 
 
 @once

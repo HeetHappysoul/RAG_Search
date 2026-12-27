@@ -1,8 +1,12 @@
 # Enough to run the tests and lint. No embedding model, database or key needed.
 fastapi==0.168.4
 httpx==0.29.0
+mcp==2.4.1
 numpy==2.5.5
+pgvector==0.5.1
 pillow==13.0.0
+psycopg[binary]==3.3.11
+pydantic==2.14.4
 pypdf==7.4.2
 pypdfium2==5.16.1
 pytest==9.2.0

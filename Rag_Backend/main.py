@@ -6,6 +6,7 @@ from threading import Thread
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -36,6 +37,12 @@ app.add_middleware(
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
+    # Browsers say when another website sent the request. Without this, any page open in
+    # the same browser could add documents or use up the Gemini limit.
+    if request.method not in ("GET", "HEAD") and request.headers.get(
+        "sec-fetch-site", "same-origin"
+    ) not in ("same-origin", "none"):
+        return JSONResponse({"detail": "Use the app's own page."}, 403)
     response = await call_next(request)
     if not request.url.path.startswith("/docs"):
         response.headers["Content-Security-Policy"] = (

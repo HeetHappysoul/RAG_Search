@@ -140,3 +140,11 @@ def test_other_websites_cannot_use_it(client):
     assert (
         client.get("/api/status", headers={"Host": "evil.example"}).status_code == 400
     )
+
+
+def test_another_website_cannot_use_the_app(client):
+    other = {"Sec-Fetch-Site": "cross-site"}
+    assert client.post("/api/sample", headers=other).status_code == 403
+    assert client.get("/api/status", headers=other).status_code == 200
+    own = {"Sec-Fetch-Site": "same-origin"}
+    assert client.post("/api/sample", headers=own).status_code == 200

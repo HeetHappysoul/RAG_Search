@@ -6,19 +6,19 @@ export writes the saved results to site/data.json for the public page.
 """
 
 import argparse
+import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
+from tracker.embedding import embedder, reranker
 from tracker.export import export
-from tracker.library import load, read_list
-from tracker.llm import Gemini
-from tracker.pipeline import run
+from tracker.library import WrongFile, load, read_list
+from tracker.llm import AIError, Gemini, LimitReached
+from tracker.pipeline import NotLoaded, run
 from tracker.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
-EMBEDDING = "BAAI/bge-small-en-v1.5"
-RERANKER = "cross-encoder/ms-marco-MiniLM-L6-v2"
 
 
 def main() -> None:
@@ -42,26 +42,38 @@ def main() -> None:
     with Store.open() as store:
         if options.job == "export":
             out = ROOT / "site" / "data.json"
-            print(f"{export(store, out)} promises written to {out}")
+            results = ROOT / "evaluation/promises/results/blind.json"
+            print(f"{export(store, out, results)} promises written to {out}")
             return
 
-        from sentence_transformers import CrossEncoder, SentenceTransformer
-
-        model = SentenceTransformer(EMBEDDING)
         if options.job == "load":
             for document, path in chosen:
-                print(document.id, load(store, model, document, path), "passages")
+                try:
+                    count = load(store, embedder(), document, path)
+                except WrongFile as error:
+                    sys.exit(str(error))
+                print(document.id, count, "passages")
             return
 
-        reranker, ai = CrossEncoder(RERANKER), Gemini()
+        ai, failed = Gemini(), []
         for company in sorted(wanted):
             paths = {d.id: p for d, p in chosen if d.company == company}
-            report = run(store, ai, company, paths, model, reranker)
+            try:
+                report = run(store, ai, company, paths, embedder(), reranker())
+            except LimitReached as error:
+                sys.exit(str(error))
+            except (AIError, NotLoaded) as error:
+                # Its old results stay, and the other companies still get checked.
+                failed.append(company)
+                print(f"\n{company}: failed. {error}")
+                continue
             print(f"\n{company}: {len(report.outcomes)} promises")
             for o in report.outcomes:
                 p = o.promise
                 print(f"  {o.verdict:9} {p.document} {p.metric} {p.due}: {o.reason}")
         print(f"\nAI use: {ai.usage}")
+        if failed:
+            sys.exit(f"Not finished: {', '.join(failed)}. Run the same command again.")
 
 
 if __name__ == "__main__":

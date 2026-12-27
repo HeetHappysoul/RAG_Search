@@ -4,6 +4,7 @@ import os
 from datetime import date
 
 import numpy as np
+import psycopg
 import pytest
 from test_verdict import promise
 
@@ -101,3 +102,10 @@ def test_outcomes_come_back_as_they_went_in(store):
 def test_odd_characters_cannot_break_the_word_search(store):
     assert terms("R&D: 20% | (x) !") == "r | d | 20 | x"
     assert store.search("zz-test", "'); --", vector(0), date(2026, 1, 1)) == []
+
+
+def test_a_read_only_store_cannot_change_anything(store):
+    with Store.open(read_only=True) as reader:
+        reader.documents()
+        with pytest.raises(psycopg.errors.ReadOnlySqlTransaction):
+            reader.save_outcomes("zz-test", [])

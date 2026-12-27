@@ -1,5 +1,6 @@
 """Turns PDFs into passages and stores them."""
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -72,7 +73,23 @@ def read_list(listing: Path, folder: Path) -> list[tuple[Document, Path]]:
     ]
 
 
+class WrongFile(ValueError):
+    pass
+
+
+def check_file(document: Document, path: Path) -> None:
+    """The quotes link to page numbers, so it has to be the very file in the list."""
+    if not path.exists():
+        raise WrongFile(f"{path} is missing. Download it from {document.url}")
+    found = hashlib.sha256(path.read_bytes()).hexdigest()
+    if document.sha256 and found != document.sha256:
+        raise WrongFile(
+            f"{path} isn't the file in the list. Get it from {document.url}"
+        )
+
+
 def load(store: Store, model, document: Document, path: Path) -> int:
+    check_file(document, path)
     pages = read_pages(str(path))
     if document.kind == "call":
         passages = call_passages(document.id, read_turns(pages))

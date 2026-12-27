@@ -255,6 +255,7 @@ def find_promises(
             page=source.page,
             speaker=by_number[found.turn].speaker,
             quote=found.quote,
+            confirmed=found.asked_in is not None and found.asked_in != found.turn,
             metric=found.metric,
             low=found.low,
             high=found.high,

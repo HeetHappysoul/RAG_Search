@@ -78,12 +78,16 @@ class Store:
 
     @classmethod
     @contextmanager
-    def open(cls, url: str | None = None) -> Iterator["Store"]:
+    def open(cls, url: str | None = None, read_only: bool = False) -> Iterator["Store"]:
+        """With `read_only`, PostgreSQL itself refuses every change."""
         url = url or os.getenv("DATABASE_URL")
         if not url:
             raise RuntimeError("DATABASE_URL is not set. See .env.example.")
         with psycopg.connect(url, autocommit=True, row_factory=dict_row) as db:
-            db.execute(SCHEMA.read_text("utf-8"))
+            if read_only:
+                db.execute("SET default_transaction_read_only = on")
+            else:
+                db.execute(SCHEMA.read_text("utf-8"))
             register_vector(db)
             yield cls(db)
 

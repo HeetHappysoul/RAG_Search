@@ -3,9 +3,9 @@
 import json
 from pathlib import Path
 
-from tracker.models import LABELS, Outcome, Promise
+from tracker.models import LABELS, Actual, Outcome, Promise
 from tracker.store import Store
-from tracker.verdict import show
+from tracker.verdict import reported, show
 
 
 def said(p: Promise) -> str:
@@ -18,18 +18,29 @@ def said(p: Promise) -> str:
     return lead.get(p.bound, "") + (low or high or "")
 
 
+def worked_out(a: Actual) -> str:
+    """The two amounts behind a growth number, if it wasn't printed as such."""
+    if a.value is not None or a.now is None or a.before is None:
+        return ""
+    return f"{a.now:,} and {a.before:,}"
+
+
 def row(outcome: Outcome) -> dict:
     p, a = outcome.promise, outcome.actual
+    value = a and reported(a, p)
     return {
         "metric": LABELS[p.metric],
         "due": p.due,
         "promised": said(p),
         "basis": p.basis,
+        "reported": show(round(value, 1), a.unit) if value is not None else "",
+        "worked_out": worked_out(a) if a else "",
         "verdict": outcome.verdict,
         "reason": outcome.reason,
         "promise": {
             "document": p.document,
             "speaker": p.speaker,
+            "confirmed": p.confirmed,
             "page": p.page,
             "quote": p.quote,
         },
@@ -44,7 +55,20 @@ def row(outcome: Outcome) -> dict:
     }
 
 
-def export(store: Store, path: Path) -> int:
+def test_summary(results: Path) -> dict | None:
+    if not results.exists():
+        return None
+    systems = json.loads(results.read_text("utf-8"))["systems"]
+    return {
+        "companies": len(systems["tracker"]["by_company"]),
+        "systems": {
+            name: {k: v for k, v in s["score"].items() if k != "details"}
+            for name, s in systems.items()
+        },
+    }
+
+
+def export(store: Store, path: Path, results: Path) -> int:
     outcomes = store.outcomes()
     companies: dict[str, dict] = {}
     for d in store.documents():
@@ -65,8 +89,10 @@ def export(store: Store, path: Path) -> int:
             "url": d["url"],
         }
     for outcome in outcomes:
-        companies[outcome.promise.company]["promises"].append(row(outcome))
+        companies[outcome.promise.document.split("/")[0]]["promises"].append(
+            row(outcome)
+        )
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"companies": list(companies.values())}
+    data = {"companies": list(companies.values()), "test": test_summary(results)}
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False), "utf-8")
     return len(outcomes)

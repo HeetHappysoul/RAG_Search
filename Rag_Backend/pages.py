@@ -8,6 +8,7 @@ import pypdfium2 as pdfium
 from pypdfium2 import raw
 
 SCALE = 2  # Pixels per PDF point: sharp enough to read when zoomed.
+MAX_SIDE = 4000  # A tiny PDF can claim a page 5 metres wide, which would fill the memory.
 _lock = Lock()  # PDFium can only be used by one thread at a time.
 
 
@@ -17,7 +18,9 @@ def page_png(path: str, number: int) -> bytes | None:
     with _lock, pdfium.PdfDocument(path) as pdf:
         if not 1 <= number <= len(pdf):
             return None
-        image = pdf[number - 1].render(scale=SCALE).to_pil()
+        page = pdf[number - 1]
+        scale = min(SCALE, MAX_SIDE / max(page.get_size()))
+        image = page.render(scale=scale).to_pil()
     out = io.BytesIO()
     image.convert("RGB").save(out, "PNG")
     return out.getvalue()

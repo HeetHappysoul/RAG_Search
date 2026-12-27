@@ -18,6 +18,10 @@ class Report(BaseModel):
     dropped: list[Dropped]
 
 
+class NotLoaded(RuntimeError):
+    pass
+
+
 def text_around(text: str, quote: str, reach: int = 700) -> str:
     """The quote with the words before and after it, ignoring stray PDF spaces."""
     kept = [(i, c) for i, c in enumerate(text) if c.isalnum()]
@@ -32,6 +36,9 @@ def text_around(text: str, quote: str, reach: int = 700) -> str:
 def run(store: Store, ai: AI, company: str, paths: dict, model, reranker) -> Report:
     """`paths` maps each document id to its PDF."""
     documents = store.documents(company)
+    if missing := set(paths) - {d["id"] for d in documents}:
+        names = ", ".join(sorted(missing))
+        raise NotLoaded(f"Run `python -m tracker load {company}` first: {names}")
     pages = {d["id"]: read_pages(str(paths[d["id"]])) for d in documents}
 
     def read(d: dict) -> tuple[list[Promise], list[Dropped]]:

@@ -3,7 +3,6 @@ import os
 
 import pytest
 
-pytest.importorskip("mcp")
 from tracker.mcp_server import server
 
 

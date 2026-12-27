@@ -17,6 +17,7 @@ load_dotenv(ROOT / ".env")
 MODEL = os.getenv("TRACKER_MODEL", "gemini-3.5-flash-lite")
 THINKING = os.getenv("TRACKER_THINKING", "high")
 RETRY = {429, 500, 502, 503, 504}
+TRIES = 10  # About six minutes. A busy free model can take that long to come back.
 
 
 class AIError(RuntimeError):
@@ -123,7 +124,7 @@ class Gemini:
 
     def _send(self, content: str, config: dict):
         problem = ""
-        for attempt in range(6):
+        for attempt in range(TRIES):
             with self._lock:  # Book the next free slot, then wait outside the lock.
                 now = time.monotonic()
                 slot = max(now, self._next)
@@ -143,6 +144,8 @@ class Gemini:
                         "saved, so run the same command again tomorrow."
                     ) from None
                 asked = re.search(r"retryDelay\W+(\d+(?:\.\d+)?)s", details)
-                self._sleep(min(float(asked[1]) + 1, 60) if asked else 2.0**attempt * 2)
+                self._sleep(
+                    min(float(asked[1]) + 1, 60) if asked else min(2.0**attempt * 2, 60)
+                )
                 problem = str(error)[:200]
-        raise AIError(f"Gemini didn't answer after 6 tries: {problem}")
+        raise AIError(f"Gemini didn't answer after {TRIES} tries: {problem}")

@@ -1,14 +1,16 @@
 """The highlight must sit on the passage's own words, not just near them."""
 
+import io
 from difflib import SequenceMatcher
 
 import pypdfium2 as pdfium
 import pytest
 from common import DOCUMENT, ROOT, normalize
+from PIL import Image
 
 from chunking import window_chunks
 from ingest import chunk_pages, read_pages
-from pages import locate, marks, split_by_page
+from pages import MAX_SIDE, locate, marks, page_png, split_by_page
 
 FILES = [
     ROOT / "evaluation" / "unseen" / "fictional_company_call.pdf",  # A4
@@ -49,3 +51,13 @@ def test_marks_cover_the_words_of_the_passage(file):
             )
             # Reading back can catch the edge of one neighbouring letter.
             assert SequenceMatcher(None, letters(under), letters(part)).ratio() > 0.99
+
+
+def test_a_giant_page_is_drawn_small(tmp_path):
+    """A 553-byte PDF once asked for a 3.3 GB image."""
+    pdf = pdfium.PdfDocument.new()
+    pdf.new_page(14400, 14400)
+    path = tmp_path / "giant.pdf"
+    pdf.save(path)
+    image = Image.open(io.BytesIO(page_png(str(path), 1)))
+    assert max(image.size) <= MAX_SIDE + 1

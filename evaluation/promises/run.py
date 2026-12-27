@@ -17,7 +17,7 @@ sys.path[:0] = [str(ROOT), str(HERE)]
 from baselines import keyword_system, old_rag_system
 from score import Claim, from_key, score, total
 
-from tracker import llm
+from tracker import embedding, llm
 from tracker.library import load, read_list
 from tracker.pipeline import run as run_tracker
 from tracker.store import Store
@@ -58,10 +58,7 @@ def main():
         companies = [c for c in companies if c in options.company]
     documents = read_list(LISTING, options.filings)
 
-    from sentence_transformers import CrossEncoder, SentenceTransformer
-
-    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
-    reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L6-v2")
+    model, reranker = embedding.embedder(), embedding.reranker()
     report = {"set": options.set, "model": llm.MODEL, "systems": {}}
     with Store.open() as store:
         stored = {d["id"] for d in store.documents()}

@@ -94,6 +94,7 @@ class Promise(BaseModel):
     page: int
     speaker: str
     quote: str
+    confirmed: bool = False  # An analyst said these words and management agreed.
     metric: Metric
     low: Decimal | None = None
     high: Decimal | None = None

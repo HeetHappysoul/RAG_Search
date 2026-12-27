@@ -1,0 +1,12 @@
+# PostgreSQL with pgvector, reachable only from this computer.
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_PASSWORD: promises
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - promises:/var/lib/postgresql/data
+volumes:
+  promises:
