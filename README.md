@@ -27,6 +27,8 @@ What this shows:
 
 After this test I fixed two weaknesses I had found by reading the code: a fall could be read as growth, and only "missed" got a second look. On the same 7 companies the final code still gets 28 of 46 right with no wrong "missed", and it now catches 4 of the 7 real misses. That second score is not blind. On the 3 practice companies it went from 25 to 23 of 29, with one "missed" that the key disagrees with, because the AI doesn't always answer the same way twice.
 
+**Counts of new beds and stores.** The checker used to find none of Apollo's 8. Managers name the hospitals one by one, and the rules read each as "one project". Counts now get their own question, asked only in calls that mention openings. On the same 7 companies it now finds 39 of 46 promises and gets 33 right, still with no wrong "missed", and the 3 practice companies score the same as before. **This is not a blind result:** I wrote the fix while looking at Apollo, the only company here with such counts in the key. It also lists one extra Apollo promise, and it uses about 14% more tokens. It still needs a test on new companies. Results are in [blind_with_counts.json](evaluation/promises/results/blind_with_counts.json).
+
 The results page only shows results that also match the answer key, because it makes public claims about real companies.
 
 **How far to trust this test:**
@@ -62,7 +64,7 @@ The AI reads and points. Code decides:
 | File in `tracker/` | Job |
 |---|---|
 | `transcript.py` | Splits a call into turns and works out who is management |
-| `finder.py` | Finds the promises, then checks them |
+| `finder.py` | Finds the promises, asks about new beds and stores separately, then checks them all |
 | `store.py`, `schema.sql` | PostgreSQL: vector and keyword search in one query, then a re-ranker |
 | `checker.py` | The agent that looks for the reported number |
 | `verdict.py` | Kept, missed, not due or can't tell |
@@ -170,7 +172,7 @@ The accuracy of its written answers has **not been measured**. `evaluation/run_a
 
 - English calls of Indian companies with a March year end, in PDFs that contain text. No scans.
 - Only 11 numbers are followed, such as revenue growth, margins, new orders and capital spending. Bank measures like loan growth are not.
-- New stores, beds and other counts are found poorly.
+- Counts of new stores, beds and other sites have only been tested on one real company, Apollo Hospitals.
 - Targets for one segment, or "in the medium term", are left out on purpose.
 - Special definitions, such as constant currency, are shown but not adjusted for.
 - The question page has no login. It only answers on your own computer, so don't put it on a public server.

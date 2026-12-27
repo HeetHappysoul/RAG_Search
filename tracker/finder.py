@@ -8,6 +8,7 @@ import re
 from collections.abc import Iterable
 from datetime import date
 from decimal import Decimal
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
@@ -93,6 +94,107 @@ class Audit(BaseModel):
     remove: list[Removal] = Field(default_factory=list)
 
 
+COUNT_RULES = """You read passages from an Indian listed company's earnings call and list how many NEW SITES management said the company will open or add in a period. Sites are the places or the capacity that the company runs: hospitals or beds, stores, showrooms, branches, hotels or rooms, plants, warehouses.
+
+Each line is one turn: [turn number] ROLE Speaker: words.
+
+These COUNT:
+- a number that covers all the openings planned for a period, even if the sites are named one by one ("our centres in Delhi, Pune and Kolkata will open in FY26, adding 700 beds" is 700 for FY26)
+- a number that management split by period ("two in Q3, followed by another two in Q4" is one entry for Q3 and one for Q4)
+- an analyst's number that management confirmed, even with only "yes" or "the following year"
+- a number written as a word ("four hospitals")
+
+These do NOT count:
+- sites that are already open, and running totals ("we will have 10,000 beds by then")
+- customers, employees, cities, products, homes, building projects, tonnes or megawatts
+- the size of a whole programme, when it runs over several years or includes sites that are already open
+- "over the next 12 months", "in the next few years" or any other period that isn't a fiscal year, half or quarter
+
+If the call gives two kinds for the same period, such as beds and hospitals, list both. If management corrects or repeats a number, use the last clear one. List a full year and its quarters separately if management gave a number for each.
+
+For each entry give:
+- turn: the turn where MANAGEMENT says it or confirms it.
+- asked_in: only if the number is in an analyst's words, the turn of the analyst. Otherwise empty.
+- kind: what is counted, in two or three words, such as "hospital beds" or "new stores".
+- scope: "several_sites" if the number adds up more than one site, or is the company's own total for the period. "one_site" if it is only for a single named site. "side_business" if it is not what the company is mainly known for, such as the pharmacy stores of a hospital company.
+- quote: the exact words that hold the number, copied from one turn (5 to 45 words).
+- low and high: the number or range. For one number, the same in both. For "800 plus" or "at least 800", only low.
+- bound: range, exact, about, at_least or at_most.
+- due: the fiscal period it is for: FY26, Q4 FY26, H1 FY27. The Indian fiscal year FY26 ends in March 2026, and Q1 is April to June. Work out "next year", "the following year" or "the next two quarters" from the date of the call and the turns before it. For "early FY28" write FY28.
+
+If there is nothing to list, return an empty list."""
+
+
+class Scope(StrEnum):
+    SEVERAL_SITES = "several_sites"
+    ONE_SITE = "one_site"
+    SIDE_BUSINESS = "side_business"
+
+
+class Count(BaseModel):
+    turn: int
+    asked_in: int | None = None
+    kind: str
+    scope: Scope
+    quote: str
+    low: Number = None
+    high: Number = None
+    bound: Bound
+    due: str
+
+    def as_found(self) -> Found:
+        return Found(
+            turn=self.turn,
+            asked_in=self.asked_in,
+            covers=f"{self.kind}, {self.scope.replace('_', ' ')}",
+            whole_company=self.scope is Scope.SEVERAL_SITES,
+            quote=self.quote,
+            metric=Metric.UNITS_ADDED,
+            low=self.low,
+            high=self.high,
+            unit=Unit.COUNT,
+            bound=self.bound,
+            due=self.due,
+            basis=self.kind,
+        )
+
+
+class CountList(BaseModel):
+    counts: list[Count] = Field(default_factory=list)
+
+
+WORDS = [
+    *("one", "two", "three", "four", "five", "six"),
+    *("seven", "eight", "nine", "ten", "eleven", "twelve"),
+]
+SITE = re.compile(
+    r"\b(?:beds?|hospitals?|clinics?|stores?|outlets?|showrooms?|restaurants?|"
+    r"branch(?:es)?|hotels?|rooms|keys|plants?|factor(?:y|ies)|warehouses?|cent(?:re|er)s?)\b",
+    re.IGNORECASE,
+)
+OPENING = re.compile(
+    r"\b(?:open|add|commission|operationali|launch|roll(?:ing)? out|set(?:ting)? up|"
+    r"new\b|com(?:e|es|ing) (?:in|up)\b|expan)",
+    re.IGNORECASE,
+)
+# A company may give both beds and hospitals for a year. The finer number wins.
+FINER = re.compile(r"\b(?:beds?|rooms?|keys)\b", re.IGNORECASE)
+HOW_MANY = re.compile(rf"\d|\b(?:{'|'.join(WORDS)})\b", re.IGNORECASE)
+
+
+def openings(turns: list[Turn]) -> list[Turn]:
+    """The turns about new sites, whole, each with the turn before and the replies.
+
+    An answer such as "The following year" only makes sense next to its question.
+    """
+    wanted: set[int] = set()
+    for i, turn in enumerate(turns):
+        for sentence in re.split(r"(?<=[.?!])\s+", turn.text):
+            if all(p.search(sentence) for p in (SITE, OPENING, HOW_MANY)):
+                wanted |= set(range(max(0, i - 1), min(len(turns), i + 4)))
+    return [turns[i] for i in sorted(wanted) if turns[i].role is not Role.MODERATOR]
+
+
 FUTURE = re.compile(
     r"guid|target|expect|aspir|plan|aim|confiden|achiev|deliver|will|would|should|"
     r"going forward|outlook|hope|estimat|project|on track|maintain|full.year|this year|"
@@ -162,6 +264,16 @@ def supported(value: Decimal | None, text: str) -> bool:
     return any(n * scale == value for n in numbers_in(text) for scale in SCALES)
 
 
+def counted(value: Decimal | None, text: str) -> bool:
+    """Is this count in the text, in digits or as a word? The 26 in "FY26" isn't one."""
+    if value is None:
+        return True
+    plain = re.sub(r"\b(?:FY|Q|H)\s?['’]?\d+", " ", text, flags=re.IGNORECASE)
+    words = {w.casefold() for w in re.findall(r"[A-Za-z]+", plain)}
+    named = {Decimal(n) for n, word in enumerate(WORDS, start=1) if word in words}
+    return value in numbers_in(plain) | named
+
+
 def place(found: Found, turns: dict[int, Turn]) -> Found:
     """Put a quote back on its turn if the AI copied it well but miscounted."""
     quote = letters(found.quote)
@@ -191,13 +303,16 @@ def check(found: Found, turns: dict[int, Turn], call_date: date) -> str | None:
         return "the quote isn't in that turn"
     if not found.whole_company:
         return f"only covers part of the company: {found.covers}"
+    if found.metric is Metric.UNITS_ADDED and not SITE.search(found.covers):
+        return f"not a number of sites: {found.covers}"
     if found.unit not in UNITS[found.metric]:
         return "the wrong unit for this metric"
     if found.low is None and found.high is None:
         return "no number"
     if found.low is not None and found.high is not None and found.low > found.high:
         return "the range is upside down"
-    if not (supported(found.low, found.quote) and supported(found.high, found.quote)):
+    printed = counted if found.metric is Metric.UNITS_ADDED else supported
+    if not (printed(found.low, found.quote) and printed(found.high, found.quote)):
         return "the number isn't in the quote"
     try:
         if end_of(found.due) < call_date:  # A call in May can't promise last year.
@@ -230,6 +345,13 @@ def find_promises(
         Audit,
     )
     removed = {r.entry: r.reason for r in audit.remove}
+    # Openings are told site by site, which the rules above read as "one project". So
+    # they get their own question, and only in calls that talk about them.
+    counts: list[Found] = []
+    if about := openings(turns):
+        answer = ai.ask(COUNT_RULES, header + as_lines(about), CountList)
+        counts = [place(c.as_found(), by_number) for c in answer.counts]
+        counts.sort(key=lambda f: not FINER.search(f.basis))
 
     kept: dict[str, Promise] = {}
     dropped = [
@@ -241,7 +363,7 @@ def find_promises(
         if n in removed:
             dropped.append(Dropped(reason=f"second pass: {removed[n]}", found=found))
     survivors = [f for n, f in enumerate(good, start=1) if n not in removed]
-    for found in survivors + [place(f, by_number) for f in audit.add]:
+    for found in counts + survivors + [place(f, by_number) for f in audit.add]:
         problem = check(found, by_number, said_on)
         if problem:
             dropped.append(Dropped(reason=problem, found=found))
