@@ -26,7 +26,8 @@ export function stories(companies) {
     const date = (p) => company_date(s.company, p);
     s.promises.sort((a, b) => date(a).localeCompare(date(b)));
     s.verdict = VERDICTS.find((v) => s.promises.some((p) => p.verdict === v));
-    s.latest = s.promises.at(-1);
+    // The number next to the verdict has to be the one that the verdict is about.
+    s.shown = s.promises.findLast((p) => p.verdict === s.verdict);
     s.known = s.promises.find((p) => p.verdict === s.verdict && p.result) ?? s.promises.find((p) => p.result);
     return s;
   });

@@ -22,6 +22,7 @@ test("the same promise on two calls is one story, oldest first", () => {
   assert.equal(stories([company]).length, 1);
   assert.deepEqual(story.promises.map((p) => p.promise.document), ["acme/q1", "acme/q2"]);
   assert.equal(story.verdict, "missed");
+  assert.equal(story.shown, story.promises[0]); // Not the later call, which has another verdict.
 });
 
 test("search and filters work together", () => {

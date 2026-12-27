@@ -142,7 +142,7 @@ function row(story, current) {
   return el("li", {}, el("a", { className: "row", href: address(now.filters, story.id), "data-id": story.id, ...(current ? { "aria-current": "true" } : {}) },
     el("span", { className: "what" }, el("strong", {}, story.company.name), el("span", {}, `${story.metric}, ${story.due}`)),
     el("span", { className: "pair" },
-      el("span", {}, el("small", {}, "Promised"), story.latest.promised),
+      el("span", {}, el("small", {}, "Promised"), story.shown.promised),
       el("span", {}, el("small", {}, "Reported"), story.known?.reported || "–")),
     verdict(story.verdict)));
 }
