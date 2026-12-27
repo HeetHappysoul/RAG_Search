@@ -49,8 +49,9 @@ def results_passages(document: str, pages: list[str]) -> list[Passage]:
     ]
 
 
-def read_manifest(folder: Path) -> list[tuple[Document, Path]]:
-    listed = json.loads((folder / "manifest.json").read_text("utf-8"))
+def read_list(listing: Path, folder: Path) -> list[tuple[Document, Path]]:
+    """Every filing in the list, and where its PDF is kept on this computer."""
+    listed = json.loads(listing.read_text("utf-8"))
     return [
         (
             Document(

@@ -46,7 +46,10 @@ def test_ask_uses_what_was_added(client, sample, monkeypatch):
         generate, "ask_gemini", lambda prompt: prompts.append(prompt) or "8.35%"
     )
     data = {"query": QUESTION, "document": sample["id"]}
-    assert client.post("/api/ask", json=data).json() == {"answer": "8.35%", "found": True}
+    assert client.post("/api/ask", json=data).json() == {
+        "answer": "8.35%",
+        "found": True,
+    }
     assert "Our average cost of borrowing is 8.35%" in prompts[0]
 
 
@@ -62,7 +65,9 @@ def test_search_works_without_a_key_and_shows_the_place(client, sample):
 
 
 def test_a_question_only_searches_the_chosen_document(client, sample, monkeypatch):
-    monkeypatch.setattr(library, "process_pdf", lambda path, name: {"status": "success"})
+    monkeypatch.setattr(
+        library, "process_pdf", lambda path, name: {"status": "success"}
+    )
     other = client.post("/api/documents?name=b.pdf", content=blank_pdf(), headers=PDF)
     data = {"query": QUESTION, "document": other.json()["id"]}
     assert client.post("/api/search", json=data).status_code == 500
@@ -132,4 +137,6 @@ def test_removing_a_document_removes_its_file_and_text(client, sample, tmp_path)
 
 
 def test_other_websites_cannot_use_it(client):
-    assert client.get("/api/status", headers={"Host": "evil.example"}).status_code == 400
+    assert (
+        client.get("/api/status", headers={"Host": "evil.example"}).status_code == 400
+    )

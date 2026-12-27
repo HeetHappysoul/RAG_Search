@@ -1,4 +1,5 @@
 """The highlight must sit on the passage's own words, not just near them."""
+
 from difflib import SequenceMatcher
 
 import pypdfium2 as pdfium

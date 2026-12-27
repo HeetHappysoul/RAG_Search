@@ -1,0 +1,476 @@
+[
+ {
+  "company": "Afcons Infrastructure",
+  "slug": "afcons",
+  "sector": "Infrastructure / EPC",
+  "set": "practice",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-08",
+    "url": "https://afcons.com/wp-content/uploads/2026/01/Afcons_Q1%20_FY26_Transcript__Earnings_call_dated_13082025.pdf",
+    "sha256": "01af1bb1d45aad4b59e48ad59e19c6529ca853a1a77c7a825e3a963a0f588e99"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-13",
+    "url": "https://afcons.com/wp-content/uploads/2026/01/Afcons_Intimation_Transcript_of_Earnings_Call.pdf",
+    "sha256": "85f14414a6884313152c0685346aa6d826d227256ea61d375d8a39db10f4c3eb"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-11",
+    "url": "https://afcons.com/wp-content/uploads/2026/03/Transcript-of-Q3-9M-FY-26-Earnings-Conference-Call-1.pdf",
+    "sha256": "cb5905807a41a80c8a166f811135129951b13424e47157127c62ea1f896d6ff3"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-18",
+    "url": "https://afcons.com/wp-content/uploads/2026/05/Afcons_Q4-FY26_Investor-Presentation-V3.pdf",
+    "sha256": "a0a8e73c11929386aee2d53e36d9180ef02ae93cf8de89ae56ec6a83f911ceed",
+    "date_note": "Not printed in the document. Taken from the file details or the call that presented it."
+   }
+  ]
+ },
+ {
+  "company": "Kalpataru Projects International",
+  "slug": "kalpataru",
+  "sector": "Power T&D / EPC",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-08",
+    "url": "https://kalpataruprojects.com/api/view-file/KPIL_Q1FY26_transcript.pdf",
+    "sha256": "802d5da36fe6f73afcfb4f00c1b3285d75346691cfa8ae73aa089acc0b809fc7"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-31",
+    "url": "https://kalpataruprojects.com/api/view-file/KPIL_Q2_FY26_Transcript.pdf",
+    "sha256": "2dc6b8b2a31096f119fdda158a24c394c975cb9af5c6561b55199a87804cc87b"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-05",
+    "url": "https://kalpataruprojects.com/api/view-file/KPIL_Q3_FY26_Earnings_Call_Transcript-5th_feb_2026.pdf",
+    "sha256": "8dffa90c3fa2329a472abbe482973b2920053e5e953a3d62f4b64e5aed2fda4b"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-15",
+    "url": "https://kalpataruprojects.com/api/view-file/KPILQ4_FY26_Earnings_Call_Transcript_final.pdf",
+    "sha256": "812a3780f05fbeb5c6ec3e9f5b701e3d70e603c715231e830a24ce68a2412bbd"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-14",
+    "url": "https://kalpataruprojects.com/api/view-file/SEIntimationIP1405.pdf",
+    "sha256": "feb545128259a89165b28e1398ae4e2b80c4d5a5dbf19ab796b0e4c3103b6867"
+   }
+  ]
+ },
+ {
+  "company": "Polycab India",
+  "slug": "polycab",
+  "sector": "Wires, cables and electricals",
+  "set": "practice",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-18",
+    "url": "https://cms.polycab.com/media/w0rksm1p/q1fy26-earnings-call-transcript.pdf",
+    "sha256": "48d7d7de2e7646d6789806925dc4c87eccfc0fe2dd2ce5a362c03fa68d3050bd"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-17",
+    "url": "https://cms.polycab.com/media/1wal1jxr/q2fy26-earnings-call-transcript.pdf",
+    "sha256": "d7de8b39d1b4fcba01256d5df3d5a4c86c2501a026a6b4d8f08924cb2790c744"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-16",
+    "url": "https://cms.polycab.com/media/rwgkmee2/earnings-call-transcript-q3fy26.pdf",
+    "sha256": "1fc4895b7d65647adcaecc602dedfc9b8a0bf48557dbd9a2115a2b5628458dd1"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-06",
+    "url": "https://cms.polycab.com/media/m2ibuzp4/q4fy26-earnings-call-transcript-1.pdf",
+    "sha256": "336eeed97e5cb730e7a6d2dc0a0922b7f0c234c5c823ee374208b287b24e8638"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-06",
+    "url": "https://cms.polycab.com/media/32ths2yr/q4-fy26-earnings-presentation.pdf",
+    "sha256": "998a542b99f944d29d6b3c97e916869b481d17740c25ad9ae415a9c43d400ee3"
+   }
+  ]
+ },
+ {
+  "company": "Dixon Technologies (India)",
+  "slug": "dixon",
+  "sector": "Electronics manufacturing",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-22",
+    "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/7ca0aa5e-52ff-431b-815c-77083c79b1eb-EarningCallTranscriptQ1FY261.pdf",
+    "sha256": "6a5f27122468976745e38fb3c32fac4b94e03e4376d0c3fb782406c8d1b14789"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-17",
+    "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/fb421e45-15f5-4195-9a2a-ddf72364b6e2-Q2EarningCallTranscript.pdf",
+    "sha256": "a0a152be2f0421418e37016721a4df8f30135dea448ecffeee09fa61187eaff8"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-29",
+    "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/0c5cefdb-c2c9-4335-90d4-94831b7d2aff-Q3EarningCallTrsnacript.pdf",
+    "sha256": "04644f7e160973f249b37f604e00bcaee2fde080d95d5a71000266f418fbaa7a"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-12",
+    "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/17eb4df3-5044-40f5-b3c4-3def219cbd19-EarningTranscriptQ4FY26.pdf",
+    "sha256": "4e9f594fb390bd300fdbedcaebdf83eb70fdc48333a90f2c135a63121aacfd80"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-12",
+    "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/355b2e69-f5a3-4a7f-bd0c-21482263cd92-EarningPresentation-Q4FY25-26.pdf",
+    "sha256": "f135f562630ea6f0634f56048ab17d259d7934493a80b9bbcdb995d7824c5b2e"
+   }
+  ]
+ },
+ {
+  "company": "HCL Technologies",
+  "slug": "hcltech",
+  "sector": "IT services (large cap)",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-14",
+    "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/HCLTech-Earnings-Q1FY26-Transcript-18.pdf",
+    "sha256": "e103776bf4b01a50b18b4813c778fea9084629051a92057c20c3db3dd9c6e549"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-13",
+    "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/HCLTech-Earnings-Q2FY26-transcript-updated_0.pdf",
+    "sha256": "13013ef0fc10f0c88b76308505977a5e72c84fefc0b091b21ff62237c480d0e0"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-12",
+    "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/HCLTech-Earnings-Q3-FY26-Transcript.pdf",
+    "sha256": "12133f41dffa60ce6843b30ffe36764b452dc82defa9a158693ac2e2d920744e"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-04-21",
+    "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/hcltech-earnings-q4-fy26-transcript.pdf",
+    "sha256": "28ba859d63f83c8a62f095a02bc883cd8b0503f83a9f06eb8499ec159c7f2eee"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-04-21",
+    "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/hcltech-q4-fy26-investor-release.pdf",
+    "sha256": "527d7791d17f09a473307fac1e4d99d3ff63e4e5f3e770d32bdb1a84ce9645c4"
+   }
+  ]
+ },
+ {
+  "company": "Coforge",
+  "slug": "coforge",
+  "sector": "IT services (mid cap)",
+  "set": "practice",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-24",
+    "url": "https://investors.coforge.com/hubfs/Coforge%20Earnings%20Conference%20Call%20Transcript%20Q1FY26.pdf",
+    "sha256": "a5285bb0d7a56902c6ca0329c418bdbfd45ad55089379cba699646b9b4029bf4"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-10-24",
+    "url": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q2-FY26.pdf",
+    "sha256": "accb3a53ccbf971472f679b056c1047f2943ec0a4782fae07da948dad2d5c45f"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-23",
+    "url": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q3-FY26.pdf",
+    "sha256": "357f8b63793d603fb6eee784b950ab281f4e5e1c5df8f6e00cede5111e2c7c11"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-05",
+    "url": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q4FY26%20_AJ.pdf",
+    "sha256": "d98e9bf3c1e41e5698840e05fb509bf66f515c01a22a0d9b3844c879ddf08d78"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-05",
+    "url": "https://investors.coforge.com/hubfs/Investor-Presentation-and-Factsheet-Q4FY26.pdf",
+    "sha256": "94238bf4f34f9b93684cffda00f7b70201ae9b7a479eac5594764b301b5f3880"
+   }
+  ]
+ },
+ {
+  "company": "Lupin",
+  "slug": "lupin",
+  "sector": "Pharmaceuticals",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-06",
+    "url": "https://www.lupin.com/uploads/earnings_call_q1fy26_transcript_861f2afa83.pdf",
+    "sha256": "25c553a718494643236cf4d3156ea09e56219e2d08e1780b15b01b7d6832a1a4"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-07",
+    "url": "https://www.lupin.com/uploads/earnings_call_transcript_q2fy26_ada824f457.pdf",
+    "sha256": "3d31d48d28edfb9620c8f1584dfedbaa1229e068a199868002b366a4608d05bf"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-13",
+    "url": "https://www.lupin.com/uploads/Lupin_Q3_FY_26_Earnings_Call_Transcript_59f3734ea3.pdf",
+    "sha256": "fbc3019e83be5b58d750ed0f7795f2b898f88db4bfc6e0a0fce6a797a1c11aca"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-08",
+    "url": "https://www.lupin.com/uploads/SE_Intimation_of_Investor_Meet_Transcript_fc95b28029.pdf",
+    "sha256": "8f1aade97c6c39be0b0f74dd1ebcebce3d9a4f7a67dbf88f88b3f917f9dd1845"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-07",
+    "url": "https://www.lupin.com/uploads/Press_Release_Lupin_Ltd_Q4_FY_26_and_FY_26_1_06e2634d24.pdf",
+    "sha256": "60806b651460a2d7582b8680cadc34149b5ee8274dae4606a790d0b92faf67cd"
+   }
+  ]
+ },
+ {
+  "company": "Apollo Hospitals Enterprise",
+  "slug": "apollo-hospitals",
+  "sector": "Hospitals / healthcare",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-08-13",
+    "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2025-08/transcript-of-apollo-hospitals---q1-fy26-earnings-call---13-august-2025.pdf",
+    "sha256": "64a08ca6a6eb1c04adac5c5c87f3043a2c0dd22a77a905ea39a34bb45b3eaff5"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-07",
+    "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2025-11/transcript-of-apollo-hospitals---q2-fy26-earnings-call---7-november-2025....pdf",
+    "sha256": "43008a873f7719d229c401fe9dd142d232cb1dc7c54318f2af2a22998f82ae2a"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-11",
+    "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-02/transcript-of-ahel-q3fy26-concall_11feb2026.pdf",
+    "sha256": "4a586c2cad7d6be1176966a018b74b91c8292f23b0d1142801d3175e9a83cebb"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-21",
+    "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-05/transcript-of-apollo-hospitals---q4-fy26-earnings-call.pdf",
+    "sha256": "c3fb0aea6d455728b3c574c11309e98e4672fbf17b4ea0785c16d5e0e20fe045"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-21",
+    "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-06/ahel-q4fy26-earnings-update--1-.pdf",
+    "sha256": "f98ff2889fba965672ce61fdfa9de4b1d009519e9e9a3c3df33806dea3836b83",
+    "date_note": "Not printed in the document. Taken from the file details or the call that presented it."
+   }
+  ]
+ },
+ {
+  "company": "Bajaj Finance",
+  "slug": "bajaj-finance",
+  "sector": "Consumer lending / NBFC",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-24",
+    "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q1-fy-26-earnings-conference-call-transcriptpdf?scl=1&fmt=pdf",
+    "sha256": "8b9992dd5b49bef31a2304dfadacb1c927f8436832ec2ba94f7498d930ee4ed3"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-10",
+    "url": "https://www.aboutbajajfinserv.com/bfl/quarterly-earnings-call/fy-2025-26/bajaj20-finance-q2-fy26-earnings-conference-call-transcript",
+    "sha256": "0a4a2ec62ef9f8b1a5b9a678216d11f5183696288129c2f6208d91c07885d1bf"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-02-03",
+    "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q3-fy26-earnings-conference-call-transcript?scl=1&fmt=pdf",
+    "sha256": "3c094185a313c3680614bee32e6aaf3a62b43b0cc1334a2cb93ccc716fdeabc2"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-04-29",
+    "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy26-earnings-conference-call-transcript?scl=1&fmt=pdf",
+    "sha256": "c81904ae3ec5086f1f0a2bdf31bfd41ab7dacd48bf885a65f2c5d658979e078a"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-04-29",
+    "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy26-investor-presentation?scl=1&fmt=pdf",
+    "sha256": "199721a62a2caccd151966bc9f263e9c4bf35f95599aaa728caef27904b22bfb"
+   }
+  ]
+ },
+ {
+  "company": "Tata Consumer Products",
+  "slug": "tata-consumer",
+  "sector": "Packaged food and beverages",
+  "set": "blind",
+  "documents": [
+   {
+    "id": "q1fy26_call",
+    "kind": "call",
+    "period": "Q1 FY26",
+    "date": "2025-07-23",
+    "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2025-07/Tata_Consumer_Products_Q1FY26_Transcript.pdf",
+    "sha256": "4049827ead921bf4eff757a3fe24a0b9a4cec52e6258964dd290a46109e24fba"
+   },
+   {
+    "id": "q2fy26_call",
+    "kind": "call",
+    "period": "Q2 FY26",
+    "date": "2025-11-03",
+    "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2025-11/ICICISec_TataConsumer_Nov_03_2025_FINAL_0.pdf",
+    "sha256": "f2fa10d7d9e470d97d2b0770054ac0cebaaaf5c1ad5e1cfd507fb9a04272dd09"
+   },
+   {
+    "id": "q3fy26_call",
+    "kind": "call",
+    "period": "Q3 FY26",
+    "date": "2026-01-27",
+    "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-01/Tata_Consumer_Q3FY26_Transcript.pdf",
+    "sha256": "1af2474b3fff341202a2bad2349fd39bd76f351c83a65d6dc63037d852584f68"
+   },
+   {
+    "id": "q4fy26_call",
+    "kind": "call",
+    "period": "Q4 FY26",
+    "date": "2026-05-08",
+    "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-05/TataCP_Earnings_May_2026.pdf",
+    "sha256": "22456c9a31cf7c69f1e013a893b93921e8e5ff0ce2f0cfd882bef38fc06f99fc"
+   },
+   {
+    "id": "fy26_results",
+    "kind": "results",
+    "period": "FY26",
+    "date": "2026-05-08",
+    "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-05/TCPL_Q4FY26_press_release.pdf",
+    "sha256": "43482a752d358e54b65fdf663948fa70bb568f6bcd54849587deb4922d85a16b"
+   }
+  ]
+ }
+]

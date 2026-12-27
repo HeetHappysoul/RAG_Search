@@ -2,7 +2,16 @@ from datetime import date
 
 import pytest
 
-from tracker.finder import Found, FoundList, find_promises, numbers_in, supported
+from tracker.finder import (
+    Audit,
+    Found,
+    FoundList,
+    Removal,
+    find_promises,
+    hints,
+    numbers_in,
+    supported,
+)
 from tracker.llm import Usage
 from tracker.models import Role, Turn
 
@@ -54,8 +63,8 @@ def suggestion(**changes):
     return Found(**values | changes)
 
 
-def find(*found):
-    ai = Script(FoundList(promises=list(found)))
+def find(*found, audit=None):
+    ai = Script(FoundList(promises=list(found)), audit or Audit())
     return find_promises(ai, "Acme", "acme/q1", SAID, "Q1 FY26", TURNS)
 
 
@@ -121,3 +130,21 @@ def test_numbers_survive_indian_commas_and_unit_changes():
     assert numbers_in("INR1, 100 crores and 1,02,345") == {1100, 102345}
     assert supported(439, "Rs 4.39 billion")
     assert not supported(440, "Rs 4.39 billion")
+
+
+def test_the_second_pass_can_add_and_remove():
+    orders = suggestion(turn=4, asked_in=3, **ORDERS)
+    audit = Audit(add=[orders], remove=[Removal(entry=1, reason="only cables")])
+    [promise], [gone] = find(suggestion(), audit=audit)
+    assert promise.metric == "order_inflow"
+    assert gone.reason == "second pass: only cables"
+
+
+def test_what_the_second_pass_adds_is_checked_too():
+    kept, [bad] = find(audit=Audit(add=[suggestion(high=99)]))
+    assert kept == []
+    assert "number isn't in the quote" in bad.reason
+
+
+def test_the_second_pass_sees_a_question_with_its_answer():
+    assert [t.n for t in hints(TURNS)] == [2, 3, 4]

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from pathlib import Path
 from typing import Protocol
@@ -46,7 +47,11 @@ class AI(Protocol):
 
 
 class Gemini:
-    """Asks Gemini for an answer in a fixed shape, and saves every answer on disk."""
+    """Asks Gemini for an answer in a fixed shape, and saves every answer on disk.
+
+    Several threads may share one client. The lock keeps the per-minute limit and the
+    usage count right.
+    """
 
     def __init__(
         self,
@@ -69,7 +74,8 @@ class Gemini:
         self.client, self.model, self.cache = client, model, cache
         self.thinking = thinking
         self.usage = Usage()
-        self._gap, self._last, self._sleep = 60 / per_minute, float("-inf"), sleep
+        self._gap, self._next, self._sleep = 60 / per_minute, float("-inf"), sleep
+        self._lock = threading.Lock()
 
     def ask[T: BaseModel](self, rules: str, content: str, shape: type[T]) -> T:
         schema = shape.model_json_schema()
@@ -78,7 +84,8 @@ class Gemini:
         path = self.cache / f"{name}.json"
         if path.exists():
             saved = json.loads(path.read_text("utf-8"))
-            self.usage.add(Usage(**saved["usage"]))
+            with self._lock:
+                self.usage.add(Usage(**saved["usage"]))
             return shape.model_validate(saved["data"])
 
         config = {
@@ -89,11 +96,14 @@ class Gemini:
             "response_json_schema": schema,
         }
         started = time.monotonic()
-        response = self._send(content, config)
-        try:
-            data = shape.model_validate_json(response.text or "")
-        except ValidationError as error:
-            raise AIError(f"The model's answer has the wrong shape: {error}") from error
+        for last in (False, True):  # A broken answer gets one more try.
+            response = self._send(content, config)
+            try:
+                data = shape.model_validate_json(response.text or "")
+                break
+            except ValidationError as error:
+                if last:
+                    raise AIError(f"The answer has the wrong shape: {error}") from error
         meta = response.usage_metadata
         usage = Usage(
             calls=1,
@@ -102,7 +112,8 @@ class Gemini:
             + (meta.thoughts_token_count or 0),
             seconds=round(time.monotonic() - started, 2),
         )
-        self.usage.add(usage)
+        with self._lock:
+            self.usage.add(usage)
         path.parent.mkdir(parents=True, exist_ok=True)
         saved = {"data": data.model_dump(mode="json"), "usage": usage.model_dump()}
         temporary = path.with_suffix(".tmp")
@@ -113,8 +124,11 @@ class Gemini:
     def _send(self, content: str, config: dict):
         problem = ""
         for attempt in range(6):
-            self._sleep(max(0.0, self._last + self._gap - time.monotonic()))
-            self._last = time.monotonic()
+            with self._lock:  # Book the next free slot, then wait outside the lock.
+                now = time.monotonic()
+                slot = max(now, self._next)
+                self._next = slot + self._gap
+            self._sleep(slot - now)
             try:
                 return self.client.models.generate_content(
                     model=self.model, contents=content, config=config

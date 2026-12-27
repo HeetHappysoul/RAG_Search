@@ -3,7 +3,15 @@ from datetime import date
 from test_finder import Script
 from test_verdict import promise
 
-from tracker.checker import MAX_ROUNDS, Answer, Step, check_promises
+from tracker.checker import (
+    MAX_ROUNDS,
+    Answer,
+    Review,
+    Reviews,
+    Step,
+    check_promises,
+    printed,
+)
 from tracker.models import Metric
 from tracker.store import Passage
 
@@ -27,13 +35,21 @@ def good(**changes):
     return Answer(**values | changes)
 
 
+def around(document, quote):
+    return quote
+
+
+def reviewed(sound, reason=""):
+    return Reviews(reviews=[Review(case=1, sound=sound, reason=reason)])
+
+
 def check(ai, *promises, passages=(MARGIN, INCOME), since=None):
     def search_after(day):
         if since is not None:
             since.append(day)
         return lambda query: list(passages)
 
-    return check_promises(ai, "Acme", list(promises), YEAR_END, search_after)
+    return check_promises(ai, "Acme", list(promises), YEAR_END, search_after, around)
 
 
 def test_a_quoted_answer_becomes_a_verdict():
@@ -52,7 +68,7 @@ def test_growth_is_worked_out_by_code():
         before_quote="13,023",
     )
     p = promise(Metric.REVENUE_GROWTH, "20", "25", "range")
-    [outcome] = check(Script(Step(answers=[answer])), p)
+    [outcome] = check(Script(Step(answers=[answer]), reviewed(True)), p)
     assert outcome.verdict == "missed"
     assert "-5.4%" in outcome.reason
 
@@ -118,3 +134,50 @@ def test_two_calls_with_one_target_share_one_search():
     ai = Script(Step(answers=[good()]))
     assert [o.verdict for o in check(ai, promise(), later)] == ["kept", "kept"]
     assert len(ai.asked) == 1
+
+
+CASH = Passage(
+    document="acme/results", n=3, page=4, body="Cash flow from investing -402"
+)
+
+
+def test_cash_flow_is_not_accepted_as_capital_spending():
+    answer = good(value="402", unit="inr_crore", quote="Cash flow from investing -402")
+    p = promise(Metric.CAPEX, "1100", bound="about", unit="inr_crore")
+    ai = Script(*[Step(answers=[answer])] * MAX_ROUNDS)
+    [outcome] = check(ai, p, passages=[CASH])
+    assert outcome.verdict == "cant_tell"
+    assert "must include the words or row label" in ai.asked[1]
+
+
+def test_a_doubtful_miss_becomes_cant_tell():
+    ai = Script(
+        Step(answers=[good()]), reviewed(False, "It is a quarter, not the year.")
+    )
+    [outcome] = check(ai, promise(low="15"))
+    assert (outcome.verdict, outcome.reason) == (
+        "cant_tell",
+        "It is a quarter, not the year.",
+    )
+
+
+def test_a_miss_needs_the_second_check_to_answer():
+    ai = Script(Step(answers=[good()]), Reviews(reviews=[]))
+    assert check(ai, promise(low="15"))[0].verdict == "cant_tell"
+
+
+TABLE = "Particulars Q4 FY26 FY26 FY25\nRevenue from Operations 2,614 11,948 12,548"
+
+
+def test_a_table_row_may_be_quoted_without_the_columns_between():
+    assert printed("Revenue from Operations 11,948", TABLE) == TABLE.splitlines()[1]
+    assert printed("Revenue from Operations 11,949", TABLE) is None
+    assert printed("11,948 Revenue from Operations", TABLE) is None
+
+
+def test_a_wrong_label_is_repaired_only_for_a_long_real_quote():
+    ai = Script(Step(answers=[good(passage="acme/results, page 2")]))
+    assert check(ai, promise())[0].actual.page == 2
+    short = Step(answers=[good(passage="P9", quote="11.7%")])
+    [outcome] = check(Script(*[short] * MAX_ROUNDS), promise())
+    assert outcome.verdict == "cant_tell"

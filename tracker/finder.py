@@ -29,12 +29,18 @@ Do NOT list:
 - numbers for one segment, product, region, project or subsidiary
 - an analyst's own estimate that management did not confirm
 - industry or market forecasts
-- vague wishes without a number, or a number without any period
+- words without a number ("double-digit"), or a number without any period
+- a total spread over several years, such as "6,000 crores over five years"
+
+These DO count:
+- a number management gave before and mentions again as its plan for that period
+- the balance still to come ("the remaining 5,000 crores in Q4" is a promise for Q4)
+- a tentative number, or one that depends on a condition. If management gives one number for each outcome, use the lowest and highest as the range.
 
 For each promise give:
 - turn: the turn where MANAGEMENT says it. If management only confirms an analyst's number, give management's turn.
 - covers: what the number covers, in your own words, such as "whole company", "cables segment" or "Jordan project". Read the sentences around it before you decide.
-- whole_company: true only if it is for the whole company.
+- whole_company: true only if it is for the whole company. If management gives both a consolidated and a standalone number, list only the consolidated one.
 - quote: the exact words, copied from that turn, long enough to hold the number (5 to 45 words). If the number is only in the analyst's question, copy the analyst's words and set asked_in to that turn.
 - low and high: the number or range, without symbols. For "20% to 25%", 20 and 25. For one number, the same in both. For "at least 15%", only low. For "below 500", only high.
 - unit: percent, inr_crore, usd_million or count. Convert lakh crore, billion and million rupees to crore.
@@ -62,6 +68,67 @@ class Found(BaseModel):
 
 class FoundList(BaseModel):
     promises: list[Found] = Field(default_factory=list)
+
+
+AUDIT = f"""You check a colleague's list of the numeric promises that MANAGEMENT made in one Indian company's earnings call. The colleague is good but sometimes skips a short one, or lists one that covers only part of the company.
+
+You get the list, and every passage of the call where a number stands near a word about the future. Each line is one turn: [turn number] ROLE Speaker: words.
+
+1. add: promises that are missing from the list. Follow the rules below exactly. A target that is only repeated in passing counts ("better than our usual guidance of around 11%" is at_least 11).
+2. remove: the numbers of entries in the list that break the rules. The usual reason is scope: read what the paragraph was talking about before the number. If the topic was one segment, product line or project, the entry must go. Give a short reason.
+
+If the list is right, return two empty lists. Never add something that is already listed for the same metric and period.
+
+THE RULES
+{RULES}"""
+
+
+class Removal(BaseModel):
+    entry: int
+    reason: str
+
+
+class Audit(BaseModel):
+    add: list[Found] = Field(default_factory=list)
+    remove: list[Removal] = Field(default_factory=list)
+
+
+FUTURE = re.compile(
+    r"guid|target|expect|aspir|plan|aim|confiden|achiev|deliver|will|would|should|"
+    r"going forward|outlook|hope|estimat|project|on track|maintain|full.year|this year|"
+    r"next year|FY\s*.?\s*(?:20)?2[6-9]",
+    re.IGNORECASE,
+)
+TOPIC = re.compile(
+    r"revenue|top.?line|turnover|sales|growth|grow|margin|ebitda?|\bpat\b|profit|volume|"
+    r"order|inflow|intake|book|capex|capital|invest|spend|debt|borrow|store|outlet|bed|"
+    r"plant|branch|guid",
+    re.IGNORECASE,
+)
+
+
+def hints(turns: list[Turn], reach: int = 2) -> list[Turn]:
+    """Turns cut down to the sentences that could hold a promise, plus their neighbours.
+
+    A question and its answer stay together, because the number is often in the question.
+    """
+    short: dict[int, Turn] = {}
+    for i, turn in enumerate(turns):
+        if turn.role is Role.MODERATOR:
+            continue
+        sentences = re.split(r"(?<=[.?!])\s+", turn.text)
+        near: set[int] = set()
+        for j, sentence in enumerate(sentences):
+            if re.search(r"\d", sentence) and TOPIC.search(sentence):
+                around = " ".join(sentences[max(0, j - 1) : j + 2])
+                if FUTURE.search(around):
+                    near |= set(range(max(0, j - reach), min(len(sentences), j + 2)))
+        if near:
+            text = " ".join(sentences[j] for j in sorted(near))
+            short[i] = turn.model_copy(update={"text": text})
+            if turn.role is Role.ANALYST and i + 1 < len(turns):
+                short.setdefault(i + 1, turns[i + 1])
+    return [short[i] for i in sorted(short)]
 
 
 class Dropped(BaseModel):
@@ -148,12 +215,33 @@ def find_promises(
     ai: AI, company: str, document: str, said_on: date, period: str, turns: list[Turn]
 ) -> tuple[list[Promise], list[Dropped]]:
     header = f"Company: {company}\nCall: {period} results, held on {said_on}\n\n"
-    answer = ai.ask(RULES, header + as_lines(turns), FoundList)
     by_number = {t.n: t for t in turns}
+    first = ai.ask(RULES, header + as_lines(turns), FoundList).promises
+    first = [place(f, by_number) for f in first]
+    good = [f for f in first if not check(f, by_number, said_on)]
+    listed = "\n".join(
+        f"{n}. {f.metric} for {f.due}: {f.low} to {f.high} {f.unit}, turn {f.turn}, "
+        f'"{f.quote}"'
+        for n, f in enumerate(good, start=1)
+    )
+    audit = ai.ask(
+        AUDIT,
+        f"{header}THE LIST\n{listed or 'It is empty.'}\n\nPASSAGES\n{as_lines(hints(turns))}",
+        Audit,
+    )
+    removed = {r.entry: r.reason for r in audit.remove}
+
     kept: dict[str, Promise] = {}
-    dropped: list[Dropped] = []
-    for suggested in answer.promises:
-        found = place(suggested, by_number)
+    dropped = [
+        Dropped(reason=problem, found=f)
+        for f in first
+        if (problem := check(f, by_number, said_on))
+    ]
+    for n, found in enumerate(good, start=1):
+        if n in removed:
+            dropped.append(Dropped(reason=f"second pass: {removed[n]}", found=found))
+    survivors = [f for n, f in enumerate(good, start=1) if n not in removed]
+    for found in survivors + [place(f, by_number) for f in audit.add]:
         problem = check(found, by_number, said_on)
         if problem:
             dropped.append(Dropped(reason=problem, found=found))

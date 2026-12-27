@@ -1,4 +1,5 @@
 """Stand-ins for the database and the embedding model, so tests need neither."""
+
 import numpy as np
 import pytest
 

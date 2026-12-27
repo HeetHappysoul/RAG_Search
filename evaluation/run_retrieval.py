@@ -2,6 +2,7 @@
 
 Usage: python evaluation/run_retrieval.py
 """
+
 import json
 from datetime import date
 
