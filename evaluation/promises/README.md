@@ -85,6 +85,10 @@ The checker was changed between the two sets, and each set was unseen when it ra
 
 Found a mistake in the key? Please open an issue with the company, the page and the right quote.
 
+## Licence
+
+The answer keys are under [CC BY 4.0](keys/LICENSE), so you can use and change them if you credit this project (link to https://github.com/HeetHappysoul/RAG_Search). The scripts are under [MIT](../../LICENSE). The quotes in the keys belong to the companies and aren't covered.
+
 ## Files
 
 | File | What it is |

@@ -205,6 +205,13 @@ The accuracy of its written answers has **not been measured**. `evaluation/run_a
 - The question page has no login. It only answers on your own computer, so don't put it on a public server.
 - On Gemini's free tier, Google may use your content to improve its products. Don't use private documents.
 
+## Licence
+
+- **Code:** [MIT](LICENSE).
+- **Answer keys** in `evaluation/promises/keys/`: [CC BY 4.0](evaluation/promises/keys/LICENSE). You can use and change them if you credit this project.
+- The short quotes in the keys, and the filings they come from, belong to the companies. Neither licence covers them.
+- The page's icons are from [Lucide](site/lucide-LICENSE.txt), and its font is [Schibsted Grotesk](site/schibsted-grotesk-LICENSE.txt). Each has its own licence.
+
 ## History
 
 Version 5 turned a question page for one PDF into the promise checker. `legacy_streamlit_app/` holds the first three versions. It is kept as a record and is not maintained.
