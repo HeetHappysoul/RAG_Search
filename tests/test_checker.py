@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal
 
 from test_finder import Script
 from test_verdict import promise
@@ -11,6 +12,7 @@ from tracker.checker import (
     Step,
     check_promises,
     printed,
+    wrong_sign,
 )
 from tracker.models import Metric
 from tracker.store import Passage
@@ -44,6 +46,12 @@ def reviewed(sound, reason=""):
 
 
 def check(ai, *promises, passages=(MARGIN, INCOME), since=None):
+    # Unless a test brings its own second check, it agrees with every verdict.
+    cases = range(1, len(promises) + 1)
+    ai.answers.append(
+        Reviews(reviews=[Review(case=n, sound=True, reason="") for n in cases])
+    )
+
     def search_after(day):
         if since is not None:
             since.append(day)
@@ -133,7 +141,7 @@ def test_two_calls_with_one_target_share_one_search():
     later = promise(document="acme/q2fy26_call", low="12")
     ai = Script(Step(answers=[good()]))
     assert [o.verdict for o in check(ai, promise(), later)] == ["kept", "kept"]
-    assert len(ai.asked) == 1
+    assert len(ai.asked) == 2  # One search and one second check, for both promises.
 
 
 CASH = Passage(
@@ -181,3 +189,18 @@ def test_a_wrong_label_is_repaired_only_for_a_long_real_quote():
     short = Step(answers=[good(passage="P9", quote="11.7%")])
     [outcome] = check(Script(*[short] * MAX_ROUNDS), promise())
     assert outcome.verdict == "cant_tell"
+
+
+def test_a_fall_is_not_read_as_growth():
+    for quote in ("Total Income 12,322 -5.4%", "it declined by 5.4%", "(5.4)%"):
+        assert wrong_sign(Decimal("5.4"), quote)
+        assert not wrong_sign(Decimal("-5.4"), quote)
+    for quote in ("revenue grew 5.4%", "Growth 5.4% -2.1%", "up 5.4%, costs lower"):
+        assert not wrong_sign(Decimal("5.4"), quote)
+        assert wrong_sign(Decimal("-5.4"), quote)
+
+
+def test_a_doubtful_kept_becomes_cant_tell_too():
+    ai = Script(Step(answers=[good()]), reviewed(False, "Only one segment."))
+    [outcome] = check(ai, promise())
+    assert (outcome.verdict, outcome.reason) == ("cant_tell", "Only one segment.")

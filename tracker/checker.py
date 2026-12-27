@@ -163,6 +163,23 @@ def anchor(answer: Answer, passages: dict[str, Passage]) -> tuple[Passage, str] 
     return None
 
 
+FALL = re.compile(
+    r"declin|decreas|\bfell\b|\bfall|drop|de-?gr[eo]w|\blower|\bdown\b|contract|reduc",
+    re.IGNORECASE,
+)
+RISE = re.compile(r"\bgr[eo]w|increas|\bup\b|\brose\b|higher", re.IGNORECASE)
+
+
+def wrong_sign(value: Decimal, quote: str) -> bool:
+    """True if the quote prints a fall and the answer says growth, or the reverse."""
+    number = re.escape(f"{abs(value).normalize():f}")
+    signs = re.findall(rf"(?:^|\s)([-−–(]?)\s?{number}(?![\d.])", quote)
+    plain = re.sub(r"de-?gr[eo]w\w*", "", quote, flags=re.IGNORECASE)
+    in_words = bool(FALL.search(quote)) and not RISE.search(plain)
+    falls = in_words or (bool(signs) and all(signs))
+    return value != 0 and falls != (value < 0)
+
+
 def verify(answer: Answer, q: Question, place: tuple[Passage, str] | None) -> str:
     """Why an answer can't be used, or an empty string if it can."""
     if place is None:
@@ -176,6 +193,8 @@ def verify(answer: Answer, q: Question, place: tuple[Passage, str] | None) -> st
     if answer.value is not None:
         if not supported(abs(answer.value), quote):
             return "the value isn't printed in the quote"
+        if q.metric in GROWTH and wrong_sign(answer.value, quote):
+            return "the quote and the value disagree on whether it rose or fell"
         return ""
     if q.metric not in GROWTH or answer.now is None or not answer.before:
         return "no value was given"
@@ -257,12 +276,13 @@ def investigate(
             return  # Nothing new to read, so asking again would change nothing.
 
 
-REVIEW = """You are a careful reviewer. A tool is about to say publicly that a company MISSED a promise. That is a serious claim, so look for any mistake.
+REVIEW = """You are a careful reviewer. A tool is about to say publicly that a company KEPT or MISSED a promise. Both are serious claims, so look for any mistake.
 
 For each case you get the promise with the words around it, and the reported number with the passage around it. Set sound to false if ANY of these is true:
 - the reported number is not that metric (cash flow is not capital spending, order book is not new orders)
 - it is for a different period than the promise (a quarter instead of the year, or the previous year)
 - it is for a segment, a subsidiary or standalone accounts while the promise is for the whole group
+- the number is read from the wrong column, or this year and last year are swapped
 - the promise and the result are defined differently in a way that could change the answer
 - the promise depended on a condition that management named and that did not happen
 - the words are not really a promise about that period
@@ -282,18 +302,18 @@ class Reviews(BaseModel):
 Around = Callable[[str, str], str]  # (document, quote) -> the text around the quote
 
 
-def review_missed(
+def review_verdicts(
     ai: AI, company: str, outcomes: list[Outcome], around: Around
 ) -> None:
-    """A second look at every "missed". Any doubt turns it into "can't tell"."""
-    cases = [o for o in outcomes if o.verdict is Verdict.MISSED]
+    """A second look at every "kept" and "missed". Any doubt turns it into "can't tell"."""
+    cases = [o for o in outcomes if o.verdict in (Verdict.KEPT, Verdict.MISSED)]
     if not cases:
         return
     text = "\n\n".join(
         f"CASE {n}. {LABELS[o.promise.metric]} for {o.promise.due}\n"
         f"Promise, said on {o.promise.said_on}: "
         f"...{around(o.promise.document, o.promise.quote)}...\n"
-        f"Reported, {o.actual.document}: {o.reason}\n"
+        f"The tool says {o.verdict.upper()}, from {o.actual.document}: {o.reason}\n"
         f'Quote: "{o.actual.quote}"\n'
         f"Passage: ...{around(o.actual.document, o.actual.quote)}..."
         for n, o in enumerate(cases, start=1)
@@ -351,5 +371,5 @@ def check_promises(
                 searches=q.searches if q else [],
             )
         )
-    review_missed(ai, company, outcomes, around)
+    review_verdicts(ai, company, outcomes, around)
     return outcomes
