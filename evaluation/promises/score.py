@@ -91,6 +91,29 @@ def score(key: list[Claim], claims: list[Claim]) -> Score:
     return result
 
 
+def agreed(outcomes: list, path: Path) -> list:
+    """The results whose promise is in the answer key too, with the same number."""
+    left, kept = from_key(path), []
+    for o in outcomes:
+        p = o.promise
+        claim = Claim(
+            call=p.document,
+            metric=p.metric,
+            due=p.due,
+            low=p.low,
+            high=p.high,
+            verdict=o.verdict,
+        )
+        for k in left:
+            same = (k.call, k.metric, k.due) == (claim.call, claim.metric, claim.due)
+            if same and same_number(k, claim):
+                left.remove(k)
+                if claim.verdict in (k.verdict, "cant_tell"):
+                    kept.append(o)
+                break
+    return kept
+
+
 def total(scores: list[Score]) -> Score:
     whole = Score()
     for s in scores:

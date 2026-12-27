@@ -2,6 +2,7 @@ import json
 from datetime import date
 from decimal import Decimal
 
+from evaluation.promises.score import agreed
 from tracker.export import export, said
 from tracker.models import Actual, Metric, Outcome, Promise, Verdict
 
@@ -51,7 +52,7 @@ class OneCompany:
 
 def test_the_page_gets_both_quotes_and_the_worked_out_growth(tmp_path):
     out = tmp_path / "site" / "data.json"
-    assert export(OneCompany(), out, tmp_path / "none.json") == 1
+    assert export(OneCompany(), out, tmp_path / "none.json") == (1, 0)
     data = json.loads(out.read_text("utf-8"))
     [company] = data["companies"]
     [row] = company["promises"]
@@ -69,3 +70,18 @@ def test_how_a_promise_is_worded():
         "at least 20%"
     )
     assert said(p.model_copy(update={"high": p.low, "bound": "about"})) == "around 20%"
+
+
+def test_a_result_that_the_key_disagrees_with_is_left_out(tmp_path):
+    entry = {"call": "q1", "metric": "revenue_growth", "due": "FY26", "low": 20}
+    key = tmp_path / "acme.json"
+
+    def results(**changes):
+        promises = [entry | {"high": 25, "verdict": "missed"} | changes]
+        key.write_text(json.dumps({"company": "acme", "promises": promises}), "utf-8")
+        return len(agreed([outcome()], key))
+
+    assert results() == 1
+    assert results(low=5, high=5) == 0
+    assert results(verdict="kept") == 0
+    assert results(due="FY27") == 0

@@ -1,11 +1,14 @@
 """Writes the results to one JSON file, so the public page needs no server or key."""
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 from tracker.models import LABELS, Actual, Outcome, Promise
 from tracker.store import Store
 from tracker.verdict import reported, show
+
+Review = Callable[[list[Outcome]], list[Outcome]]
 
 
 def said(p: Promise) -> str:
@@ -68,8 +71,16 @@ def test_summary(results: Path) -> dict | None:
     }
 
 
-def export(store: Store, path: Path, results: Path) -> int:
-    outcomes = store.outcomes()
+def export(
+    store: Store, path: Path, results: Path, review: Review | None = None
+) -> tuple[int, int]:
+    """Returns how many results were written and how many the review left out.
+
+    These are public claims about real companies, so `review` can hold back the ones
+    that a second, independent reading didn't agree with.
+    """
+    everything = store.outcomes()
+    outcomes = review(everything) if review else everything
     companies: dict[str, dict] = {}
     for d in store.documents():
         company = companies.setdefault(
@@ -93,6 +104,11 @@ def export(store: Store, path: Path, results: Path) -> int:
             row(outcome)
         )
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"companies": list(companies.values()), "test": test_summary(results)}
+    left_out = len(everything) - len(outcomes)
+    data = {
+        "companies": list(companies.values()),
+        "left_out": left_out,
+        "test": test_summary(results),
+    }
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False), "utf-8")
-    return len(outcomes)
+    return len(outcomes), left_out

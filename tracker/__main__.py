@@ -11,6 +11,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from evaluation.promises.score import agreed
 from tracker.embedding import embedder, reranker
 from tracker.export import export
 from tracker.library import WrongFile, load, read_list
@@ -19,6 +20,16 @@ from tracker.pipeline import NotLoaded, run
 from tracker.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def reviewed(outcomes: list) -> list:
+    """Only results that agree with the answer key, for companies that have one."""
+    keys = {p.stem: p for p in (ROOT / "evaluation/promises/keys").glob("*/*.json")}
+    kept = []
+    for company in dict.fromkeys(o.promise.document.split("/")[0] for o in outcomes):
+        own = [o for o in outcomes if o.promise.document.startswith(f"{company}/")]
+        kept += agreed(own, keys[company]) if company in keys else own
+    return kept
 
 
 def main() -> None:
@@ -43,7 +54,11 @@ def main() -> None:
         if options.job == "export":
             out = ROOT / "site" / "data.json"
             results = ROOT / "evaluation/promises/results/blind.json"
-            print(f"{export(store, out, results)} promises written to {out}")
+            written, left_out = export(store, out, results, reviewed)
+            print(f"{written} promises written to {out}")
+            print(
+                f"{left_out} left out, because the answer key doesn't agree with them"
+            )
             return
 
         if options.job == "load":

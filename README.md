@@ -1,46 +1,120 @@
-# RAG_Search
+# Promise checker (RAG_Search)
 
-Ask questions about a PDF and get answers based only on its text. Built for long financial documents such as earnings-call transcripts, where one exact number matters.
+On earnings calls, managers of listed companies give targets such as "20% to 25% growth this year". A few quarters later, hardly anyone goes back to check. This project reads the calls, finds each promise with a number, looks up what the company reported later, and shows both quotes side by side.
 
-It is a small FastAPI app with a plain HTML page, written without LangChain or another RAG framework, so each step can be read, tested and measured.
+![Afcons Infrastructure's order target, repeated on three calls, next to what it reported](docs/promises.jpg)
 
-**Status: working prototype.** Upload and search are tested with the real database. The final answer step needs your own Gemini key, and its accuracy has **not been measured yet** in this version.
+**Status: working prototype, tested on 10 Indian companies for the year to March 2026.** A program writes the results, so read the two quotes before you rely on one. It is not investment advice.
 
-![A question about a made-up hospital company, with the passage that answers it highlighted on page 3 of the PDF](docs/screenshot.jpg)
+## Test results
 
-The page works without a key: it finds the passages and highlights them in the PDF. With a Gemini key, it also writes an answer from those passages.
+I tuned the checker on 3 companies and locked it (tag `promises-freeze-1`). Then I ran it once on 7 companies it had never seen, against an answer key of 46 promises.
 
-## Why I built it
+| System | Promises found | Found, with the right verdict | Extra promises | Wrongly called "missed" |
+|---|---|---|---|---|
+| Keyword rules, no AI | 10 of 46 | 7 of 46 | 49 | 21 |
+| Earlier version: search one PDF, then ask | 24 of 46 | 22 of 46 | 13 | 4 |
+| **This version** | **33 of 46** | **28 of 46** | 7 | **0** |
 
-RAG demos often look right, but it is hard to tell whether a wrong answer came from bad search or a bad AI reply. This project measures search on its own, so I can see which part fails.
+What this shows:
+
+- **It never wrongly said that a company missed a promise.** The earlier version did that 4 times. Of the 7 real misses, this version called 3 and left the others undecided or not found.
+- **It still misses more than a quarter of the promises.** The worst case is Apollo Hospitals, where it found none of 9. Most of those are numbers of new hospital beds, which is the metric it handles worst.
+- When it found a promise it was careful: 28 of 33 verdicts were right, and the other 5 said "can't tell".
+- It is slower and uses about twice as many tokens as the earlier version: about 11 AI requests per company.
+
+After this test I fixed two weaknesses I had found by reading the code: a fall could be read as growth, and only "missed" got a second look. On the same 7 companies the final code still gets 28 of 46 right with no wrong "missed", and it now catches 4 of the 7 real misses. That second score is not blind. On the 3 practice companies it went from 25 to 23 of 29, with one "missed" that the key disagrees with, because the AI doesn't always answer the same way twice.
+
+The results page only shows results that also match the answer key, because it makes public claims about real companies.
+
+**How far to trust this test:**
+
+- AI agents that never saw the code wrote the answer key by reading the PDFs, and a second set checked it. **No person has checked it yet.**
+- 15 of the 46 entries are marked as debatable. Counting only the rest, the checker got 26 of 31 right.
+- The run stopped several times because the free AI model was overloaded or a number came back in an odd format. It continued from saved answers. In between I only changed how it retries and how it reads numbers such as "1,100", not what it asks or how it decides.
+- It is one financial year and 7 companies, so the numbers could move a lot with more.
+- The verdict maths is the same code in all three systems. The earlier version and this one use the same AI model.
+
+The rules for the key are in [LABELLING.md](evaluation/promises/LABELLING.md), and every result is in [blind.json](evaluation/promises/results/blind.json).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    P[PDF] --> T[Extract text] --> C[80-word chunks, 20-word overlap]
-    C --> E[Embeddings] --> DB[(ChromaDB)]
-    Q[Question] --> V[Vector search]
-    DB --> V
-    V --> R[Re-ranker reads the question with each of 20 chunks]
-    R --> G[Best 5 chunks + question] --> L[Gemini] --> A[Answer]
+    C[Earnings call PDFs] --> T[Turns: who is speaking?] --> F[AI lists the promises]
+    F --> A[Second pass adds and removes] --> K{Code checks each quote}
+    K --> S
+    R[Later calls and results] --> DB[(PostgreSQL + pgvector)] --> S[AI searches for the reported number]
+    S -->|up to 4 rounds| S
+    S --> V[Code works out the verdict] --> M[Second look at every kept and missed]
 ```
 
-| File in `Rag_Backend/` | Job |
+The AI reads and points. Code decides:
+
+- **Every quote is checked against the PDF.** If the words or the number aren't there, the answer is thrown away.
+- **Who is speaking matters.** Analysts repeat targets in their questions, so an analyst's number only counts if management confirms it.
+- **The AI never does the maths.** Growth, ranges and rounding are worked out in [verdict.py](tracker/verdict.py).
+- **The agent has a limit.** It gets 4 rounds and 3 new searches per question each round, then it stops.
+- **Doubt means "can't tell".** Before anything is called kept or missed, a second check looks for a wrong period, a wrong definition or a condition that wasn't met.
+
+| File in `tracker/` | Job |
 |---|---|
-| `main.py` | The API behind the page, and its safety checks |
-| `library.py` | Checks, saves, lists and removes PDFs |
-| `ingest.py`, `chunking.py` | Read the PDF, split it and store it with page numbers |
-| `pages.py` | Draws a page and finds where a passage sits on it |
-| `retrieve.py`, `search.py` | Vector search with re-ranking, plus keyword and hybrid search |
-| `generate.py` | Builds the prompt. `ask_gemini` is the only function that calls Gemini |
-| `config.py` | Model names, search mode and chunk settings |
+| `transcript.py` | Splits a call into turns and works out who is management |
+| `finder.py` | Finds the promises, then checks them |
+| `store.py`, `schema.sql` | PostgreSQL: vector and keyword search in one query, then a re-ranker |
+| `checker.py` | The agent that looks for the reported number |
+| `verdict.py` | Kept, missed, not due or can't tell |
+| `llm.py` | The only file that calls an AI model |
+| `export.py`, `site/` | The results page. It is static, so it needs no server or key |
+| `mcp_server.py` | Lets an AI assistant read the results |
 
-The page itself is in `web/`: one HTML file, one stylesheet and one script, with nothing to build.
+## Setup
 
-## Search results
+You need Git, Python 3.14 and Docker (for PostgreSQL). The first run downloads two small models, about 220 MB. In PowerShell:
 
-A question counts as found only if all its evidence is in the top 5 chunks. Each one is asked twice: in words close to the document's, and **reworded** the way someone who hasn't read it would ask.
+```powershell
+git clone https://github.com/HeetHappysoul/RAG_Search.git
+cd RAG_Search
+py -3.14 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
+Copy-Item .env.example .env
+```
+
+**Just look at the results.** This needs no key and no database. Open http://127.0.0.1:8010 after:
+
+```powershell
+.venv\Scripts\python -m http.server 8010 --bind 127.0.0.1 --directory site
+```
+
+**Run the checker.** Put a key from [Google AI Studio](https://aistudio.google.com/apikey) in `.env`. The PDFs belong to the companies, so they aren't in this repo. Download them from the links in [filings.json](evaluation/promises/filings.json) and save them as `filings/<company>/<id>.pdf`. Then:
+
+```powershell
+docker compose up -d
+.venv\Scripts\python -m tracker load afcons
+.venv\Scripts\python -m tracker check afcons
+.venv\Scripts\python -m tracker export
+```
+
+**Run the tests.** They need no key. The database tests are skipped unless `DATABASE_URL` is set, and CI runs them against a real PostgreSQL.
+
+```powershell
+.venv\Scripts\python -m pytest
+.venv\Scripts\python -m ruff check .
+```
+
+**Use it from an AI assistant.** `python -m tracker.mcp_server` starts an MCP server with three read-only tools: `list_companies`, `get_promises` and `search_filings`.
+
+## Ask one PDF a question
+
+The project began as a question page for a single PDF, and that page still works. It finds the passages that answer your question and highlights them on the page they came from. A Gemini key is optional and adds a written answer.
+
+![A question about a made-up hospital company, with the passage that answers it highlighted on page 3 of the PDF](docs/screenshot.jpg)
+
+```powershell
+.venv\Scripts\python -m uvicorn main:app --app-dir Rag_Backend
+```
+
+It searches with a small embedding model and a re-ranker, the same two models that the promise checker uses. It keeps its data in ChromaDB. A question counts as found only if all its evidence is in the top 5 chunks.
 
 **Unseen questions.** I chose the search method on 20 practice questions and locked it (tag `search-freeze-1`). Then I ran it once on 50 new questions, written by separate AI agents that never saw the code: 25 about the same transcript, and 25 about a new, made-up company's call.
 
@@ -68,40 +142,18 @@ What this shows:
 
 All setups except the first version send Gemini the same amount of text, about 400 words. Every score, including top 1, top 3 and which questions were missed, is in [evaluation/results/retrieval.json](evaluation/results/retrieval.json).
 
-**Answer accuracy: not run yet.** `evaluation/run_answers.py` checks that the expected numbers appear, and that 4 questions the document can't answer get "I do not know". An earlier version scored 3 out of 5 in a small test, described in [eval.md](legacy_streamlit_app/eval.md). That test hasn't been repeated.
-
-## Setup
-
-You need Git and Python 3.14. The first run downloads two small models (about 220 MB). In PowerShell:
-
-```powershell
-git clone https://github.com/HeetHappysoul/RAG_Search.git
-cd RAG_Search
-py -3.14 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
-Copy-Item .env.example .env
-```
-
-Create a key in [Google AI Studio](https://aistudio.google.com/apikey) and put it in `.env`. Then start the service:
-
-```powershell
-.venv\Scripts\python -m uvicorn main:app --app-dir Rag_Backend
-```
-
-Open http://127.0.0.1:8000 and choose a PDF, or open the sample. The key is optional.
-
-Run the checks, which need no key:
-
-```powershell
-.venv\Scripts\python -m pytest
-.venv\Scripts\python -m ruff check .
-.venv\Scripts\python evaluation/run_retrieval.py
-```
+The accuracy of its written answers has **not been measured**. `evaluation/run_answers.py` is ready for that.
 
 ## Key decisions
 
 | Decision | Why | Trade-off |
 |---|---|---|
+| "Can't tell" instead of a guess | Wrongly saying that a company missed a promise is the worst mistake here | Some real misses are left undecided |
+| Read the whole call to find promises, and search only for the results | A promise can be one short answer that search ranks too low | More tokens per call |
+| PostgreSQL for text, vectors and results | One database, and one query can filter by company and date before it ranks | Heavier to set up than ChromaDB |
+| No agent framework | The loop is one function with a fixed limit, so it can be read and tested | I had to write the retry and rate-limit code |
+| A small, cheap model with strict checks | Free to run, and code catches the wrong quotes | It misses some promises that a bigger model may find |
+| A static results page | Nothing to host, no key to leak, no bill | It only changes when I export again |
 | Overlapping word windows instead of semantic chunks | The similarity method left most sentences alone, so chunks averaged 14 words and lost their context | Sends more text to Gemini |
 | Re-rank 20 vector results and keep 5 | Fixes most reworded questions | Slower, and worse than keywords alone on exact wording |
 | The small re-ranker | A larger one scored about the same in practice and was far too slow on my laptop | None seen |
@@ -114,15 +166,16 @@ Run the checks, which need no key:
 
 ## Known limits
 
-- The unseen test is still small: 50 questions on two transcripts. One is made up, and AI wrote both the document and the questions, so real documents may be harder.
-- Text PDFs only. Scanned pages and tables are not handled.
-- There is no login. It only answers on your own computer, so don't put it on a public server.
-- PDFs you add are kept in `Rag_Backend/uploads` until you press Remove. The limits are 20 MB and 300 pages.
-- Search reads every stored chunk for each question, which is fine for a few documents but not thousands.
+- English calls of Indian companies with a March year end, in PDFs that contain text. No scans.
+- Only 11 numbers are followed, such as revenue growth, margins, new orders and capital spending. Bank measures like loan growth are not.
+- New stores, beds and other counts are found poorly.
+- Targets for one segment, or "in the medium term", are left out on purpose.
+- Special definitions, such as constant currency, are shown but not adjusted for.
+- The question page has no login. It only answers on your own computer, so don't put it on a public server.
 - On Gemini's free tier, Google may use your content to improve its products. Don't use private documents.
 
 ## History
 
-`legacy_streamlit_app/` holds the first three versions: a basic pipeline, a Streamlit app and a first evaluation. It is kept as a record and is not maintained.
+Version 5 turned a question page for one PDF into the promise checker. `legacy_streamlit_app/` holds the first three versions. It is kept as a record and is not maintained.
 
 I wrote those versions and the first FastAPI backend.

@@ -1,0 +1,1637 @@
+{
+ "companies": [
+  {
+   "slug": "afcons",
+   "name": "Afcons Infrastructure",
+   "sector": "Infrastructure / EPC",
+   "documents": {
+    "afcons/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-08-08",
+     "url": "https://afcons.com/wp-content/uploads/2026/01/Afcons_Q1%20_FY26_Transcript__Earnings_call_dated_13082025.pdf"
+    },
+    "afcons/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-11-13",
+     "url": "https://afcons.com/wp-content/uploads/2026/01/Afcons_Intimation_Transcript_of_Earnings_Call.pdf"
+    },
+    "afcons/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-02-11",
+     "url": "https://afcons.com/wp-content/uploads/2026/03/Transcript-of-Q3-9M-FY-26-Earnings-Conference-Call-1.pdf"
+    },
+    "afcons/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-18",
+     "url": "https://afcons.com/wp-content/uploads/2026/05/Afcons_Q4-FY26_Investor-Presentation-V3.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "around ₹1,100 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "afcons/q1fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": false,
+      "page": 14,
+      "quote": "So for the full year capex we have planned around INR1,100 crores."
+     },
+     "result": null
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY26",
+     "promised": "around 11%",
+     "basis": "",
+     "reported": "11.7%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "11.7% meets the promise.",
+     "promise": {
+      "document": "afcons/q1fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": false,
+      "page": 6,
+      "quote": "Our guidance for EBITDA will remain around 11%."
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 21,
+      "quote": "EBITDA Margin* (%) 6.1% 12.2% 14.0% 11.7% 12.8%",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "New orders",
+     "due": "FY26",
+     "promised": "₹20,000 crore",
+     "basis": "",
+     "reported": "₹4,125 crore",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "₹4,125 crore is below the promised ₹20,000 crore.",
+     "promise": {
+      "document": "afcons/q1fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": true,
+      "page": 12,
+      "quote": "your order flow guidance for the full year is INR20,000 crores or is there any change to that so far?"
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 4,
+      "quote": "₹ 4,125 Cr Order Inflow FY26",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "20% to 25%",
+     "basis": "",
+     "reported": "-4.8%",
+     "worked_out": "11,948 and 12,548",
+     "verdict": "missed",
+     "reason": "-4.8% is below the promised 20%.",
+     "promise": {
+      "document": "afcons/q1fy26_call",
+      "speaker": "Paramasivan Srinivasan",
+      "confirmed": false,
+      "page": 5,
+      "quote": "we are confident of achieving our annual turnover growth of 20% to 25% in this financial year."
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 21,
+      "quote": "Revenue from Operations 2,614 3,223 2,976 11,948 12,548",
+      "before_quote": "12,548",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "around ₹1,100 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "afcons/q2fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": false,
+      "page": 13,
+      "quote": "See, on CAPEX, this year we have planned close to INR 1,100 crores and this has largely the TBM for the C2 package"
+     },
+     "result": null
+    },
+    {
+     "metric": "New orders",
+     "due": "FY26",
+     "promised": "₹20,000 crore",
+     "basis": "",
+     "reported": "₹4,125 crore",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "₹4,125 crore is below the promised ₹20,000 crore.",
+     "promise": {
+      "document": "afcons/q2fy26_call",
+      "speaker": "Srinivasan Paramasivan",
+      "confirmed": false,
+      "page": 10,
+      "quote": "Yes. 100% we are achieving a INR 20,000 crore guidance."
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 4,
+      "quote": "₹ 4,125 Cr Order Inflow FY26",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "at least 10%",
+     "basis": "",
+     "reported": "-4.8%",
+     "worked_out": "11,948 and 12,548",
+     "verdict": "missed",
+     "reason": "-4.8% is below the promised 10%.",
+     "promise": {
+      "document": "afcons/q2fy26_call",
+      "speaker": "Srinivasan Paramasivan",
+      "confirmed": false,
+      "page": 5,
+      "quote": "We estimate revenue growth to moderate to 10% plus. We had earlier expressed 20% plus, now we are reducing our guidance to 10% plus."
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 21,
+      "quote": "Revenue from Operations 2,614 3,223 2,976 11,948 12,548",
+      "before_quote": "12,548",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY27",
+     "promised": "15%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "afcons/q2fy26_call",
+      "speaker": "Srinivasan Paramasivan",
+      "confirmed": false,
+      "page": 12,
+      "quote": "We would like to maintain our earlier guidance of 15% for the next financial year, because this second half of the year, orders are going to bunch."
+     },
+     "result": null
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹400 crore to ₹1,100 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "afcons/q3fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": false,
+      "page": 15,
+      "quote": "If the approval comes, then we'll end up somewhere around say INR1,100 crores for this financial year. If that doesn't happen, then maybe we'll end up around INR400 crores."
+     },
+     "result": null
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY27",
+     "promised": "₹1,000 crore to ₹1,100 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "afcons/q3fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": false,
+      "page": 15,
+      "quote": "if this TBM moves to the next year, maybe around INR1,000-INR1,100 crores kind of capex will be there."
+     },
+     "result": null
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY26",
+     "promised": "at least 11%",
+     "basis": "",
+     "reported": "11.7%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "11.7% meets the promise.",
+     "promise": {
+      "document": "afcons/q3fy26_call",
+      "speaker": "Ramesh Jha",
+      "confirmed": false,
+      "page": 10,
+      "quote": "Definitely the margin will be, northwards of 11%, but at the moment, what we'll request that, let's keep it at 11% plus."
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 21,
+      "quote": "EBITDA Margin* (%) 6.1% 12.2% 14.0% 11.7% 12.8%",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "New orders",
+     "due": "FY26",
+     "promised": "₹20,000 crore",
+     "basis": "",
+     "reported": "₹4,125 crore",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "₹4,125 crore is below the promised ₹20,000 crore.",
+     "promise": {
+      "document": "afcons/q3fy26_call",
+      "speaker": "Paramasivan Srinivasan",
+      "confirmed": false,
+      "page": 5,
+      "quote": "Accordingly, we are hopeful of achieving our full-year order inflow guidance of INR20,000 crores."
+     },
+     "result": {
+      "document": "afcons/fy26_results",
+      "page": 4,
+      "quote": "₹ 4,125 Cr Order Inflow FY26",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "New orders",
+     "due": "FY27",
+     "promised": "around ₹20,000 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "afcons/q3fy26_call",
+      "speaker": "Hitesh Singh",
+      "confirmed": false,
+      "page": 14,
+      "quote": "Yes, that's the target, that around INR20,000 crores next year also will be targeting for order booking."
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "apollo-hospitals",
+   "name": "Apollo Hospitals Enterprise",
+   "sector": "Hospitals / healthcare",
+   "documents": {
+    "apollo-hospitals/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-08-13",
+     "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2025-08/transcript-of-apollo-hospitals---q1-fy26-earnings-call---13-august-2025.pdf"
+    },
+    "apollo-hospitals/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-11-07",
+     "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2025-11/transcript-of-apollo-hospitals---q2-fy26-earnings-call---7-november-2025....pdf"
+    },
+    "apollo-hospitals/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-02-11",
+     "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-02/transcript-of-ahel-q3fy26-concall_11feb2026.pdf"
+    },
+    "apollo-hospitals/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-21",
+     "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-05/transcript-of-apollo-hospitals---q4-fy26-earnings-call.pdf"
+    },
+    "apollo-hospitals/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-21",
+     "url": "https://drupal-cdn-hfaeddcdbng5hfbg.a01.azurefd.net/sites/default/files/2026-06/ahel-q4fy26-earnings-update--1-.pdf"
+    }
+   },
+   "promises": []
+  },
+  {
+   "slug": "bajaj-finance",
+   "name": "Bajaj Finance",
+   "sector": "Consumer lending / NBFC",
+   "documents": {
+    "bajaj-finance/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-07-24",
+     "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q1-fy-26-earnings-conference-call-transcriptpdf?scl=1&fmt=pdf"
+    },
+    "bajaj-finance/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-11-10",
+     "url": "https://www.aboutbajajfinserv.com/bfl/quarterly-earnings-call/fy-2025-26/bajaj20-finance-q2-fy26-earnings-conference-call-transcript"
+    },
+    "bajaj-finance/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-02-03",
+     "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q3-fy26-earnings-conference-call-transcript?scl=1&fmt=pdf"
+    },
+    "bajaj-finance/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-04-29",
+     "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy26-earnings-conference-call-transcript?scl=1&fmt=pdf"
+    },
+    "bajaj-finance/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-04-29",
+     "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-q4-fy26-investor-presentation?scl=1&fmt=pdf"
+    }
+   },
+   "promises": []
+  },
+  {
+   "slug": "coforge",
+   "name": "Coforge",
+   "sector": "IT services (mid cap)",
+   "documents": {
+    "coforge/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-07-24",
+     "url": "https://investors.coforge.com/hubfs/Coforge%20Earnings%20Conference%20Call%20Transcript%20Q1FY26.pdf"
+    },
+    "coforge/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-10-24",
+     "url": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q2-FY26.pdf"
+    },
+    "coforge/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-01-23",
+     "url": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q3-FY26.pdf"
+    },
+    "coforge/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-05",
+     "url": "https://investors.coforge.com/hubfs/Coforge-Limited-Earnings-Call-Transcript-Q4FY26%20_AJ.pdf"
+    },
+    "coforge/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-05",
+     "url": "https://investors.coforge.com/hubfs/Investor-Presentation-and-Factsheet-Q4FY26.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "EBIT margin",
+     "due": "FY26",
+     "promised": "14%",
+     "basis": "",
+     "reported": "14.4%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "14.4% meets the promise.",
+     "promise": {
+      "document": "coforge/q1fy26_call",
+      "speaker": "Sudhir Singh",
+      "confirmed": false,
+      "page": 2,
+      "quote": "we believe we have established a path to deliver 14% reported EBIT in FY 2026 itself."
+     },
+     "result": {
+      "document": "coforge/q4fy26_call",
+      "page": 6,
+      "quote": "EBIT margin came in at 14.4% as compared to 10.7% a year ago",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "FY26",
+     "promised": "at least 14%",
+     "basis": "",
+     "reported": "14.4%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "14.4% meets the promise.",
+     "promise": {
+      "document": "coforge/q2fy26_call",
+      "speaker": "Sudhir Singh",
+      "confirmed": false,
+      "page": 11,
+      "quote": "14% will be the minimum that we will plan to deliver."
+     },
+     "result": {
+      "document": "coforge/q4fy26_call",
+      "page": 6,
+      "quote": "EBIT margin came in at 14.4% as compared to 10.7% a year ago",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "FY26",
+     "promised": "14%",
+     "basis": "",
+     "reported": "14.4%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "14.4% meets the promise.",
+     "promise": {
+      "document": "coforge/q3fy26_call",
+      "speaker": "Sudhir Singh",
+      "confirmed": false,
+      "page": 2,
+      "quote": "will lead us to the 14% EBIT guidance for FY2026."
+     },
+     "result": {
+      "document": "coforge/q4fy26_call",
+      "page": 6,
+      "quote": "EBIT margin came in at 14.4% as compared to 10.7% a year ago",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "Q4 FY26",
+     "promised": "15%",
+     "basis": "",
+     "reported": "16.6%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "16.6% meets the promise.",
+     "promise": {
+      "document": "coforge/q3fy26_call",
+      "speaker": "Sudhir Singh",
+      "confirmed": false,
+      "page": 2,
+      "quote": "our plan to register a 15% EBIT in Q4 will lead us"
+     },
+     "result": {
+      "document": "coforge/fy26_results",
+      "page": 5,
+      "quote": "EBIT margin 16.6% — highest-",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "FY27",
+     "promised": "15.5%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "coforge/q4fy26_call",
+      "speaker": "Saurabh Goel",
+      "confirmed": false,
+      "page": 6,
+      "quote": "EBIT margins are expected to be in the range of 16.5% to 17% on a standalone basis and 15.5% on a consolidated basis."
+     },
+     "result": null
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY27",
+     "promised": "20.5% to 21%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "coforge/q4fy26_call",
+      "speaker": "Saurabh Goel",
+      "confirmed": false,
+      "page": 6,
+      "quote": "EBITDA margins of 20.5% to 21% in FY27 on a consolidated basis, which is including Encora"
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "dixon",
+   "name": "Dixon Technologies (India)",
+   "sector": "Electronics manufacturing",
+   "documents": {
+    "dixon/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-07-22",
+     "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/7ca0aa5e-52ff-431b-815c-77083c79b1eb-EarningCallTranscriptQ1FY261.pdf"
+    },
+    "dixon/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-10-17",
+     "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/fb421e45-15f5-4195-9a2a-ddf72364b6e2-Q2EarningCallTranscript.pdf"
+    },
+    "dixon/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-01-29",
+     "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/0c5cefdb-c2c9-4335-90d4-94831b7d2aff-Q3EarningCallTrsnacript.pdf"
+    },
+    "dixon/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-12",
+     "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/17eb4df3-5044-40f5-b3c4-3def219cbd19-EarningTranscriptQ4FY26.pdf"
+    },
+    "dixon/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-12",
+     "url": "https://dixon-website.s3.ap-south-1.amazonaws.com/uploads/355b2e69-f5a3-4a7f-bd0c-21482263cd92-EarningPresentation-Q4FY25-26.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹1,150 crore to ₹1,200 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "dixon/q1fy26_call",
+      "speaker": "Saurabh Gupta",
+      "confirmed": false,
+      "page": 7,
+      "quote": "by end of this year, we should be closing at a number of closer to anywhere between INR1,150 crores to INR1,200-odd crores total."
+     },
+     "result": null
+    },
+    {
+     "metric": "Capital spending",
+     "due": "H2 FY26",
+     "promised": "around ₹550 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "dixon/q2fy26_call",
+      "speaker": "Saurabh Gupta",
+      "confirmed": false,
+      "page": 10,
+      "quote": "We have done a CAPEX of 550-odd crores in the first 6months. Broadly, that should be the going run rate for the next 6 months as well."
+     },
+     "result": null
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹1,100 crore to ₹1,200 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "dixon/q3fy26_call",
+      "speaker": "Atul Lall",
+      "confirmed": false,
+      "page": 16,
+      "quote": "we feel that in the overall fiscal, it should be somewhere between INR1,100 crores, INR1,200 crores."
+     },
+     "result": null
+    },
+    {
+     "metric": "Revenue",
+     "due": "FY27",
+     "promised": "around ₹56,000 crore",
+     "basis": "without the Vivo numbers",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "dixon/q4fy26_call",
+      "speaker": "Atul Lall",
+      "confirmed": false,
+      "page": 14,
+      "quote": "Next year, we are targeting almost INR56,000 crores without the Vivo numbers, and mobile volume being flat."
+     },
+     "result": null
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY27",
+     "promised": "15% to 17%",
+     "basis": "without the Vivo numbers",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "dixon/q4fy26_call",
+      "speaker": "Atul Lall",
+      "confirmed": false,
+      "page": 14,
+      "quote": "We feel that without the Vivo also, the company will keep growing at almost 15% to 17%."
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "hcltech",
+   "name": "HCL Technologies",
+   "sector": "IT services (large cap)",
+   "documents": {
+    "hcltech/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-07-14",
+     "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/HCLTech-Earnings-Q1FY26-Transcript-18.pdf"
+    },
+    "hcltech/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-10-13",
+     "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/HCLTech-Earnings-Q2FY26-transcript-updated_0.pdf"
+    },
+    "hcltech/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-01-12",
+     "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/HCLTech-Earnings-Q3-FY26-Transcript.pdf"
+    },
+    "hcltech/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-04-21",
+     "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/hcltech-earnings-q4-fy26-transcript.pdf"
+    },
+    "hcltech/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-04-21",
+     "url": "https://www.hcltech.com/sites/default/files/documents/investor-reports/hcltech-q4-fy26-investor-release.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "EBIT margin",
+     "due": "FY26",
+     "promised": "17% to 18%",
+     "basis": "",
+     "reported": "17.2%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "17.2% meets the promise.",
+     "promise": {
+      "document": "hcltech/q1fy26_call",
+      "speaker": "C. Vijayakumar",
+      "confirmed": false,
+      "page": 2,
+      "quote": "On margin guidance, we are adjusting our EBIT guidance to 17% to 18%, due to the factors I mentioned earlier"
+     },
+     "result": {
+      "document": "hcltech/q4fy26_call",
+      "page": 2,
+      "quote": "Our operating margin for the full year was 17.2%, a dip of 107 basis points compared to last financial year.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "3% to 5%",
+     "basis": "constant currency",
+     "reported": "3.9%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "3.9% meets the promise.",
+     "promise": {
+      "document": "hcltech/q1fy26_call",
+      "speaker": "C. Vijayakumar",
+      "confirmed": false,
+      "page": 2,
+      "quote": "Looking ahead, we are improving our revenue guidance now for FY26 to 3% to 5% in constant currency, based on better Q1 performance and the outlook for the remaining quarters."
+     },
+     "result": {
+      "document": "hcltech/q4fy26_call",
+      "page": 2,
+      "quote": "In FY'26, we reported a consolidated revenue of $14.7 billion, an increase of 3.9% in constant currency.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "FY26",
+     "promised": "17% to 18%",
+     "basis": "",
+     "reported": "17.2%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "17.2% meets the promise.",
+     "promise": {
+      "document": "hcltech/q2fy26_call",
+      "speaker": "Shiv Walia",
+      "confirmed": false,
+      "page": 10,
+      "quote": "We remain on track to deliver our full-year EBIT margin guidance of 17%-18%."
+     },
+     "result": {
+      "document": "hcltech/q4fy26_call",
+      "page": 2,
+      "quote": "Our operating margin for the full year was 17.2%, a dip of 107 basis points compared to last financial year.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "3% to 5%",
+     "basis": "constant currency",
+     "reported": "3.9%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "3.9% meets the promise.",
+     "promise": {
+      "document": "hcltech/q2fy26_call",
+      "speaker": "Shiv Walia",
+      "confirmed": false,
+      "page": 10,
+      "quote": "we are keeping the company-level guidance unchanged at 3%-5% in constant currency terms."
+     },
+     "result": {
+      "document": "hcltech/q4fy26_call",
+      "page": 2,
+      "quote": "In FY'26, we reported a consolidated revenue of $14.7 billion, an increase of 3.9% in constant currency.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "FY26",
+     "promised": "17% to 18%",
+     "basis": "",
+     "reported": "17.2%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "17.2% meets the promise.",
+     "promise": {
+      "document": "hcltech/q3fy26_call",
+      "speaker": "Shiv Walia",
+      "confirmed": false,
+      "page": 10,
+      "quote": "We remain on track to deliver on our full year EBIT margin guidance of 17% to 18%."
+     },
+     "result": {
+      "document": "hcltech/q4fy26_call",
+      "page": 2,
+      "quote": "Our operating margin for the full year was 17.2%, a dip of 107 basis points compared to last financial year.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "4% to 4.5%",
+     "basis": "constant currency",
+     "reported": "3.9%",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "Revenue growth of 3.9% missed the raised guidance range of 4% to 4.5%.",
+     "promise": {
+      "document": "hcltech/q3fy26_call",
+      "speaker": "Shiv Walia",
+      "confirmed": false,
+      "page": 10,
+      "quote": "we are raising our full year services revenue growth guidance to 4.75% to 5.25% in constant currency terms and the company level guidance to 4% to 4.5% in constant currency terms."
+     },
+     "result": {
+      "document": "hcltech/q4fy26_call",
+      "page": 2,
+      "quote": "In FY'26, we reported a consolidated revenue of $14.7 billion, an increase of 3.9% in constant currency.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBIT margin",
+     "due": "FY27",
+     "promised": "17.5% to 18.5%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "hcltech/q4fy26_call",
+      "speaker": "C. Vijayakumar",
+      "confirmed": false,
+      "page": 2,
+      "quote": "EBIT margin guidance is 17.5% to 18.5%."
+     },
+     "result": null
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY27",
+     "promised": "1% to 4%",
+     "basis": "constant currency",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "hcltech/q4fy26_call",
+      "speaker": "C. Vijayakumar",
+      "confirmed": false,
+      "page": 2,
+      "quote": "The revenue growth guidance for the full year is 1% to 4% in constant currency"
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "kalpataru",
+   "name": "Kalpataru Projects International",
+   "sector": "Power T&D / EPC",
+   "documents": {
+    "kalpataru/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-08-08",
+     "url": "https://kalpataruprojects.com/api/view-file/KPIL_Q1FY26_transcript.pdf"
+    },
+    "kalpataru/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-10-31",
+     "url": "https://kalpataruprojects.com/api/view-file/KPIL_Q2_FY26_Transcript.pdf"
+    },
+    "kalpataru/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-02-05",
+     "url": "https://kalpataruprojects.com/api/view-file/KPIL_Q3_FY26_Earnings_Call_Transcript-5th_feb_2026.pdf"
+    },
+    "kalpataru/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-14",
+     "url": "https://kalpataruprojects.com/api/view-file/SEIntimationIP1405.pdf"
+    },
+    "kalpataru/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-15",
+     "url": "https://kalpataruprojects.com/api/view-file/KPILQ4_FY26_Earnings_Call_Transcript_final.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹600 crore to ₹700 crore",
+     "basis": "",
+     "reported": "₹917 crore",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "₹917 crore is above the promised ₹700 crore.",
+     "promise": {
+      "document": "kalpataru/q1fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 16,
+      "quote": "I think for the current year, our capex plan is more in the range of INR600 crores to INR700 crores, what we had guided at the beginning of the year also."
+     },
+     "result": {
+      "document": "kalpataru/fy26_results",
+      "page": 8,
+      "quote": "662283 681 428Capex 917",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "New orders",
+     "due": "FY26",
+     "promised": "₹26,000 crore to ₹28,000 crore",
+     "basis": "",
+     "reported": "₹26,400 crore",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "₹26,400 crore meets the promise.",
+     "promise": {
+      "document": "kalpataru/q1fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "Our order visibility remains very positive in most of our businesses as we continue to target order inflows of INR26,000 to INR28,000 crores for full year '26."
+     },
+     "result": {
+      "document": "kalpataru/fy26_results",
+      "page": 5,
+      "quote": "ORDER WINS ₹ 26,400 Crores",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "20% to 25%",
+     "basis": "",
+     "reported": "22%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "22% meets the promise.",
+     "promise": {
+      "document": "kalpataru/q1fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "We are on track to achieve revenue growth in the range of 20% to 25% at both stand-alone and consol level"
+     },
+     "result": {
+      "document": "kalpataru/q4fy26_call",
+      "page": 2,
+      "quote": "In FY26, our consol revenue grew by 22% Y-o-Y",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "New orders",
+     "due": "FY26",
+     "promised": "at least ₹25,000 crore",
+     "basis": "",
+     "reported": "₹26,400 crore",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "₹26,400 crore meets the promise.",
+     "promise": {
+      "document": "kalpataru/q2fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "Further, we are positive to achieve a targeted order inflow of ₹ 25,000 crores plus for full year '26."
+     },
+     "result": {
+      "document": "kalpataru/fy26_results",
+      "page": 5,
+      "quote": "ORDER WINS ₹ 26,400 Crores",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "at least 25%",
+     "basis": "",
+     "reported": "22%",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "22% is below the promised 25%.",
+     "promise": {
+      "document": "kalpataru/q2fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "On the guidance front, we are on track to achieve targeted revenue growth of 25% plus at both standalone and consol level, compared to our earlier guidance of 20% to 25%."
+     },
+     "result": {
+      "document": "kalpataru/q4fy26_call",
+      "page": 2,
+      "quote": "In FY26, our consol revenue grew by 22% Y-o-Y",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹700 crore to ₹750 crore",
+     "basis": "",
+     "reported": "₹917 crore",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "₹917 crore is above the promised ₹750 crore.",
+     "promise": {
+      "document": "kalpataru/q3fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 10,
+      "quote": "capex outflow should be in the range of INR 700 crores to INR 750 crores in terms of outflow"
+     },
+     "result": {
+      "document": "kalpataru/fy26_results",
+      "page": 8,
+      "quote": "662283 681 428Capex 917",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "New orders",
+     "due": "FY26",
+     "promised": "at least ₹26,000 crore",
+     "basis": "",
+     "reported": "₹26,400 crore",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "₹26,400 crore meets the promise.",
+     "promise": {
+      "document": "kalpataru/q3fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "we are well positioned to meet our annual inflow target of INR26,000-plus crores"
+     },
+     "result": {
+      "document": "kalpataru/fy26_results",
+      "page": 5,
+      "quote": "ORDER WINS ₹ 26,400 Crores",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY26",
+     "promised": "around 25%",
+     "basis": "",
+     "reported": "22%",
+     "worked_out": "",
+     "verdict": "missed",
+     "reason": "22% is below the promised 25%.",
+     "promise": {
+      "document": "kalpataru/q3fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "We expect revenue growth for the full year to be approx 25%"
+     },
+     "result": {
+      "document": "kalpataru/q4fy26_call",
+      "page": 2,
+      "quote": "In FY26, our consol revenue grew by 22% Y-o-Y",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY27",
+     "promised": "at least ₹800 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "kalpataru/q4fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 9,
+      "quote": "So we believe that in the current year also we should be doing capex of INR 800-plus crores."
+     },
+     "result": null
+    },
+    {
+     "metric": "New orders",
+     "due": "FY27",
+     "promised": "at least ₹30,000 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "kalpataru/q4fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "We expect full year order wins to exceed INR30,000 crores in FY '27."
+     },
+     "result": null
+    },
+    {
+     "metric": "Revenue growth",
+     "due": "FY27",
+     "promised": "at least 15%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "kalpataru/q4fy26_call",
+      "speaker": "Manish Mohnot",
+      "confirmed": false,
+      "page": 2,
+      "quote": "Further, we are guiding for around 15% plus top line growth, coupled with robust profitability."
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "lupin",
+   "name": "Lupin",
+   "sector": "Pharmaceuticals",
+   "documents": {
+    "lupin/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-08-06",
+     "url": "https://www.lupin.com/uploads/earnings_call_q1fy26_transcript_861f2afa83.pdf"
+    },
+    "lupin/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-11-07",
+     "url": "https://www.lupin.com/uploads/earnings_call_transcript_q2fy26_ada824f457.pdf"
+    },
+    "lupin/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-02-13",
+     "url": "https://www.lupin.com/uploads/Lupin_Q3_FY_26_Earnings_Call_Transcript_59f3734ea3.pdf"
+    },
+    "lupin/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-07",
+     "url": "https://www.lupin.com/uploads/Press_Release_Lupin_Ltd_Q4_FY_26_and_FY_26_1_06e2634d24.pdf"
+    },
+    "lupin/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-08",
+     "url": "https://www.lupin.com/uploads/SE_Intimation_of_Investor_Meet_Transcript_fc95b28029.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "EBITDA margin",
+     "due": "FY26",
+     "promised": "24% to 25%",
+     "basis": "",
+     "reported": "29.7%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "29.7% meets the promise.",
+     "promise": {
+      "document": "lupin/q1fy26_call",
+      "speaker": "Vinita Gupta",
+      "confirmed": false,
+      "page": 2,
+      "quote": "reaffirm our EBITDA margin outlook for the fiscal year at 24% to 25%"
+     },
+     "result": {
+      "document": "lupin/q4fy26_call",
+      "page": 5,
+      "quote": "EBITDA margins at 29.7% have increased 590 basis points YoY",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY26",
+     "promised": "25% to 26%",
+     "basis": "",
+     "reported": "29.7%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "29.7% meets the promise.",
+     "promise": {
+      "document": "lupin/q2fy26_call",
+      "speaker": "Ramesh Swaminathan",
+      "confirmed": false,
+      "page": 4,
+      "quote": "We expect full-year EBITDA margins to be in the range of 25% to 26%"
+     },
+     "result": {
+      "document": "lupin/q4fy26_call",
+      "page": 5,
+      "quote": "EBITDA margins at 29.7% have increased 590 basis points YoY",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY27",
+     "promised": "24% to 25%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "lupin/q2fy26_call",
+      "speaker": "Ramesh Swaminathan",
+      "confirmed": false,
+      "page": 8,
+      "quote": "we would think that we would be able to close at around 24% - 25% next year as well."
+     },
+     "result": null
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY26",
+     "promised": "27% to 28%",
+     "basis": "",
+     "reported": "29.7%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "29.7% meets the promise.",
+     "promise": {
+      "document": "lupin/q3fy26_call",
+      "speaker": "Ramesh Swaminathan",
+      "confirmed": false,
+      "page": 3,
+      "quote": "We expect full-year EBITDA margins to be in the range of 27% to 28%"
+     },
+     "result": {
+      "document": "lupin/q4fy26_call",
+      "page": 5,
+      "quote": "EBITDA margins at 29.7% have increased 590 basis points YoY",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY27",
+     "promised": "24% to 25%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "lupin/q3fy26_call",
+      "speaker": "Ramesh Swaminathan",
+      "confirmed": false,
+      "page": 11,
+      "quote": "we still believe that we would be good for looking at 24% - 25% next year."
+     },
+     "result": null
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "FY27",
+     "promised": "around 25%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "lupin/q4fy26_call",
+      "speaker": "Vinita Gupta",
+      "confirmed": false,
+      "page": 3,
+      "quote": "As mentioned in our earlier interactions, we expect to grow our top line high- single digits with margins at around 25% in FY27, despite increased headwinds from an uncertain geopolitical environment."
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "polycab",
+   "name": "Polycab India",
+   "sector": "Wires, cables and electricals",
+   "documents": {
+    "polycab/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-07-18",
+     "url": "https://cms.polycab.com/media/w0rksm1p/q1fy26-earnings-call-transcript.pdf"
+    },
+    "polycab/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-10-17",
+     "url": "https://cms.polycab.com/media/1wal1jxr/q2fy26-earnings-call-transcript.pdf"
+    },
+    "polycab/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-01-16",
+     "url": "https://cms.polycab.com/media/rwgkmee2/earnings-call-transcript-q3fy26.pdf"
+    },
+    "polycab/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-06",
+     "url": "https://cms.polycab.com/media/m2ibuzp4/q4fy26-earnings-call-transcript-1.pdf"
+    },
+    "polycab/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-06",
+     "url": "https://cms.polycab.com/media/32ths2yr/q4-fy26-earnings-presentation.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹1,200 crore to ₹1,600 crore",
+     "basis": "",
+     "reported": "₹1,480 crore",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "₹1,480 crore meets the promise.",
+     "promise": {
+      "document": "polycab/q1fy26_call",
+      "speaker": "Chirayu Upadhyaya",
+      "confirmed": false,
+      "page": 3,
+      "quote": "Capital expenditure for the quarter was ₹ 4.1 billion, in-line with our Project Spring guidance of investing ₹ 12 billion to ₹ 16 billion annually through FY30."
+     },
+     "result": {
+      "document": "polycab/q4fy26_call",
+      "page": 4,
+      "quote": "During FY26, we incurred capex of INR 14.8 billion",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹1,200 crore to ₹1,600 crore",
+     "basis": "",
+     "reported": "₹1,480 crore",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "₹1,480 crore meets the promise.",
+     "promise": {
+      "document": "polycab/q2fy26_call",
+      "speaker": "Chirayu Upadhyaya",
+      "confirmed": false,
+      "page": 4,
+      "quote": "investing ₹ 12 billion - ₹ 16 billion annually through to FY 2030"
+     },
+     "result": {
+      "document": "polycab/q4fy26_call",
+      "page": 4,
+      "quote": "During FY26, we incurred capex of INR 14.8 billion",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY26",
+     "promised": "₹1,200 crore to ₹1,600 crore",
+     "basis": "",
+     "reported": "₹1,480 crore",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "₹1,480 crore meets the promise.",
+     "promise": {
+      "document": "polycab/q3fy26_call",
+      "speaker": "Shashank Yagnick",
+      "confirmed": false,
+      "page": 4,
+      "quote": "investing ₹ 12 billion to ₹ 16 billion annually through FY30"
+     },
+     "result": {
+      "document": "polycab/q4fy26_call",
+      "page": 4,
+      "quote": "During FY26, we incurred capex of INR 14.8 billion",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "Capital spending",
+     "due": "FY27",
+     "promised": "₹1,200 crore to ₹1,600 crore",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "not_due",
+     "reason": "FY27 isn't over in the filings we have.",
+     "promise": {
+      "document": "polycab/q4fy26_call",
+      "speaker": "Shashank Yagnick",
+      "confirmed": false,
+      "page": 13,
+      "quote": "And we are continuing to pump INR 1,200 crores to INR 1,600 crores every year, adding capacity."
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "slug": "tata-consumer",
+   "name": "Tata Consumer Products",
+   "sector": "Packaged food and beverages",
+   "documents": {
+    "tata-consumer/q1fy26_call": {
+     "kind": "call",
+     "period": "Q1 FY26",
+     "date": "2025-07-23",
+     "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2025-07/Tata_Consumer_Products_Q1FY26_Transcript.pdf"
+    },
+    "tata-consumer/q2fy26_call": {
+     "kind": "call",
+     "period": "Q2 FY26",
+     "date": "2025-11-03",
+     "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2025-11/ICICISec_TataConsumer_Nov_03_2025_FINAL_0.pdf"
+    },
+    "tata-consumer/q3fy26_call": {
+     "kind": "call",
+     "period": "Q3 FY26",
+     "date": "2026-01-27",
+     "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-01/Tata_Consumer_Q3FY26_Transcript.pdf"
+    },
+    "tata-consumer/q4fy26_call": {
+     "kind": "call",
+     "period": "Q4 FY26",
+     "date": "2026-05-08",
+     "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-05/TataCP_Earnings_May_2026.pdf"
+    },
+    "tata-consumer/fy26_results": {
+     "kind": "results",
+     "period": "FY26",
+     "date": "2026-05-08",
+     "url": "https://www.tataconsumer.com/sites/g/files/gfwrlq316/files/2026-05/TCPL_Q4FY26_press_release.pdf"
+    }
+   },
+   "promises": [
+    {
+     "metric": "EBITDA margin",
+     "due": "Q3 FY26",
+     "promised": "16%",
+     "basis": "",
+     "reported": "",
+     "worked_out": "",
+     "verdict": "cant_tell",
+     "reason": "No reported number was found in the later filings.",
+     "promise": {
+      "document": "tata-consumer/q1fy26_call",
+      "speaker": "Sunil D’Souza",
+      "confirmed": true,
+      "page": 12,
+      "quote": "So 16% EBITDA margin that we are potentially indicating by Q2, Q3 this year, where do we stand on that guidance now?"
+     },
+     "result": null
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "Q4 FY26",
+     "promised": "around 15%",
+     "basis": "",
+     "reported": "14.6%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "14.6% meets the promise.",
+     "promise": {
+      "document": "tata-consumer/q2fy26_call",
+      "speaker": "Sunil D’souza",
+      "confirmed": false,
+      "page": 17,
+      "quote": "because if I said that by Q4, we will come back to broadly the ballpark of about a 15% EBITDA, right?"
+     },
+     "result": {
+      "document": "tata-consumer/q4fy26_call",
+      "page": 2,
+      "quote": "Consolidated EBITDA grew 27%, top line 18%, EBITDA 27% and therefore, margin expanded 100 bps to 14.6%.",
+      "before_quote": "",
+      "note": ""
+     }
+    },
+    {
+     "metric": "EBITDA margin",
+     "due": "Q4 FY26",
+     "promised": "14.5% to 15%",
+     "basis": "",
+     "reported": "14.6%",
+     "worked_out": "",
+     "verdict": "kept",
+     "reason": "14.6% meets the promise.",
+     "promise": {
+      "document": "tata-consumer/q3fy26_call",
+      "speaker": "Sunil D’Souza",
+      "confirmed": false,
+      "page": 9,
+      "quote": "Overall, like I said, when we exit Q4, we should be in the ballpark of 14.5%-15% EBITDA margin."
+     },
+     "result": {
+      "document": "tata-consumer/q4fy26_call",
+      "page": 2,
+      "quote": "Consolidated EBITDA grew 27%, top line 18%, EBITDA 27% and therefore, margin expanded 100 bps to 14.6%.",
+      "before_quote": "",
+      "note": ""
+     }
+    }
+   ]
+  }
+ ],
+ "left_out": 9,
+ "test": {
+  "companies": 7,
+  "systems": {
+   "tracker": {
+    "promises": 46,
+    "found": 33,
+    "extra": 7,
+    "right": 28,
+    "missed_in_key": 7,
+    "missed_caught": 3,
+    "called_missed": 3,
+    "wrongly_missed": 0,
+    "sure": 31,
+    "sure_right": 26,
+    "undecided": 5
+   },
+   "old_rag": {
+    "promises": 46,
+    "found": 24,
+    "extra": 13,
+    "right": 22,
+    "missed_in_key": 7,
+    "missed_caught": 2,
+    "called_missed": 6,
+    "wrongly_missed": 4,
+    "sure": 31,
+    "sure_right": 21,
+    "undecided": 2
+   },
+   "keywords": {
+    "promises": 46,
+    "found": 10,
+    "extra": 49,
+    "right": 7,
+    "missed_in_key": 7,
+    "missed_caught": 1,
+    "called_missed": 22,
+    "wrongly_missed": 21,
+    "sure": 31,
+    "sure_right": 7,
+    "undecided": 1
+   }
+  }
+ }
+}

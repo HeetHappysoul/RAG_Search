@@ -52,6 +52,8 @@ function resultSide(company, list) {
   }
   const bad = list.some((p) => p.verdict === "missed");
   const r = known.result;
+  // "Missed" can also mean spending more than planned, so the reason is always shown.
+  const reasons = list.filter((p) => p.verdict === "missed").map((p) => p.reason);
   const unsure = list.filter((p) => p.verdict === "cant_tell").map((p) => p.reason);
   return el(
     "div", {},
@@ -62,6 +64,7 @@ function resultSide(company, list) {
       r.before_quote && r.before_quote !== r.quote ? quote(r.before_quote) : null,
       source(company, r),
       known.worked_out ? el("p", { className: "why" }, `The growth is worked out from ${known.worked_out}.`) : null,
+      ...[...new Set(reasons)].map((text) => el("p", { className: "why" }, text)),
       ...[...new Set(unsure)].map((text) => el("p", { className: "why" }, `Can't tell: ${text}`)),
     ),
   );
@@ -94,7 +97,7 @@ function companyPage(company) {
       el("h1", { textContent: company.name }),
       el("p", { className: "lead" }, total
         ? `${total} ${total === 1 ? "promise" : "promises"} with a number, from ${calls} earnings calls about FY26.`
-        : `No promise with a number for the whole company was found in ${calls} earnings calls about FY26.`)),
+        : `Nothing to show. In ${calls} earnings calls about FY26, the program found no promise that also matches the answer key.`)),
     ...stories(company).map((list) => story(company, list)),
   ];
 }
@@ -134,6 +137,7 @@ function home(data) {
     el("div", { className: "intro" },
       el("h1", { textContent: "Did they do what they said?" }),
       el("p", { className: "lead" }, "Managers give targets on earnings calls, such as “20% growth this year”. This finds those promises, looks up what the company reported later, and shows you both quotes.")),
+    el("p", { className: "count" }, `Every kept and missed result here also matches an answer key made separately from the same filings. ${data.left_out} results that didn’t match are left out.`),
     table(["Company", ...ORDER.map((v) => WORDS[v])], rows, "companies"),
     tested(data.test),
   ];
