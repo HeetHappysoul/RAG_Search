@@ -26,6 +26,7 @@ from tracker.models import (
     Verdict,
 )
 from tracker.periods import end_of
+from tracker.sites import mismatch
 from tracker.store import Passage, Search
 from tracker.verdict import decide
 
@@ -81,6 +82,13 @@ class Question(BaseModel):
         line = f"Q{self.n}. {LABELS[self.metric]} for {self.due}, in {self.unit}."
         if self.basis:
             line += f' The promise was worded: "{self.basis}".'
+        if self.metric is Metric.UNITS_ADDED:
+            line += (
+                " Give only what opened or started working in that period. Capacity that"
+                " may open later, and the running total, are different numbers. Count the"
+                " same kind of site as the promise, for the whole company, and quote the"
+                " words that name it and say it opened."
+            )
         if self.searches:
             line += f" Already searched: {'; '.join(self.searches)}."
         if self.problem:
@@ -117,13 +125,14 @@ NAMES = {
     Metric.ORDER_BOOK: r"order",
     Metric.CAPEX: r"capex|capital expenditure|capital spend|purchase of (property|ppe)",
     Metric.NET_DEBT: r"debt|borrowing",
-    Metric.UNITS_ADDED: r"store|outlet|bed|hospital|plant|site|branch|add|open",
+    Metric.UNITS_ADDED: r"",  # tracker/sites.py has much stricter rules for these.
 }
 
 
 def first_search(q: Question) -> str:
     whole = q.due.startswith("FY")
-    return f"{WORDING[q.metric]} {q.due} {'full year' if whole else 'quarter'}"
+    kind = f"{q.basis} " if q.metric is Metric.UNITS_ADDED and q.basis else ""
+    return f"{kind}{WORDING[q.metric]} {q.due} {'full year' if whole else 'quarter'}"
 
 
 def printed(quote: str, body: str) -> str | None:
@@ -192,6 +201,8 @@ def verify(answer: Answer, q: Question, place: tuple[Passage, str] | None) -> st
         name = LABELS[q.metric].lower()
         return f"the quote must include the words or row label that say it is {name}"
     if answer.value is not None:
+        if q.metric is Metric.UNITS_ADDED:
+            return mismatch(answer.value, quote, q.basis, q.due)
         if not supported(abs(answer.value), quote):
             return "the value isn't printed in the quote"
         if q.metric in GROWTH and wrong_sign(answer.value, quote):

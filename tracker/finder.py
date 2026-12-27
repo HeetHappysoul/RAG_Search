@@ -8,12 +8,23 @@ import re
 from collections.abc import Iterable
 from datetime import date
 from decimal import Decimal
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 from tracker.llm import AI, Number
 from tracker.models import LABELS, UNITS, Bound, Metric, Promise, Role, Turn, Unit
 from tracker.periods import BadPeriod, clean, end_of
+from tracker.sites import (
+    FINER,
+    HOW_MANY,
+    OPENING,
+    PARTLY,
+    SITE,
+    counted,
+    label_for,
+    named,
+)
 
 RULES = f"""You read the transcript of an Indian listed company's earnings call and list the numeric promises that MANAGEMENT made about the future of the WHOLE company.
 
@@ -91,6 +102,88 @@ class Removal(BaseModel):
 class Audit(BaseModel):
     add: list[Found] = Field(default_factory=list)
     remove: list[Removal] = Field(default_factory=list)
+
+
+COUNT_RULES = """You read passages from an Indian listed company's earnings call and list how many NEW SITES management said the company will open or add in a period. Sites are the places or the capacity that the company runs: hospitals or beds, stores, showrooms, restaurants, cafes, branches, hotels or rooms, cinema screens, plants, warehouses.
+
+Each line is one turn: [turn number] ROLE Speaker: words.
+
+These COUNT:
+- a number that covers all the openings planned for a period, even if the sites are named one by one ("our centres in Delhi, Pune and Kolkata will open in FY26, adding 700 beds" is 700 for FY26)
+- a number that management split by period ("two in Q3, followed by another two in Q4" is one entry for Q3 and one for Q4)
+- an analyst's number that management confirmed, even with only "yes" or "the following year"
+- a number written as a word ("four hospitals")
+
+These do NOT count:
+- sites that are already open, and running totals ("we will have 10,000 beds by then")
+- customers, employees, cities, products, homes, building projects, tonnes or megawatts
+- the size of a whole programme, when it runs over several years or includes sites that are already open
+- "over the next 12 months", "in the next few years" or any other period that isn't a fiscal year, half or quarter
+
+If the call gives two kinds for the same period, such as beds and hospitals, list both. If management corrects or repeats a number, use the last clear one. List a full year and its quarters separately if management gave a number for each.
+
+For each entry give:
+- turn: the turn where MANAGEMENT says it or confirms it.
+- asked_in: only if the number is in an analyst's words, the turn of the analyst. Otherwise empty.
+- kind: what is counted, in two or three words, such as "hospital beds" or "new stores".
+- scope: "several_sites" if the number adds up more than one site, or is the company's own total for the period. "one_site" if it is only for a single named site. "side_business" if it is not what the company is mainly known for, such as the pharmacy stores of a hospital company.
+- quote: the exact words that hold the number, copied from one turn (5 to 45 words).
+- low and high: the number or range. For one number, the same in both. For "800 plus" or "at least 800", only low.
+- bound: range, exact, about, at_least or at_most.
+- due: the fiscal period it is for: FY26, Q4 FY26, H1 FY27. The Indian fiscal year FY26 ends in March 2026, and Q1 is April to June. Work out "next year", "the following year" or "the next two quarters" from the date of the call and the turns before it. For "early FY28" write FY28.
+
+If there is nothing to list, return an empty list."""
+
+
+class Scope(StrEnum):
+    SEVERAL_SITES = "several_sites"
+    ONE_SITE = "one_site"
+    SIDE_BUSINESS = "side_business"
+
+
+class Count(BaseModel):
+    turn: int
+    asked_in: int | None = None
+    kind: str
+    scope: Scope
+    quote: str
+    low: Number = None
+    high: Number = None
+    bound: Bound
+    due: str
+
+    def as_found(self) -> Found:
+        return Found(
+            turn=self.turn,
+            asked_in=self.asked_in,
+            covers=f"{self.kind}, {self.scope.replace('_', ' ')}",
+            whole_company=self.scope is Scope.SEVERAL_SITES,
+            quote=self.quote,
+            metric=Metric.UNITS_ADDED,
+            low=self.low,
+            high=self.high,
+            unit=Unit.COUNT,
+            bound=self.bound,
+            due=self.due,
+            basis=self.kind,
+        )
+
+
+class CountList(BaseModel):
+    counts: list[Count] = Field(default_factory=list)
+
+
+def openings(turns: list[Turn]) -> list[Turn]:
+    """The turns about new sites, whole, each with the turn before and the replies.
+
+    An answer such as "The following year" only makes sense next to its question.
+    """
+    wanted: set[int] = set()
+    for i, turn in enumerate(turns):
+        for sentence in re.split(r"(?<=[.?!])\s+", turn.text):
+            if all(p.search(sentence) for p in (SITE, OPENING, HOW_MANY)):
+                wanted |= set(range(max(0, i - 1), min(len(turns), i + 4)))
+    return [turns[i] for i in sorted(wanted) if turns[i].role is not Role.MODERATOR]
 
 
 FUTURE = re.compile(
@@ -176,6 +269,24 @@ def place(found: Found, turns: dict[int, Turn]) -> Found:
     return found.model_copy(update={"asked_in": holders[0].n})
 
 
+def with_kind(found: Found) -> Found:
+    """Make sure a count says what it counts, in the words of its own quote if it can.
+
+    "New stores" becomes "new Tanishq stores" if the quote says so. Otherwise one brand's
+    promise could later be compared with the whole company's number.
+    """
+    if found.metric is not Metric.UNITS_ADDED:
+        return found
+    label = label_for(found.low if found.low is not None else found.high, found.quote)
+    kind = found.basis if SITE.search(found.basis) else ""
+    if not kind or named(label)[1] - named(kind)[1]:
+        kind = label or kind or found.covers
+    net = "net " if re.search(r"\bnet\b", found.quote, re.IGNORECASE) else ""
+    if net and "net" not in kind.casefold().split():
+        kind = net + kind
+    return found.model_copy(update={"basis": kind})
+
+
 def check(found: Found, turns: dict[int, Turn], call_date: date) -> str | None:
     """The reason to reject a suggestion, or None if it passes."""
     turn = turns.get(found.turn)
@@ -191,13 +302,18 @@ def check(found: Found, turns: dict[int, Turn], call_date: date) -> str | None:
         return "the quote isn't in that turn"
     if not found.whole_company:
         return f"only covers part of the company: {found.covers}"
+    if found.metric is Metric.UNITS_ADDED and not SITE.search(found.basis):
+        return f"not a number of sites: {found.basis or found.covers}"
+    if found.metric is Metric.UNITS_ADDED and PARTLY.search(found.quote):
+        return "the quote says only part of this number is for one period"
     if found.unit not in UNITS[found.metric]:
         return "the wrong unit for this metric"
     if found.low is None and found.high is None:
         return "no number"
     if found.low is not None and found.high is not None and found.low > found.high:
         return "the range is upside down"
-    if not (supported(found.low, found.quote) and supported(found.high, found.quote)):
+    printed = counted if found.metric is Metric.UNITS_ADDED else supported
+    if not (printed(found.low, found.quote) and printed(found.high, found.quote)):
         return "the number isn't in the quote"
     try:
         if end_of(found.due) < call_date:  # A call in May can't promise last year.
@@ -217,7 +333,7 @@ def find_promises(
     header = f"Company: {company}\nCall: {period} results, held on {said_on}\n\n"
     by_number = {t.n: t for t in turns}
     first = ai.ask(RULES, header + as_lines(turns), FoundList).promises
-    first = [place(f, by_number) for f in first]
+    first = [with_kind(place(f, by_number)) for f in first]
     good = [f for f in first if not check(f, by_number, said_on)]
     listed = "\n".join(
         f"{n}. {f.metric} for {f.due}: {f.low} to {f.high} {f.unit}, turn {f.turn}, "
@@ -230,6 +346,19 @@ def find_promises(
         Audit,
     )
     removed = {r.entry: r.reason for r in audit.remove}
+    # Openings are told site by site, which the rules above read as "one project". So
+    # they get their own question, and only in calls that talk about them.
+    counts: list[Found] = []
+    not_sites: list[Dropped] = []
+    if about := openings(turns):
+        answer = ai.ask(COUNT_RULES, header + as_lines(about), CountList)
+        for c in answer.counts:
+            if SITE.search(c.kind):
+                counts.append(place(c.as_found(), by_number))
+            else:  # Its quote may still mention a store, so stop it here.
+                reason = f"not a number of sites: {c.kind}"
+                not_sites.append(Dropped(reason=reason, found=c.as_found()))
+        counts.sort(key=lambda f: not FINER.search(f.basis))
 
     kept: dict[str, Promise] = {}
     dropped = [
@@ -237,11 +366,13 @@ def find_promises(
         for f in first
         if (problem := check(f, by_number, said_on))
     ]
+    dropped += not_sites
     for n, found in enumerate(good, start=1):
         if n in removed:
             dropped.append(Dropped(reason=f"second pass: {removed[n]}", found=found))
     survivors = [f for n, f in enumerate(good, start=1) if n not in removed]
-    for found in survivors + [place(f, by_number) for f in audit.add]:
+    for found in counts + survivors + [place(f, by_number) for f in audit.add]:
+        found = with_kind(found)
         problem = check(found, by_number, said_on)
         if problem:
             dropped.append(Dropped(reason=problem, found=found))
