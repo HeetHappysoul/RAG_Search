@@ -30,6 +30,8 @@ class Score(BaseModel):
     missed_caught: int = 0
     called_missed: int = 0
     wrongly_missed: int = 0  # the worst mistake: a false public accusation
+    sure: int = 0  # entries the key's writers did not mark as debatable
+    sure_right: int = 0
     undecided: int = 0  # found, but "can't tell" when the key has an answer
     details: list[str] = []
 
@@ -59,6 +61,7 @@ def score(key: list[Claim], claims: list[Claim]) -> Score:
     result = Score(promises=len(key))
     left = list(claims)
     result.missed_in_key = sum(k.verdict == "missed" for k in key)
+    result.sure = sum(not k.unsure for k in key)
     result.called_missed = sum(c.verdict == "missed" for c in claims)
     for k in key:
         name = f"{k.call} {k.metric} {k.due} {k.low}-{k.high}"
@@ -73,6 +76,7 @@ def score(key: list[Claim], claims: list[Claim]) -> Score:
         result.found += 1
         if match.verdict == k.verdict:
             result.right += 1
+            result.sure_right += not k.unsure
             result.missed_caught += k.verdict == "missed"
         else:
             result.details.append(f"{match.verdict}, should be {k.verdict}: {name}")

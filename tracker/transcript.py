@@ -5,7 +5,9 @@ question is not a promise.
 """
 
 import re
+from collections.abc import Sequence
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 from pypdf import PdfReader
 
@@ -34,8 +36,9 @@ INTRODUCED = re.compile(
 OPERATORS = {"moderator", "operator", "coordinator"}
 
 
-def read_pages(path: str) -> list[str]:
-    return [page.extract_text() or "" for page in PdfReader(path).pages]
+@lru_cache(maxsize=64)  # Reading a PDF takes seconds, and several steps need the text.
+def read_pages(path: str) -> tuple[str, ...]:
+    return tuple(page.extract_text() or "" for page in PdfReader(path).pages)
 
 
 def words(name: str) -> set[str]:
@@ -83,7 +86,7 @@ def speakers_in(pages: list[str]) -> set[str]:
     }
 
 
-def read_turns(pages: list[str]) -> list[Turn]:
+def read_turns(pages: Sequence[str]) -> list[Turn]:
     noise = furniture(pages)
     names = speakers_in(pages)
     turns: list[Turn] = []
