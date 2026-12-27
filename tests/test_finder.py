@@ -1,0 +1,123 @@
+from datetime import date
+
+import pytest
+
+from tracker.finder import Found, FoundList, find_promises, numbers_in, supported
+from tracker.llm import Usage
+from tracker.models import Role, Turn
+
+SAID = date(2025, 8, 8)
+TURNS = [
+    Turn(n=1, page=2, speaker="Host", role=Role.MODERATOR, text="Welcome."),
+    Turn(
+        n=2,
+        page=3,
+        speaker="Boss",
+        role=Role.MANAGEMENT,
+        text="We are confi dent of annual turnover growth of 20% to 25% this year.",
+    ),
+    Turn(
+        n=3,
+        page=4,
+        speaker="Asha",
+        role=Role.ANALYST,
+        text="So your order flow guidance for the full year is INR20,000 crores?",
+    ),
+    Turn(n=4, page=4, speaker="Boss", role=Role.MANAGEMENT, text="Yes, that is right."),
+]
+
+
+class Script:
+    """Stands in for the AI: returns the answers it was given, in order."""
+
+    def __init__(self, *answers):
+        self.answers, self.asked, self.usage = list(answers), [], Usage()
+
+    def ask(self, rules, content, shape):
+        self.asked.append(content)
+        return self.answers.pop(0)
+
+
+def suggestion(**changes):
+    values = {
+        "turn": 2,
+        "covers": "whole company",
+        "whole_company": True,
+        "quote": "annual turnover growth of 20% to 25%",
+        "metric": "revenue_growth",
+        "low": 20,
+        "high": 25,
+        "unit": "percent",
+        "bound": "range",
+        "due": "FY26",
+    }
+    return Found(**values | changes)
+
+
+def find(*found):
+    ai = Script(FoundList(promises=list(found)))
+    return find_promises(ai, "Acme", "acme/q1", SAID, "Q1 FY26", TURNS)
+
+
+def test_a_good_promise_keeps_its_speaker_and_page():
+    [promise], dropped = find(suggestion())
+    assert (promise.speaker, promise.page, dropped) == ("Boss", 3, [])
+
+
+def test_a_stray_space_in_the_pdf_does_not_break_the_quote():
+    kept, _ = find(
+        suggestion(quote="We are confident of annual turnover growth of 20% to 25%")
+    )
+    assert len(kept) == 1
+
+
+ORDERS = {
+    "metric": "order_inflow",
+    "low": 20000,
+    "high": 20000,
+    "unit": "inr_crore",
+    "bound": "exact",
+    "quote": "order flow guidance for the full year is INR20,000 crores",
+}
+
+
+def test_management_can_confirm_an_analysts_number():
+    [promise], _ = find(suggestion(turn=4, asked_in=3, **ORDERS))
+    assert (promise.speaker, promise.turn) == ("Boss", 3)
+
+
+@pytest.mark.parametrize(
+    ("changes", "reason"),
+    [
+        ({"quote": "annual turnover growth of 30% to 35%"}, "quote isn't in"),
+        ({"high": 30}, "number isn't in the quote"),
+        ({"low": 25, "high": 20}, "upside down"),
+        ({"low": None, "high": None}, "no number"),
+        ({"due": "medium term"}, "no clear deadline"),
+        ({"due": "FY25"}, "already over"),
+        ({"whole_company": False, "covers": "cables"}, "part of the company: cables"),
+        ({"unit": "count"}, "wrong unit"),
+        ({"turn": 99, "quote": "20% to 25%"}, "no such turn"),
+        ({"turn": 3, **ORDERS}, "not said by management"),
+    ],
+)
+def test_bad_suggestions_are_dropped_with_a_reason(changes, reason):
+    kept, [bad] = find(suggestion(**changes))
+    assert kept == []
+    assert reason in bad.reason
+
+
+def test_a_miscounted_turn_is_repaired():
+    [promise], _ = find(suggestion(turn=4))
+    assert promise.turn == 2
+
+
+def test_the_same_promise_twice_in_a_call_counts_once():
+    kept, _ = find(suggestion(), suggestion())
+    assert len(kept) == 1
+
+
+def test_numbers_survive_indian_commas_and_unit_changes():
+    assert numbers_in("INR1, 100 crores and 1,02,345") == {1100, 102345}
+    assert supported(439, "Rs 4.39 billion")
+    assert not supported(440, "Rs 4.39 billion")
