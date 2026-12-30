@@ -148,3 +148,30 @@ def test_what_the_second_pass_adds_is_checked_too():
 
 def test_the_second_pass_sees_a_question_with_its_answer():
     assert [t.n for t in hints(TURNS)] == [2, 3, 4]
+
+
+def turn(n, role, text):
+    return Turn(n=n, page=1, speaker=role.title(), role=role, text=text)
+
+
+def test_the_second_pass_sees_a_short_answer_with_its_question():
+    call = [
+        turn(1, Role.ANALYST, "Hello. " * 3),
+        turn(2, Role.ANALYST, "What would be your debt by the end of the year?"),
+        turn(3, Role.MODERATOR, "Please go ahead."),
+        turn(4, Role.MANAGEMENT, "Around INR5,000 crores."),
+        turn(5, Role.MANAGEMENT, "We opened in 1998. " + "It was a good day. " * 20),
+    ]
+    assert [t.n for t in hints(call)] == [2, 4]
+
+
+def test_the_second_pass_always_sees_the_turns_on_the_list():
+    long = turn(1, Role.MANAGEMENT, "Fifteen percent, yes. " + "Thank you all. " * 30)
+    assert hints([long]) == []
+    assert hints([long], listed={1}) == [long]
+
+
+def test_the_list_reaches_the_second_pass_with_its_turns():
+    ai = Script(FoundList(promises=[suggestion()]), Audit())
+    find_promises(ai, "Acme", "acme/q1", SAID, "Q1 FY26", TURNS)
+    assert "[2] MANAGEMENT Boss" in ai.asked[1].split("PASSAGES")[1]

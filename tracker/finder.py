@@ -200,10 +200,16 @@ TOPIC = re.compile(
 )
 
 
-def hints(turns: list[Turn], reach: int = 2) -> list[Turn]:
+SHORT = 60  # words
+
+
+def hints(turns: list[Turn], listed: Iterable[int] = (), reach: int = 2) -> list[Turn]:
     """Turns cut down to the sentences that could hold a promise, plus their neighbours.
 
     A question and its answer stay together, because the number is often in the question.
+    A short answer such as "Around 5,000 crores" doesn't say what it is about, so the two
+    turns before it come along. Turns in `listed` are always there: when one was left
+    out, the AI said that it didn't exist and removed a good promise.
     """
     short: dict[int, Turn] = {}
     for i, turn in enumerate(turns):
@@ -221,6 +227,15 @@ def hints(turns: list[Turn], reach: int = 2) -> list[Turn]:
             short[i] = turn.model_copy(update={"text": text})
             if turn.role is Role.ANALYST and i + 1 < len(turns):
                 short.setdefault(i + 1, turns[i + 1])
+    for i, turn in enumerate(turns):
+        said = turn.role in (Role.MANAGEMENT, Role.UNKNOWN)
+        if turn.n in listed:
+            short.setdefault(i, turn)
+        if said and re.search(r"\d", turn.text) and len(turn.text.split()) <= SHORT:
+            short[i] = turn
+            for before in range(max(0, i - 2), i):
+                if turns[before].role is not Role.MODERATOR:
+                    short.setdefault(before, turns[before])
     return [short[i] for i in sorted(short)]
 
 
@@ -340,9 +355,10 @@ def find_promises(
         f'"{f.quote}"'
         for n, f in enumerate(good, start=1)
     )
+    passages = as_lines(hints(turns, {n for f in good for n in (f.turn, f.asked_in)}))
     audit = ai.ask(
         AUDIT,
-        f"{header}THE LIST\n{listed or 'It is empty.'}\n\nPASSAGES\n{as_lines(hints(turns))}",
+        f"{header}THE LIST\n{listed or 'It is empty.'}\n\nPASSAGES\n{passages}",
         Audit,
     )
     removed = {r.entry: r.reason for r in audit.remove}
