@@ -82,6 +82,8 @@ select {
   background: #fbe9e6; color: var(--problem); font-weight: 550;
 }
 
+.unseen-text { margin-bottom: 1.25rem; padding: 0.75rem 1rem; background: var(--marker-pale); overflow-wrap: anywhere; }
+
 .start { width: min(38rem, 100%); margin: 0 auto; padding: 12vh 1.5rem 3rem; }
 .start > * + * { margin-top: 1rem; }
 .start > h1 + p { font-size: 1.125rem; }

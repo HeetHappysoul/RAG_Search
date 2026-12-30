@@ -1,15 +1,10 @@
 import json
 from pathlib import Path
 
-from pypdf import PdfReader
-
 import config
 from backend import get_collection, get_model
 from chunking import window_chunks
-
-
-def read_pages(file_path: str) -> list[str]:
-    return [page.extract_text() or "" for page in PdfReader(file_path).pages]
+from pages import read_pages
 
 
 def read_pdf(file_path: str) -> str:
@@ -42,10 +37,13 @@ def store_chunks(
     )
 
 
-def process_pdf(file_path: str, source: str | None = None):
+def process_pdf(
+    file_path: str, source: str | None = None, pages: list[str] | None = None
+):
+    """Pass the pages of a PDF from outside, already read by separate.py."""
     try:
         size, overlap = config.CHUNK_WORDS, config.CHUNK_OVERLAP
-        pages = read_pages(file_path)
+        pages = pages or read_pages(file_path)
         chunks = window_chunks("\n".join(pages), size, overlap)
         if not chunks:
             return {"status": "error", "message": "No readable text in this PDF."}
