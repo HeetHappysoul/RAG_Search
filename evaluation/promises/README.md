@@ -79,6 +79,7 @@ The checker was changed between the two sets, and each set was unseen when it ra
 ## Limits of the key
 
 - **AI agents wrote it and no person has checked it yet.** For each company, one agent read the filings and wrote the key, and a second one checked it. For `blind2`, the second one also read all the calls and wrote its own list before it opened the first draft. None of them were given the checker's code or its results.
+- A person's check has been prepared but not done. `human_check.py sheet check.html` draws 20 entries with a fixed seed and hides the key's verdicts. `human_check.py score` then counts how often the person agrees. Its result will be published here, whatever it is.
 - The flag `unsure` marks entries that a fair person could dispute: 15 of 46 in `blind` and 27 of 62 in `blind2`. The script also gives a score without them.
 - It covers one financial year, one country and companies that publish text PDFs in English.
 - It says what was promised and reported. It is not investment advice.
