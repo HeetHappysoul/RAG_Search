@@ -37,7 +37,24 @@ What this shows:
 - **Debt is its weakest number:** it found 2 of 8 debt promises. New beds and stores, the weak spot of the first test, went from none of 8 found to 13 of 15.
 - It costs more: about 15 AI requests per company, and 2.7 times the tokens of the earlier version.
 
-Nothing has been changed since the second test. Any later fix will be scored as "not blind".
+The two tables above won't change. Any later fix is scored as "not blind".
+
+<details>
+<summary>What changed after the second test (this score is not blind)</summary>
+
+I looked at the 11 real misses it didn't catch. The most common cause was that the promise was never found. A short answer such as "around 5,000 crores" doesn't say what it is about, so it was left out of the second reading. Now such answers are read together with the two turns before them.
+
+| Same 10 companies | Blind | After the fix, not blind |
+|---|---|---|
+| Promises found | 38 of 62 | 42 of 62 |
+| Found, with the right verdict | 29 of 62 | 31 of 62 |
+| **Wrongly called "missed"** | **1** | **1** (the same one) |
+| Real misses caught | 4 of 15 | **3 of 15** |
+| Real misses called "kept" | 1 | 2 |
+
+**It finds more promises, but it did not get better at catching misses.** One that it caught before is now "can't tell": the AI copied fewer words of the promise, and the second look doubted it. One newly found debt promise is called "kept", because the checker still takes the smaller of the company's two debt totals. Some of these changes are within the promise or two that a score moves by itself. [Every verdict of this run](evaluation/promises/results/blind2_short_answers_not_blind.json) is saved.
+
+</details>
 
 The results page only shows results that also match the answer key, because it makes public claims about real companies. That makes the page look better than the program is.
 

@@ -1,0 +1,1757 @@
+{
+ "set": "blind2",
+ "model": "gemini-3.5-flash-lite",
+ "systems": {
+  "tracker": {
+   "score": {
+    "promises": 62,
+    "found": 42,
+    "extra": 12,
+    "right": 31,
+    "missed_in_key": 15,
+    "missed_caught": 3,
+    "called_missed": 4,
+    "wrongly_missed": 1,
+    "sure": 35,
+    "sure_right": 24,
+    "undecided": 8,
+    "details": [
+     "cant_tell, should be missed: kalyan-jewellers/q2fy26_call units_added FY26 84-84",
+     "not found: kalyan-jewellers/q2fy26_call net_debt FY26 400-400 (missed)",
+     "not found: kalyan-jewellers/q2fy26_call net_debt FY27 0-0 (not_due)",
+     "not found: kalyan-jewellers/q4fy26_call net_debt FY27 0-0 (not_due)",
+     "extra: kalyan-jewellers/q1fy26_call units_added FY26 80-80 (cant_tell)",
+     "extra: kalyan-jewellers/q3fy26_call units_added FY26 84-84 (cant_tell)",
+     "extra: kalyan-jewellers/q3fy26_call capex FY26 175-175 (cant_tell)",
+     "not found: lemon-tree-hotels/q3fy26_call capex FY26 70-80 (cant_tell)",
+     "extra: lemon-tree-hotels/q2fy26_call units_added FY27 5000-5000 (not_due)",
+     "extra: lemon-tree-hotels/q2fy26_call units_added FY28 7000-7000 (not_due)",
+     "extra: lemon-tree-hotels/q2fy26_call capex FY26 130-140 (cant_tell)",
+     "extra: lemon-tree-hotels/q3fy26_call capex FY27 70-80 (not_due)",
+     "not found: jubilant-foodworks/q3fy26_call capex FY26 700-850 (cant_tell)",
+     "extra: jubilant-foodworks/q2fy26_call ebitda_margin FY28 2-None (not_due)",
+     "extra: jubilant-foodworks/q2fy26_call units_added FY27 900-900 (not_due)",
+     "not found: max-healthcare/q1fy26_call units_added FY26 1500-1500 (missed)",
+     "cant_tell, should be missed: max-healthcare/q2fy26_call capex H2 FY26 1100-1100",
+     "not found: max-healthcare/q3fy26_call capex FY26 None-1900 (kept)",
+     "extra: max-healthcare/q1fy26_call units_added FY26 1000-1000 (cant_tell)",
+     "cant_tell, should be missed: pvr-inox/q1fy26_call capex FY26 400-425",
+     "not found: kec-international/q1fy26_call ebitda_margin FY27 10-10 (not_due)",
+     "cant_tell, should be missed: kec-international/q1fy26_call revenue_growth FY26 15-15",
+     "kept, should be missed: kec-international/q1fy26_call net_debt FY26 4500-4500",
+     "cant_tell, should be missed: kec-international/q2fy26_call ebitda_margin H2 FY26 8.8-8.9",
+     "kept, should be missed: kec-international/q2fy26_call net_debt FY26 5000-5000",
+     "not found: kec-international/q2fy26_call capex FY26 400-400 (cant_tell)",
+     "not found: kec-international/q2fy26_call capex FY27 250-300 (not_due)",
+     "not found: kec-international/q3fy26_call ebitda_margin FY28 9-10 (not_due)",
+     "cant_tell, should be missed: kec-international/q3fy26_call net_debt FY26 5500-5500",
+     "not found: kec-international/q3fy26_call order_inflow FY27 35000-35000 (not_due)",
+     "extra: kec-international/q2fy26_call capex FY26 250-300 (cant_tell)",
+     "extra: kec-international/q3fy26_call order_inflow FY27 30000-35000 (not_due)",
+     "not found: syngene-international/q1fy26_call ebitda_margin FY26 25-25 (kept)",
+     "not found: syngene-international/q2fy26_call ebitda_margin FY26 25-25 (kept)",
+     "not found: syngene-international/q2fy26_call capex FY26 55-55 (missed)",
+     "not found: syngene-international/q3fy26_call revenue_growth FY26 -5--3 (kept)",
+     "cant_tell, should be kept: syngene-international/q3fy26_call ebitda_margin FY26 22-23",
+     "cant_tell, should be missed: syngene-international/q3fy26_call capex FY26 45-45",
+     "not found: syngene-international/q4fy26_call revenue_growth FY27 0-0 (not_due)",
+     "not found: syngene-international/q4fy26_call ebitda_margin FY27 25-25 (not_due)",
+     "missed, should be kept: ultratech-cement/q1fy26_call volume_growth FY26 10-10",
+     "not found: ultratech-cement/q3fy26_call capex FY26 9500-10000 (kept)",
+     "not found: ultratech-cement/q3fy26_call capex Q4 FY26 2000-2500 (cant_tell)"
+    ]
+   },
+   "by_company": {
+    "kalyan-jewellers": {
+     "promises": 6,
+     "found": 3,
+     "extra": 3,
+     "right": 2,
+     "missed_in_key": 2,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 3,
+     "sure_right": 2,
+     "undecided": 1
+    },
+    "lemon-tree-hotels": {
+     "promises": 7,
+     "found": 6,
+     "extra": 4,
+     "right": 6,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 2,
+     "sure_right": 2,
+     "undecided": 0
+    },
+    "jubilant-foodworks": {
+     "promises": 2,
+     "found": 1,
+     "extra": 2,
+     "right": 1,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 1,
+     "sure_right": 1,
+     "undecided": 0
+    },
+    "vishal-mega-mart": {
+     "promises": 2,
+     "found": 2,
+     "extra": 0,
+     "right": 2,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 2,
+     "sure_right": 2,
+     "undecided": 0
+    },
+    "max-healthcare": {
+     "promises": 3,
+     "found": 1,
+     "extra": 1,
+     "right": 0,
+     "missed_in_key": 2,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 1,
+     "sure_right": 0,
+     "undecided": 1
+    },
+    "pvr-inox": {
+     "promises": 7,
+     "found": 7,
+     "extra": 0,
+     "right": 6,
+     "missed_in_key": 1,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 7,
+     "sure_right": 6,
+     "undecided": 1
+    },
+    "kec-international": {
+     "promises": 19,
+     "found": 14,
+     "extra": 2,
+     "right": 9,
+     "missed_in_key": 8,
+     "missed_caught": 3,
+     "called_missed": 3,
+     "wrongly_missed": 0,
+     "sure": 14,
+     "sure_right": 9,
+     "undecided": 3
+    },
+    "syngene-international": {
+     "promises": 8,
+     "found": 2,
+     "extra": 0,
+     "right": 0,
+     "missed_in_key": 2,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 2,
+     "sure_right": 0,
+     "undecided": 2
+    },
+    "blue-star": {
+     "promises": 1,
+     "found": 1,
+     "extra": 0,
+     "right": 1,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 0,
+     "wrongly_missed": 0,
+     "sure": 1,
+     "sure_right": 1,
+     "undecided": 0
+    },
+    "ultratech-cement": {
+     "promises": 7,
+     "found": 5,
+     "extra": 0,
+     "right": 4,
+     "missed_in_key": 0,
+     "missed_caught": 0,
+     "called_missed": 1,
+     "wrongly_missed": 1,
+     "sure": 2,
+     "sure_right": 1,
+     "undecided": 0
+    }
+   },
+   "usage": {
+    "calls": 152,
+    "tokens_in": 1001676,
+    "tokens_out": 473883,
+    "seconds": 3673.54
+   },
+   "outcomes": {
+    "kalyan-jewellers": [
+     {
+      "promise": {
+       "company": "Kalyan Jewellers",
+       "document": "kalyan-jewellers/q1fy26_call",
+       "said_on": "2025-08-07",
+       "turn": 3,
+       "page": 3,
+       "speaker": "Ramesh Kalyanaraman",
+       "quote": "We launched the brand campaign for Candere during the current financial year and plan to add 80 Candere showrooms in India this year.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "80",
+       "high": "80",
+       "unit": "count",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": "Candere showrooms"
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "Candere showrooms new stores beds outlets added opened FY26 full year",
+       "Candere showrooms opened FY26",
+       "Candere network expansion FY26 showrooms added",
+       "Candere showrooms count March 2026 March 2025"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Kalyan Jewellers",
+       "document": "kalyan-jewellers/q2fy26_call",
+       "said_on": "2025-11-07",
+       "turn": 59,
+       "page": 9,
+       "speaker": "Ramesh Kalyanaraman",
+       "quote": "yes, 80 was for Kalyan. And to be precise, 84 Kalyan India, and we want to do 6 international, out of which 3 done.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "84",
+       "high": "84",
+       "unit": "count",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": "Kalyan India stores"
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "Kalyan India stores new stores beds outlets added opened FY26 full year",
+       "Kalyan showrooms opened India FY26",
+       "Kalyan India showrooms added FY26",
+       "total showrooms added India FY26 Kalyan"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Kalyan Jewellers",
+       "document": "kalyan-jewellers/q3fy26_call",
+       "said_on": "2026-02-06",
+       "turn": 74,
+       "page": 12,
+       "speaker": "Ramesh Kalyanaraman",
+       "quote": "you have obviously given a target of around 84 stores for FY 2026.",
+       "confirmed": true,
+       "metric": "units_added",
+       "low": "84",
+       "high": "84",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY26",
+       "basis": "new stores"
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "new stores new stores beds outlets added opened FY26 full year",
+       "total showrooms opened FY26 consolidated",
+       "showroom additions FY26 Kalyan Jewellers",
+       "network expansion showrooms opened FY26"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Kalyan Jewellers",
+       "document": "kalyan-jewellers/q3fy26_call",
+       "said_on": "2026-02-06",
+       "turn": 75,
+       "page": 12,
+       "speaker": "Ramesh Kalyanaraman",
+       "quote": "Yes. So, the store count for the next couple of years may will be in this range of 80 to 90, KJ India.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "80",
+       "high": "90",
+       "unit": "count",
+       "bound": "range",
+       "due": "FY27",
+       "basis": "KJ India store additions"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Kalyan Jewellers",
+       "document": "kalyan-jewellers/q3fy26_call",
+       "said_on": "2026-02-06",
+       "turn": 105,
+       "page": 15,
+       "speaker": "Ramesh Kalyanaraman",
+       "quote": "Yes. So, this year should be in the range of what Rs. 175 crore for maintenance CAPEX India",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "175",
+       "high": "175",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26 inr_crore Kalyan",
+       "purchase of property plant and equipment FY26 Kalyan",
+       "cash flow statement capex FY26 Kalyan Jewellers",
+       "cash flow statement FY26 Kalyan Jewellers",
+       "purchase of property plant and equipment FY26 Kalyan Jewellers cash flow",
+       "capital expenditure FY26 standalone consolidated Kalyan Jewellers",
+       "cash flow statement FY26 Kalyan Jewellers purchase of property plant and equipment",
+       "capital expenditure FY26 Kalyan Jewellers annual report",
+       "net cash used in investing activities FY26 Kalyan Jewellers"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Kalyan Jewellers",
+       "document": "kalyan-jewellers/q4fy26_call",
+       "said_on": "2026-05-08",
+       "turn": 3,
+       "page": 3,
+       "speaker": "Ramesh Kalyanaraman",
+       "quote": "During the ongoing financial year, we plan to open 150 showrooms across Kalyan, Candere and the new regional brand.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "150",
+       "high": "150",
+       "unit": "count",
+       "bound": "exact",
+       "due": "FY27",
+       "basis": "showrooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "lemon-tree-hotels": [
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 61,
+       "page": 17,
+       "speaker": "Patanjali Keswani",
+       "quote": "So I think we should do 5,000 next year, maybe 7,000 the following year.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "5000",
+       "high": "5000",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY27",
+       "basis": "managed rooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 61,
+       "page": 17,
+       "speaker": "Patanjali Keswani",
+       "quote": "So I think we should do 5,000 next year, maybe 7,000 the following year.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "7000",
+       "high": "7000",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY28",
+       "basis": "managed rooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY28 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 21,
+       "page": 8,
+       "speaker": "Patanjali Keswani",
+       "quote": "our forward thinking is that we would be very disappointed if by FY28, our net EBITDA without extraordinary expenses is less than 59%.",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "59",
+       "high": null,
+       "unit": "percent",
+       "bound": "at_least",
+       "due": "FY28",
+       "basis": "without extraordinary expenses"
+      },
+      "verdict": "not_due",
+      "reason": "FY28 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 31,
+       "page": 10,
+       "speaker": "Patanjali Keswani",
+       "quote": "In 2025, for example, this year, I think we are going to spend about Rs. 130 crore, Rs. 140 crore, including capex in the renovation of our hotels.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "130",
+       "high": "140",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY26",
+       "basis": "including capex in the renovation"
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26 lemon tree hotels",
+       "property plant and equipment additions FY26 lemon tree",
+       "cash flow statement FY26 lemon tree hotels",
+       "statement of cash flows purchase of property plant and equipment lemon tree fy26",
+       "note on property plant and equipment lemon tree fy26",
+       "capital work in progress additions lemon tree fy26",
+       "statement of cash flows purchase of property plant and equipment lemon tree hotels fy26",
+       "capital expenditure property plant and equipment additions lemon tree fy26 consolidated",
+       "cash flow from investing activities purchase of fixed assets lemon tree hotels fy26"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q3fy26_call",
+       "said_on": "2026-02-10",
+       "turn": 43,
+       "page": 14,
+       "speaker": "Patanjali Keswani",
+       "quote": "by the end of next financial year, we should have opened another, 1,200 - 1,500 more rooms",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "1200",
+       "high": "1500",
+       "unit": "count",
+       "bound": "range",
+       "due": "FY27",
+       "basis": "managed rooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q3fy26_call",
+       "said_on": "2026-02-10",
+       "turn": 87,
+       "page": 20,
+       "speaker": "Patanjali Keswani",
+       "quote": "CAPEX would be another Rs. 70 crore - Rs. 80 crore. It is significant numbers, which will all shrink dramatically after FY27.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "70",
+       "high": "80",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q3fy26_call",
+       "said_on": "2026-02-10",
+       "turn": 74,
+       "page": 18,
+       "speaker": "Patanjali Keswani",
+       "quote": "I would say broadly that we would be really looking at, at least a 15% revenue growth with our existing portfolio",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "15",
+       "high": null,
+       "unit": "percent",
+       "bound": "at_least",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q4fy26_call",
+       "said_on": "2026-05-29",
+       "turn": 91,
+       "page": 22,
+       "speaker": "Patanjali Keswani",
+       "quote": "As far as the managed portfolio goes, we are talking about maybe 2,000 rooms opening in FY27.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "2000",
+       "high": "2000",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY27",
+       "basis": "rooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q4fy26_call",
+       "said_on": "2026-05-29",
+       "turn": 91,
+       "page": 22,
+       "speaker": "Patanjali Keswani",
+       "quote": "In FY28, Fleur will start contributing more. We will open maybe 3,000 rooms.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "3000",
+       "high": "3000",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY28",
+       "basis": "rooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY28 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Lemon Tree Hotels",
+       "document": "lemon-tree-hotels/q4fy26_call",
+       "said_on": "2026-05-29",
+       "turn": 91,
+       "page": 22,
+       "speaker": "Patanjali Keswani",
+       "quote": "In FY29, maybe we will open 4,000 rooms.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "4000",
+       "high": "4000",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY29",
+       "basis": "rooms"
+      },
+      "verdict": "not_due",
+      "reason": "FY29 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "jubilant-foodworks": [
+     {
+      "promise": {
+       "company": "Jubilant FoodWorks",
+       "document": "jubilant-foodworks/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 86,
+       "page": 18,
+       "speaker": "Suman Hegde",
+       "quote": "the EBITDA margin improvement will be upwards of 200 bps and plus",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "2",
+       "high": null,
+       "unit": "percent",
+       "bound": "at_least",
+       "due": "FY28",
+       "basis": "over FY24 base"
+      },
+      "verdict": "not_due",
+      "reason": "FY28 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Jubilant FoodWorks",
+       "document": "jubilant-foodworks/q2fy26_call",
+       "said_on": "2025-11-13",
+       "turn": 42,
+       "page": 12,
+       "speaker": "Sameer Khetarpal",
+       "quote": "we are committed to about 900 stores, like we said, in the three years",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "900",
+       "high": "900",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY27",
+       "basis": "stores"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Jubilant FoodWorks",
+       "document": "jubilant-foodworks/q4fy26_call",
+       "said_on": "2026-05-20",
+       "turn": 10,
+       "page": 3,
+       "speaker": "Sameer Khetarpal",
+       "quote": "we would open similar to about 230 to 250 kind of restaurants this year.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "230",
+       "high": "250",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY27",
+       "basis": "new restaurants"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "vishal-mega-mart": [
+     {
+      "promise": {
+       "company": "Vishal Mega Mart",
+       "document": "vishal-mega-mart/q3fy26_call",
+       "said_on": "2026-01-28",
+       "turn": 38,
+       "page": 9,
+       "speaker": "Gunender Kapur",
+       "quote": "So, Garima, we are retaining a guidance of 80 to 100.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "80",
+       "high": "100",
+       "unit": "count",
+       "bound": "range",
+       "due": "FY27",
+       "basis": "new stores"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "Vishal Mega Mart",
+       "document": "vishal-mega-mart/q3fy26_call",
+       "said_on": "2026-01-28",
+       "turn": 3,
+       "page": 2,
+       "speaker": "Gunender Kapur",
+       "quote": "for the current financial year, we will end at the upper end or slightly over 100 stores",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "100",
+       "high": null,
+       "unit": "count",
+       "bound": "at_least",
+       "due": "FY26",
+       "basis": "stores"
+      },
+      "verdict": "kept",
+      "reason": "105 meets the promise.",
+      "actual": {
+       "value": "105",
+       "unit": "count",
+       "document": "vishal-mega-mart/q4fy26_call",
+       "page": 2,
+       "quote": "We opened 25 stores during quarter 4 and 105 stores during the full year.",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "stores new stores beds outlets added opened FY26 full year"
+      ]
+     }
+    ],
+    "max-healthcare": [
+     {
+      "promise": {
+       "company": "Max Healthcare",
+       "document": "max-healthcare/q1fy26_call",
+       "said_on": "2025-08-14",
+       "turn": 3,
+       "page": 2,
+       "speaker": "Abhay Soi",
+       "quote": "We expect to add approximately 1,000 brownfield and 500 greenfield beds.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "1000",
+       "high": "1000",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY26",
+       "basis": "brownfield beds"
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "brownfield beds new stores beds outlets added opened FY26 full year",
+       "operationalized beds FY26",
+       "capacity added FY26",
+       "brownfield capacity operationalised",
+       "brownfield towers operationalised FY26",
+       "units operationalized FY26 count",
+       "new brownfield hospitals opened FY26 count",
+       "brownfield towers operationalised in FY26",
+       "number of brownfield units commissioned in FY26",
+       "new brownfield sites opened in FY26 count"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Max Healthcare",
+       "document": "max-healthcare/q2fy26_call",
+       "said_on": "2025-11-17",
+       "turn": 176,
+       "page": 20,
+       "speaker": "Yogesh Sareen",
+       "quote": "A bit higher probably. Hopefully around INR 1,100 crore.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "1100",
+       "high": "1100",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "H2 FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent H2 FY26 quarter",
+       "capital expenditure H2 FY26",
+       "capex H2 FY26 Max Healthcare",
+       "expansion plans and upgradation H2 FY26",
+       "capital expenditure Q3 FY26 Max Healthcare",
+       "expansion plans and upgradation Q3 FY26",
+       "deployed towards ongoing expansion plans Q3 FY26",
+       "deployed towards ongoing expansion plans Q3 FY26 Max Healthcare",
+       "capital expenditure Q3 FY26 results presentation Max Healthcare",
+       "cash flow statement Q3 FY26 Max Healthcare"
+      ]
+     }
+    ],
+    "pvr-inox": [
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q1fy26_call",
+       "said_on": "2025-08-06",
+       "turn": 58,
+       "page": 13,
+       "speaker": "Gaurav Sharma",
+       "quote": "for the new screen additions of 90 to 100 screens that we plan to open",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "90",
+       "high": "100",
+       "unit": "count",
+       "bound": "range",
+       "due": "FY26",
+       "basis": "new screens"
+      },
+      "verdict": "kept",
+      "reason": "93 meets the promise.",
+      "actual": {
+       "value": "93",
+       "unit": "count",
+       "document": "pvr-inox/q4fy26_call",
+       "page": 3,
+       "quote": "Of the 93 new screens added in FY26",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "new screens new stores beds outlets added opened FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q1fy26_call",
+       "said_on": "2025-08-06",
+       "turn": 58,
+       "page": 13,
+       "speaker": "Gaurav Sharma",
+       "quote": "We will spend roughly in total about INR400 crores to INR425 crores",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "400",
+       "high": "425",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q3fy26_call",
+       "said_on": "2026-02-05",
+       "turn": 17,
+       "page": 7,
+       "speaker": "Ajay Bijli",
+       "quote": "First of all, we will be opening about 96 screens roughly this year.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "96",
+       "high": "96",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY26",
+       "basis": "new screens"
+      },
+      "verdict": "kept",
+      "reason": "93 meets the promise.",
+      "actual": {
+       "value": "93",
+       "unit": "count",
+       "document": "pvr-inox/q4fy26_call",
+       "page": 3,
+       "quote": "Of the 93 new screens added in FY26",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "new screens new stores beds outlets added opened FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q3fy26_call",
+       "said_on": "2026-02-05",
+       "turn": 17,
+       "page": 7,
+       "speaker": "Ajay Bijli",
+       "quote": "And next year, we are looking at about 150-odd screens to open.",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "150",
+       "high": "150",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY27",
+       "basis": "new screens"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q3fy26_call",
+       "said_on": "2026-02-05",
+       "turn": 18,
+       "page": 7,
+       "speaker": "Gaurav Sharma",
+       "quote": "it will be between Rs. 350 crores to Rs. 400 crores of CAPEX outlay that we are planning for next year",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "350",
+       "high": "400",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q4fy26_call",
+       "said_on": "2026-05-11",
+       "turn": 7,
+       "page": 5,
+       "speaker": "Ajay Bijli",
+       "quote": "about 120-odd screens visibility we have to open, we have that we'll be opening next year",
+       "confirmed": false,
+       "metric": "units_added",
+       "low": "120",
+       "high": "120",
+       "unit": "count",
+       "bound": "about",
+       "due": "FY27",
+       "basis": "screens"
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "PVR INOX",
+       "document": "pvr-inox/q4fy26_call",
+       "said_on": "2026-05-11",
+       "turn": 29,
+       "page": 8,
+       "speaker": "Gaurav Sharma",
+       "quote": "financial year '27, we expect around INR375 crores to INR400 crores of overall capex, which will be spent across new projects",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "375",
+       "high": "400",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "kec-international": [
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q1fy26_call",
+       "said_on": "2025-07-29",
+       "turn": 7,
+       "page": 6,
+       "speaker": "Vimal Kejriwal",
+       "quote": "So for FY '26, we have actually guided at 8% to 8.5% already, okay?",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "8",
+       "high": "8.5",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "7.1% is below the promised 8%.",
+      "actual": {
+       "value": "7.1",
+       "unit": "percent",
+       "document": "kec-international/fy26_results",
+       "page": 11,
+       "quote": "▪ EBITDA Margin at 7.1% against 6.9%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBITDA margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q1fy26_call",
+       "said_on": "2025-07-29",
+       "turn": 57,
+       "page": 13,
+       "speaker": "Rajeev Agarwal",
+       "quote": "we do expect that we will be able to maintain our numbers at about INR4,500 crores debt by the end of the year",
+       "confirmed": false,
+       "metric": "net_debt",
+       "low": "4500",
+       "high": "4500",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹4,601 crore meets the promise.",
+      "actual": {
+       "value": "4601",
+       "unit": "inr_crore",
+       "document": "kec-international/fy26_results",
+       "page": 20,
+       "quote": "I) Net Debt 4,601 4,865 -264 3,051 1,550",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "net debt borrowings FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q1fy26_call",
+       "said_on": "2025-07-29",
+       "turn": 57,
+       "page": 13,
+       "speaker": "Rajeev Agarwal",
+       "quote": "despite a 15% growth on the top line",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "15",
+       "high": "15",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "The quoted text is an assumption for debt, not a revenue promise.",
+      "actual": {
+       "value": "8",
+       "unit": "percent",
+       "document": "kec-international/fy26_results",
+       "page": 17,
+       "quote": "Revenues 6,390 6,872 -7% 23,506 21,847 8%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "revenue from operations total income year-on-year growth FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q2fy26_call",
+       "said_on": "2025-11-11",
+       "turn": 12,
+       "page": 7,
+       "speaker": "Vimal Kejriwal",
+       "quote": "And we are still looking at reaching our 8% for the year, which means around 8.8% to 8.9% for the balance H2.",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "8.0",
+       "high": "8.0",
+       "unit": "percent",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "7.1% is below the promised 8%.",
+      "actual": {
+       "value": "7.1",
+       "unit": "percent",
+       "document": "kec-international/fy26_results",
+       "page": 11,
+       "quote": "▪ EBITDA Margin at 7.1% against 6.9%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBITDA margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q2fy26_call",
+       "said_on": "2025-11-11",
+       "turn": 98,
+       "page": 19,
+       "speaker": "Vimal Kejriwal",
+       "quote": "15% guidance is also going on, so I think it should be done.",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "15",
+       "high": "15",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "8% is below the promised 15%.",
+      "actual": {
+       "value": "8",
+       "unit": "percent",
+       "document": "kec-international/fy26_results",
+       "page": 17,
+       "quote": "Revenues 6,390 6,872 -7% 23,506 21,847 8%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "revenue from operations total income year-on-year growth FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q2fy26_call",
+       "said_on": "2025-11-11",
+       "turn": 12,
+       "page": 7,
+       "speaker": "Vimal Kejriwal",
+       "quote": "And we are still looking at reaching our 8% for the year, which means around 8.8% to 8.9% for the balance H2.",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "8.8",
+       "high": "8.9",
+       "unit": "percent",
+       "bound": "about",
+       "due": "H2 FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "EBITDA margin H2 FY26 quarter",
+       "H2 FY26 EBITDA margin",
+       "Q3 FY26 EBITDA margin KEC International",
+       "Consolidated financial results Q3 FY26 KEC International",
+       "H2 FY26 EBITDA margin KEC International",
+       "Q3 FY26 EBITDA KEC International",
+       "Financial results H2 FY26 KEC International",
+       "KEC International Q3 FY26 revenue EBITDA",
+       "Half Year FY26 financial results KEC International",
+       "KEC International Q3 FY26 results presentation"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q2fy26_call",
+       "said_on": "2025-11-11",
+       "turn": 39,
+       "page": 12,
+       "speaker": "Vimal Kejriwal",
+       "quote": "So typically, we have been spending around INR250 crores, INR300 crores of capex. So I think that's where we should be.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "250",
+       "high": "300",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26 KEC International",
+       "cash flow statement capex FY26 KEC International",
+       "additions to property plant and equipment FY26 KEC International",
+       "purchase of property plant and equipment FY26 KEC International",
+       "Cash flows from investing activities FY26 KEC International",
+       "Capex incurred FY26 KEC International",
+       "cash flow statement FY26 KEC International",
+       "purchase of property, plant and equipment FY26 KEC International",
+       "investing activities cash flow FY26 KEC International"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q2fy26_call",
+       "said_on": "2025-11-11",
+       "turn": 52,
+       "page": 13,
+       "speaker": "Vimal Kejriwal",
+       "quote": "We are expecting it to be around INR5,000 crores.",
+       "confirmed": false,
+       "metric": "net_debt",
+       "low": "5000",
+       "high": "5000",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹4,601 crore meets the promise.",
+      "actual": {
+       "value": "4601",
+       "unit": "inr_crore",
+       "document": "kec-international/fy26_results",
+       "page": 20,
+       "quote": "I) Net Debt 4,601 4,865 -264 3,051 1,550",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "net debt borrowings FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q3fy26_call",
+       "said_on": "2026-01-30",
+       "turn": 18,
+       "page": 9,
+       "speaker": "Vimal Kejriwal",
+       "quote": "overall, numbers could be between 7% to 7.5%",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "7",
+       "high": "7.5",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "7.1% meets the promise.",
+      "actual": {
+       "value": "7.1",
+       "unit": "percent",
+       "document": "kec-international/fy26_results",
+       "page": 11,
+       "quote": "▪ EBITDA Margin at 7.1% against 6.9%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBITDA margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q3fy26_call",
+       "said_on": "2026-01-30",
+       "turn": 22,
+       "page": 9,
+       "speaker": "Vimal Kejriwal",
+       "quote": "I think INR5,500 crores is a safe number. We will definitely achieve that number.",
+       "confirmed": false,
+       "metric": "net_debt",
+       "low": "5500",
+       "high": "5500",
+       "unit": "inr_crore",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "Lower debt than targeted is a favorable outcome, not a miss.",
+      "actual": {
+       "value": "4601",
+       "unit": "inr_crore",
+       "document": "kec-international/fy26_results",
+       "page": 20,
+       "quote": "I) Net Debt 4,601 4,865 -264 3,051 1,550",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "net debt borrowings FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q3fy26_call",
+       "said_on": "2026-01-30",
+       "turn": 48,
+       "page": 13,
+       "speaker": "Vimal Kejriwal",
+       "quote": "around INR30,000 crores, INR35,000 crores should be our order intake target for next year",
+       "confirmed": false,
+       "metric": "order_inflow",
+       "low": "30000",
+       "high": "35000",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q4fy26_call",
+       "said_on": "2026-05-18",
+       "turn": 20,
+       "page": 10,
+       "speaker": "Vimal Kejriwal",
+       "quote": "So as far as revenue is concerned, as I said, we have an order book plus L1 of INR40,000 crores. So we have been talking about anywhere between, let's say, 12% to 15%.",
+       "confirmed": false,
+       "metric": "revenue_growth",
+       "low": "12",
+       "high": "15",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q4fy26_call",
+       "said_on": "2026-05-18",
+       "turn": 20,
+       "page": 10,
+       "speaker": "Vimal Kejriwal",
+       "quote": "So we expect that we should be touching around INR30,000 crores of order intake for the year.",
+       "confirmed": false,
+       "metric": "order_inflow",
+       "low": "30000",
+       "high": "30000",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q4fy26_call",
+       "said_on": "2026-05-18",
+       "turn": 39,
+       "page": 12,
+       "speaker": "Vimal Kejriwal",
+       "quote": "So H1 should probably be -- by end of H1 should be around INR6,000 crores is what Rajeev is saying.",
+       "confirmed": false,
+       "metric": "net_debt",
+       "low": "6000",
+       "high": "6000",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "H1 FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "H1 FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q4fy26_call",
+       "said_on": "2026-05-18",
+       "turn": 40,
+       "page": 12,
+       "speaker": "Vimal Kejriwal",
+       "quote": "By year-end, it should be around INR5,500 crores?",
+       "confirmed": true,
+       "metric": "net_debt",
+       "low": "5500",
+       "high": "5500",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "KEC International",
+       "document": "kec-international/q4fy26_call",
+       "said_on": "2026-05-18",
+       "turn": 94,
+       "page": 18,
+       "speaker": "Vimal Kejriwal",
+       "quote": "'27, we should be -- I think it will depend upon what is happening, but we had targeted around INR400 crores, okay?",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "400",
+       "high": "400",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "syngene-international": [
+     {
+      "promise": {
+       "company": "Syngene International",
+       "document": "syngene-international/q3fy26_call",
+       "said_on": "2026-01-23",
+       "turn": 4,
+       "page": 4,
+       "speaker": "Deepak Jain",
+       "quote": "with operating EBITDA margin in the range of 22% to 23%",
+       "confirmed": false,
+       "metric": "ebitda_margin",
+       "low": "22",
+       "high": "23",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "Guidance was for operating EBITDA margin of 22% to 23%, but reported is EBITDA margin of 26%.",
+      "actual": {
+       "value": "26.0",
+       "unit": "percent",
+       "document": "syngene-international/fy26_results",
+       "page": 27,
+       "quote": "EBITDA Margin​ 26.0% 30.0%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "EBITDA margin FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "Syngene International",
+       "document": "syngene-international/q3fy26_call",
+       "said_on": "2026-01-23",
+       "turn": 4,
+       "page": 4,
+       "speaker": "Deepak Jain",
+       "quote": "Our CAPEX is estimated to be around $45 million by the end of the year.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "45",
+       "high": "45",
+       "unit": "usd_million",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "cant_tell",
+      "reason": "No reported number was found in the later filings.",
+      "actual": null,
+      "searches": [
+       "capex capital expenditure spent FY26 full year",
+       "capital expenditure FY26",
+       "total capex FY26",
+       "capex incurred during the year FY26",
+       "capital expenditure FY26 USD million",
+       "total capex for the year FY26 dollar",
+       "capital spending FY26 million",
+       "capital expenditure FY26 annual report",
+       "purchase of property, plant and equipment FY26 syngene",
+       "cash flow statement FY26 capital expenditure syngene"
+      ]
+     }
+    ],
+    "blue-star": [
+     {
+      "promise": {
+       "company": "Blue Star",
+       "document": "blue-star/q4fy26_call",
+       "said_on": "2026-05-07",
+       "turn": 37,
+       "page": 15,
+       "speaker": "Nikhil Sohoni",
+       "quote": "the annual capex can be anywhere in the region of around RS.250 Crore to RS.350 Crore.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "250",
+       "high": "350",
+       "unit": "inr_crore",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ],
+    "ultratech-cement": [
+     {
+      "promise": {
+       "company": "UltraTech Cement",
+       "document": "ultratech-cement/q1fy26_call",
+       "said_on": "2025-07-21",
+       "turn": 125,
+       "page": 16,
+       "speaker": "Atul Daga",
+       "quote": "We have close to INR10,000 crores this year.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "10000",
+       "high": "10000",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹10,064 crore meets the promise.",
+      "actual": {
+       "value": "10064",
+       "unit": "inr_crore",
+       "document": "ultratech-cement/fy26_results",
+       "page": 35,
+       "quote": "Capex & Investments (10,064)",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "capex capital expenditure spent FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "UltraTech Cement",
+       "document": "ultratech-cement/q1fy26_call",
+       "said_on": "2025-07-21",
+       "turn": 118,
+       "page": 15,
+       "speaker": "Atul Daga",
+       "quote": "when we say, we will grow 10% volume growth in FY ‘26, this is on 135.8 million tons?",
+       "confirmed": true,
+       "metric": "volume_growth",
+       "low": "10",
+       "high": "10",
+       "unit": "percent",
+       "bound": "exact",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "missed",
+      "reason": "8.6% is below the promised 10%.",
+      "actual": {
+       "value": "8.6",
+       "unit": "percent",
+       "document": "ultratech-cement/fy26_results",
+       "page": 10,
+       "quote": "Consolidated Sales volume* 44.71 9.0% 154.25 8.6%",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "volume growth FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "UltraTech Cement",
+       "document": "ultratech-cement/q2fy26_call",
+       "said_on": "2025-10-18",
+       "turn": 87,
+       "page": 13,
+       "speaker": "Atul Daga",
+       "quote": "I will have about INR10,000 crores minimum per year, outgo.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "10000",
+       "high": "10000",
+       "unit": "inr_crore",
+       "bound": "at_least",
+       "due": "FY26",
+       "basis": ""
+      },
+      "verdict": "kept",
+      "reason": "₹10,064 crore meets the promise.",
+      "actual": {
+       "value": "10064",
+       "unit": "inr_crore",
+       "document": "ultratech-cement/fy26_results",
+       "page": 35,
+       "quote": "Capex & Investments (10,064)",
+       "now": null,
+       "before": null,
+       "before_quote": "",
+       "same_basis": true,
+       "note": ""
+      },
+      "searches": [
+       "capex capital expenditure spent FY26 full year"
+      ]
+     },
+     {
+      "promise": {
+       "company": "UltraTech Cement",
+       "document": "ultratech-cement/q4fy26_call",
+       "said_on": "2026-04-27",
+       "turn": 2,
+       "page": 3,
+       "speaker": "Atul Daga",
+       "quote": "We expect a sustainable volume growth of 7% to 8% per annum.",
+       "confirmed": false,
+       "metric": "volume_growth",
+       "low": "7",
+       "high": "8",
+       "unit": "percent",
+       "bound": "range",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     },
+     {
+      "promise": {
+       "company": "UltraTech Cement",
+       "document": "ultratech-cement/q4fy26_call",
+       "said_on": "2026-04-27",
+       "turn": 2,
+       "page": 3,
+       "speaker": "Atul Daga",
+       "quote": "We see a plan of investing around INR8,000 crores to INR10,000 crores every year for the foreseeable future.",
+       "confirmed": false,
+       "metric": "capex",
+       "low": "8000",
+       "high": "10000",
+       "unit": "inr_crore",
+       "bound": "about",
+       "due": "FY27",
+       "basis": ""
+      },
+      "verdict": "not_due",
+      "reason": "FY27 isn't over in the filings we have.",
+      "actual": null,
+      "searches": []
+     }
+    ]
+   }
+  }
+ }
+}
