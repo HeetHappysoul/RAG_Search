@@ -37,7 +37,24 @@ What this shows:
 - **Debt is its weakest number:** it found 2 of 8 debt promises. New beds and stores, the weak spot of the first test, went from none of 8 found to 13 of 15.
 - It costs more: about 15 AI requests per company, and 2.7 times the tokens of the earlier version.
 
-Nothing has been changed since the second test. Any later fix will be scored as "not blind".
+The two tables above won't change. Any later fix is scored as "not blind".
+
+<details>
+<summary>What changed after the second test (this score is not blind)</summary>
+
+I looked at the 11 real misses it didn't catch. The most common cause was that the promise was never found. A short answer such as "around 5,000 crores" doesn't say what it is about, so it was left out of the second reading. Now such answers are read together with the two turns before them.
+
+| Same 10 companies | Blind | After the fix, not blind |
+|---|---|---|
+| Promises found | 38 of 62 | 42 of 62 |
+| Found, with the right verdict | 29 of 62 | 31 of 62 |
+| **Wrongly called "missed"** | **1** | **1** (the same one) |
+| Real misses caught | 4 of 15 | **3 of 15** |
+| Real misses called "kept" | 1 | 2 |
+
+**It finds more promises, but it did not get better at catching misses.** One that it caught before is now "can't tell": the AI copied fewer words of the promise, and the second look doubted it. One newly found debt promise is called "kept", because the checker still takes the smaller of the company's two debt totals. Some of these changes are within the promise or two that a score moves by itself. [Every verdict of this run](evaluation/promises/results/blind2_short_answers_not_blind.json) is saved.
+
+</details>
 
 The results page only shows results that also match the answer key, because it makes public claims about real companies. That makes the page look better than the program is.
 
@@ -138,6 +155,8 @@ node --test tests/site.test.mjs
 
 The project began as a question page for a single PDF, and that page still works. It finds the passages that answer your question and highlights them on the page they came from. A Gemini key is optional and adds a written answer.
 
+PDFs are opened in a separate process that is stopped after 60 seconds or at 1 GB of memory, so a broken or hostile file can't take the app down. The page also warns you when a PDF stores text that you can't see, for example under a pasted picture.
+
 ![A question about a made-up hospital company, with the passage that answers it highlighted on page 3 of the PDF](docs/screenshot.jpg)
 
 ```powershell
@@ -190,6 +209,7 @@ The accuracy of its written answers has **not been measured**. `evaluation/run_a
 | A separate collection for each embedding model | Vectors from two models can't be compared, and mixing them would give wrong results with no error | Changing the model means uploading again |
 | One shared collection name in `config.py` | Upload and search once used different names, so every question failed. A test now covers this | None |
 | Show the passages first, then the answer | Search takes under a second and Gemini takes longer, and the proof matters more than the wording | Two requests for each question |
+| Open every PDF in a separate process | A 3 KB file can fill the memory of a laptop. Only that process is stopped, not the app | Each page picture takes a moment longer |
 | Highlight by matching letters and digits only | Two PDF readers disagree about spaces and line breaks, but agree on the letters | A passage with unusual symbols may not be highlighted |
 | Model name in `.env` | An earlier hard-coded model was retired by Google | A new model still needs re-testing |
 | Number checks instead of an AI judge | Easy to repeat, and the AI doesn't mark its own work | Answers without numbers need a person to read them |
@@ -202,6 +222,8 @@ The accuracy of its written answers has **not been measured**. `evaluation/run_a
 - The rules for counts of new stores and beds are strict, so some fair numbers end as "can't tell".
 - Targets for one segment, or "in the medium term", are left out on purpose.
 - Special definitions, such as constant currency, are shown but not adjusted for.
+- The warning about unseen text covers text that is hidden, transparent or the colour of the paper. It doesn't read pictures, so it can't tell you what a picture says instead. On 98 real filings it marked 109 of 2,117 pages. I looked at nine of those, and most were harmless, such as page numbers behind a design.
+- The promise checker itself reads the filings you give it without these limits or that warning. Only use PDFs from the companies' own sites.
 - The question page has no login. It only answers on your own computer, so don't put it on a public server.
 - On Gemini's free tier, Google may use your content to improve its products. Don't use private documents.
 

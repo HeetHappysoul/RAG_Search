@@ -5,9 +5,9 @@ import re
 from pathlib import Path
 
 import config
+import separate
 from backend import get_collection
 from ingest import process_pdf
-from pages import page_sizes
 
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PAGES = 300
@@ -49,14 +49,17 @@ def add(name: str, data: bytes) -> dict:
     path.write_bytes(data)
     try:
         try:
-            sizes = page_sizes(str(path))
-        except Exception as e:
+            read = separate.read(str(path), MAX_PAGES)
+        except separate.TooSlow as e:
+            raise Rejected("That PDF took too long to read, so it was stopped.") from e
+        except separate.Unreadable as e:
             raise Rejected(
-                "That PDF can't be opened. It may be damaged or locked."
+                "That PDF can't be opened. It may be damaged, locked or too heavy."
             ) from e
+        sizes = read["sizes"]
         if len(sizes) > MAX_PAGES:
             raise Rejected(f"That PDF has {len(sizes)} pages. The limit is 300.")
-        result = process_pdf(str(path), document)
+        result = process_pdf(str(path), document, read["pages"])
         if result["status"] != "success":
             if "No readable text" in result["message"]:
                 raise Rejected(
@@ -71,6 +74,8 @@ def add(name: str, data: bytes) -> dict:
         "id": document,
         "name": Path(name.replace("\\", "/")).name[:120] or "Untitled.pdf",
         "sizes": sizes,
+        "unseen": read["unseen"],
+        "checked": read["checked"],
         "index": config.COLLECTION_NAME,
     }
     path.with_suffix(".json").write_text(json.dumps(record), encoding="utf-8")

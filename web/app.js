@@ -85,6 +85,7 @@ function open(id) {
   drawLibrary();
   shown = null;
   if (!current) return;
+  drawUnseen();
   $("documents").value = current.id;
   $("question").value = "";
   closeViewer();
@@ -132,6 +133,24 @@ async function removeDocument() {
     notify(error.message);
   }
 }
+
+// The app reads the stored text, but a person sees the page. Say where the two part ways.
+function drawUnseen() {
+  const { unseen, checked, sizes } = current;
+  let message = "";
+  if (!unseen) {
+    message = "This PDF was added before the app checked for text that can't be seen. Add it again to check it.";
+  } else if (unseen.length) {
+    const [first] = unseen;
+    const where = unseen.length === 1 ? `Page ${first.page} stores` : `${unseen.length} pages store`;
+    message = `${where} text that you can't see on the page. It may be covered, or a picture may show the same words. Page ${first.page} stores: “${first.text.slice(0, 80)}”. Compare the answer with the page.`;
+  }
+  if (unseen && checked < sizes.length) message += ` Only the first ${checked} pages were checked for this.`;
+  $("unseen").textContent = message.trim();
+  $("unseen").hidden = !message;
+}
+
+const hasUnseen = (places) => places.some((p) => current.unseen?.some((u) => u.page === p.page));
 
 // ---- Questions ----
 
@@ -215,7 +234,11 @@ function drawResult() {
       const button = make("button", "passage");
       button.type = "button";
       button.append(
-        make("span", "place", pageLabel(passage.places)),
+        make(
+          "span",
+          "place",
+          pageLabel(passage.places) + (hasUnseen(passage.places) ? ", which has text you can't see" : ""),
+        ),
         make("span", "text", `… ${passage.text} …`),
       );
       button.addEventListener("click", () => showPassage(index, true));

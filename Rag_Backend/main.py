@@ -11,9 +11,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import library
+import separate
 from backend import get_model, get_reranker
 from generate import NOT_FOUND, generate_answer
-from pages import marks, page_png, split_by_page
+from pages import split_by_page
 from retrieve import get_context
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,7 +104,11 @@ def remove_document(document: str):
 
 @app.get("/api/documents/{document}/pages/{number}.png")
 def page_image(document: str, number: int):
-    image = page_png(saved_pdf(document), number)
+    path = saved_pdf(document)
+    try:
+        image = separate.page_png(path, number)
+    except (separate.TooSlow, separate.Unreadable) as e:
+        raise HTTPException(500, "That page can't be drawn.") from e
     if not image:
         raise HTTPException(404, "That page doesn't exist.")
     return Response(image, media_type="image/png")
@@ -116,16 +121,19 @@ def search(question: Question):
     result = get_context(question.query, question.document)
     if result["status"] != "success":
         raise HTTPException(500, "The search failed. Try again.")
+    places = [split_by_page(p["text"], p["pages"]) for p in result["passages"]]
+    parts = [part for spot in places for part in spot]
+    try:
+        marks = iter(separate.marks(path, parts))
+    except (separate.TooSlow, separate.Unreadable):
+        marks = iter([[]] * len(parts))  # The passages are still useful without marks.
     return {
         "passages": [
             {
                 "text": p["text"],
-                "places": [
-                    {"page": number, "marks": marks(path, number, part)}
-                    for number, part in split_by_page(p["text"], p["pages"])
-                ],
+                "places": [{"page": n, "marks": next(marks)} for n, _ in spot],
             }
-            for p in result["passages"]
+            for p, spot in zip(result["passages"], places, strict=True)
         ]
     }
 

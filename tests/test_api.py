@@ -66,7 +66,7 @@ def test_search_works_without_a_key_and_shows_the_place(client, sample):
 
 def test_a_question_only_searches_the_chosen_document(client, sample, monkeypatch):
     monkeypatch.setattr(
-        library, "process_pdf", lambda path, name: {"status": "success"}
+        library, "process_pdf", lambda path, name, pages: {"status": "success"}
     )
     other = client.post("/api/documents?name=b.pdf", content=blank_pdf(), headers=PDF)
     data = {"query": QUESTION, "document": other.json()["id"]}
